@@ -41,6 +41,11 @@ derivation addendum D3.)
   does not describe this table well, and the joint fit inherits that misfit. The ratio of the two
   widths is 1.09 from the sampler and 2.16 from the curvature at the best fit (the "non-Gaussian"
   flag). Readout `results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md`.
+- What the model expects for one table (32 simulated tables): the widening factor at the best fit
+  lies between 2.5 and 4.5 (median 3.0, close to round 2's approved 3.18). The frozen table gives
+  2.16, just below that range, and the same within ± 0.15 over eight noise draws. On the model's own
+  tables the joint fit returns h = 0.73 ± 0.06. The frozen table's 0.37 is about 6 of those spreads
+  away, its mass-function slope about 27. The second table (seed62000) fits h at 0.29.
 
 ## Open
 
@@ -50,3 +55,7 @@ derivation addendum D3.)
 - The fit with the repo's full code (the full stack) waits for T-1, on its own page.
 - The empty-catalogue control: not run; where its inputs come from is not ruled.
 - Rank 1 does not answer kill criterion 3: that needs a blind-mock verdict or the owner's ruling.
+- A converged joint-fit chain on the frozen table (this round's stopped at 1,000 steps, its time
+  limit, on a loaded host) and the second table's chain (cut by the time rule).
+- Why the frozen tables sit so far from the Rank-1 model (best-fit h ≈ 0.3–0.4, mass-function slope
+  ≈ +0.8): a candidate explanation for, and a caution on, every Rank-1 number, including round 2's.
