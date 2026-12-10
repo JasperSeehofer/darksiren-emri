@@ -23,3 +23,7 @@ run end 2026-12-10 08:17:15 rc=0 maxrss_kb=1387176 wall=3:32.86 /tmp/m316-FGm95t
 run start 2026-12-10 08:17:15 /tmp/m316-FGm95t/mypy_final
 run end 2026-12-10 08:17:33 rc=0 maxrss_kb=431444 wall=0:17.64 /tmp/m316-FGm95t/mypy_final
 report 2026-12-10 08:19:11 REPORT-R2 committed; card staged
+wait start 2026-12-10 08:31:48 land='' deploy='' load1=3 memavail=2395 MB (/tmp/m316-aKIx7w/t)
+wait end 2026-12-10 08:32:48 memavail=2936 MB load1=3
+run start 2026-12-10 08:32:48 /tmp/m316-aKIx7w/t
+run end 2026-12-10 08:32:53 rc=0 maxrss_kb=146824 wall=0:05.24 /tmp/m316-aKIx7w/t
