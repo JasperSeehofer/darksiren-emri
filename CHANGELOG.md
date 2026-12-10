@@ -7,6 +7,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Rank-1 round 2: the expected Fisher, mission M316, 2026-12-10)
+- **`analysis/rank1/expected_fisher.py`** and **`expected_fisher_readout.py`** (new; import
+  `budget.py` unchanged; nothing under `darksiren_emri/` changes): expected Fisher on model-drawn
+  data with distance errors σ_dL = d_L c/SNR, population and α to z_max = 3.0, κ-prior curve,
+  regularity and zero-mean-score flags. Registered by amendment A1
+  (`.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md`). Readout
+  `results/rank1_r2_20261210/`: ABOVE, non-regular (provisional), R_GLADE 3.18 / 3.23.
+- `docs/RANK1_ERRATUM_20261210.md` (E-1..E-4), the derivation addendum (presented /
+  PENDING-AUTHOR), `docs/RANK1_NOTE_R2.md`, tests `darksiren_emri_test/rank1/test_expected_fisher.py`.
+
 ### Added (line-of-sight toy with a mass dimension, mission M192 item 4, 2026-11-10)
 - **`analysis/rank1/toy/`**: verbatim copy of the advisor's `q4_line_toy.py` (provenance header;
   excluded from ruff to stay byte-identical) and `q4_mass_toy.py`, which extends it with stellar and

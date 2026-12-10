@@ -274,3 +274,17 @@ authorising the re-run, not approving the derivation. Every round-2 number is pr
 the kink: F_hs + F_hκ = N ∂_h(∂_s + ∂_κ) ln α); E-2 comb normaliser text corrected to the code's
 exact expectation; E-3 the N = 139 "positive definite, R = 6.4" claim withdrawn; E-4 the bin-misfit
 inference withdrawn (misfit as a second cause of the round-1 verdict stays). No landed file edited.
+
+## Active experiment: Rank 1, round 2 (mission M316, 2026-12-10)
+
+**Registered under amendment A1** (md5 `d39098095ebd01544264b78eda6b8680`, above). **Result, provisional
+(C-10): ABOVE — non-regular.** R_GLADE (GLADE+ today, FULL information channel, σ_κ = 0.5, expected
+Fisher over 16 model-drawn sets, z_max = 3.0) = 3.18 ± 0.03 (seed61000), 3.23 ± 0.01 (seed62000);
+σ_h,cond 0.039, σ_h,marg 0.124. Population dominance stands by the registered rule. The registered
+regularity flag tripped (negative-Hessian R_H 2.79 vs R_OPG 3.18, gap 12.4 % > 10 %; post-hoc ≈ 2
+bootstrap s.e., opposite sign on seed62000). The zero-mean-score check passes; the grid has
+converged (6 × 10⁻⁸). κ curve: R 1.31 / 1.90 / 3.18 / 5.08 / 6.68 at σ_κ 0.125 / 0.25 / 0.5 / 1 / 2;
+σ_κ* = 0.122. Pointed spectroscopy (20 hosts) σ_h 0.0022, R 1.001. Readout
+`results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`; note `docs/RANK1_NOTE_R2.md`; derivation
+addendum presented / PENDING-AUTHOR (end card `m316-r2` Q1). Next: the joint-likelihood round, after
+the owner names the likelihood; the empty-catalogue control (input source unruled).
