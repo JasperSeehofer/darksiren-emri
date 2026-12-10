@@ -599,11 +599,18 @@ def _apply_steps(half: bool) -> dict[str, float]:
 def cmd_probe(args: argparse.Namespace) -> int:
     ef.assert_clean(args.repo)
     args.out.mkdir(parents=True, exist_ok=True)
-    meta = _meta(args, {"table": "seed61000", "noise_seed": SEED_NOISE, "doubled": args.doubled})
+    meta = _meta(
+        args,
+        {
+            "table": "seed61000",
+            "noise_seed": SEED_NOISE,
+            "doubled": args.doubled,
+            "exact_C": args.exact_C,
+        },
+    )
     t0 = time.time()
     D = table_data(args.repo, "seed61000", SEED_NOISE)
-    if args.doubled:
-        D.nz, D.width = 2 * NZ_EV - 1, 2.0
+    _configure(D, args)
     t1 = time.time()
     th = fid_vec()
     for _ in range(20):
