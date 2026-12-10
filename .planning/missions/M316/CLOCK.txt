@@ -18,3 +18,8 @@ run start 2026-12-10 08:09:43 results/rank1_r2_20261210/diag_seed61000
 run end 2026-12-10 08:10:49 rc=0 maxrss_kb=131140 wall=1:06.84 results/rank1_r2_20261210/diag_seed61000
 run start 2026-12-10 08:10:49 results/rank1_r2_20261210/diag_seed62000
 run end 2026-12-10 08:11:53 rc=0 maxrss_kb=129568 wall=1:03.29 results/rank1_r2_20261210/diag_seed62000
+run start 2026-12-10 08:13:42 /tmp/m316-FGm95t/suite_final
+run end 2026-12-10 08:17:15 rc=0 maxrss_kb=1387176 wall=3:32.86 /tmp/m316-FGm95t/suite_final
+run start 2026-12-10 08:17:15 /tmp/m316-FGm95t/mypy_final
+run end 2026-12-10 08:17:33 rc=0 maxrss_kb=431444 wall=0:17.64 /tmp/m316-FGm95t/mypy_final
+report 2026-12-10 08:19:11 REPORT-R2 committed; card staged
