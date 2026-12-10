@@ -269,3 +269,8 @@ exact expectation, a registered κ-prior curve beside the headline (σ_κ = 0.5)
 words (ABOVE, BELOW, STRADDLES, UNDEFINED). Authority: the owner's answers of 2026-12-09 on card
 `m192-rank1-read-2026-12-09` ("Approve with changes"; "Expected Fisher + joint likelihood"), read as
 authorising the re-run, not approving the derivation. Every round-2 number is provisional (C-10).
+
+**Rank-1 erratum (M316, 2026-12-10):** `docs/RANK1_ERRATUM_20261210.md` — md5 `f96d4101d044593eee6fdacceaa2163d` — E-1 § 1.5 identity corrected (holds with
+the kink: F_hs + F_hκ = N ∂_h(∂_s + ∂_κ) ln α); E-2 comb normaliser text corrected to the code's
+exact expectation; E-3 the N = 139 "positive definite, R = 6.4" claim withdrawn; E-4 the bin-misfit
+inference withdrawn (misfit as a second cause of the round-1 verdict stays). No landed file edited.
