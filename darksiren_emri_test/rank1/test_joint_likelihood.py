@@ -97,3 +97,19 @@ def test_batch_and_reweight_helpers() -> None:
     assert abs(R - 2.0) < 0.05 and 0 < err < 0.05
     rw = jl.reweight(chain, 0.05, 1.0, 0.5)
     assert abs(rw["R"] - R) < 1e-9 and rw["ess"] > 60000
+
+
+def test_contrast_cache_is_bit_identical() -> None:
+    ev = _events()
+    zg1 = ef.event_zgrid_r2(ev, 3.0)
+    gl = b.make_scenarios(b._COSMO_FID)[0]
+    fld = jl.field_draw(ev, zg1, gl, b._COSMO_FID, np.random.default_rng(4), 3.0)
+    D = jl.Data(ev=ev, dhat=ev.dL, fld=fld, cal=_cal(), scen=gl, exact_C=True)
+    th = jl.fid_vec()
+    l1 = jl.lnlike(th, D)
+    th2 = th.copy()
+    th2[2] += 0.1  # same h: cache hit
+    l2 = jl.lnlike(th2, D)
+    D2 = jl.Data(ev=ev, dhat=ev.dL, fld=fld, cal=_cal(), scen=gl, exact_C=True)
+    assert D.n_c_hits == 1
+    assert l1 == jl.lnlike(th, D2) and l2 == jl.lnlike(th2, D2)

@@ -262,6 +262,22 @@ class Data:
     width: float = 1.0
     exact_C: bool = False
     n_eval: int = 0
+    c_cache: dict[tuple[float, int, float, bool], Arr] = field(default_factory=dict)
+    n_c_hits: int = 0
+
+    def contrast(self, zg: Arr, h: float) -> Arr:
+        """C on the data-centred grid at h; the grid depends on h only, so C is cached by h
+        (bit-identical to recomputing it)."""
+        assert self.fld is not None
+        key = (h, self.nz, self.width, self.exact_C)
+        if key in self.c_cache:
+            self.n_c_hits += 1
+            return self.c_cache[key]
+        C = self.fld.C_exact(zg) if self.exact_C else self.fld.C_interp(zg)
+        if len(self.c_cache) >= 32:
+            self.c_cache.pop(next(iter(self.c_cache)))
+        self.c_cache[key] = C
+        return C
 
     def model(self) -> b.Model:
         return b.Model(
@@ -284,7 +300,7 @@ def lnlike(theta: Arr, D: Data) -> float:
     if D.fld is None:
         C, spec = None, None
     else:
-        C = D.fld.C_exact(zg) if D.exact_C else D.fld.C_interp(zg)
+        C = D.contrast(zg, par["h"])
         spec = D.fld.spec
     lnn = b.per_event_lnnum(par, D.model(), zg, C, spec, D.dhat)
     lna = float(np.log(ef.alpha_r2(par, D.cal.sel, D.cal.kappa0, D.cal.zmax)))
