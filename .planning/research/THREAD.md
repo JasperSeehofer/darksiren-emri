@@ -288,3 +288,8 @@ converged (6 × 10⁻⁸). κ curve: R 1.31 / 1.90 / 3.18 / 5.08 / 6.68 at σ_κ
 `results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`; note `docs/RANK1_NOTE_R2.md`; derivation
 addendum presented / PENDING-AUTHOR (end card `m316-r2` Q1). Next: the joint-likelihood round, after
 the owner names the likelihood; the empty-catalogue control (input source unruled).
+
+**Rank 1 amendment A2 (M316, 2026-12-10):** `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md` — md5 `e5dc9728fe5c4808d2cc743b95354d79` — committed before any number of the
+regularity settle run. K = 128 sets per table (A1's seed sequence; sets 1–16 are A1's), GLADE+ FULL,
+σ_κ = 0.5; g = (R_H − R_OPG)/R_OPG with a registered paired bootstrap s.e.; reading on seed61000:
+regular / non-regular, confirmed / unsettled at K = 128. The A1 verdict rule and headline are untouched.
