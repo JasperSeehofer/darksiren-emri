@@ -32,6 +32,15 @@ derivation addendum D3.)
 - Zero-mean-score check (never decisive): fails on round 2's 128 stored model sets (κ −3.2 s.e. on
   seed61000, h +4.5 / κ −4.8 on seed62000), passes once the distance error no longer depends on
   distance — consistent with the distance-error link, not a test of it.
+- **The joint fit on the frozen table (item 2, seed61000): word UNDEFINED.** The sampler did not
+  settle within its 120-minute limit (1,000 steps, autocorrelation time 44 steps; the host was
+  heavily loaded). What it shows, provisionally: when h and the population are fitted together
+  with the Rank-1 model's own likelihood, the table pulls h to about 0.38 (spread 0.04), far from
+  the simulation's true 0.73, and pushes the mass-function slope 4 prior widths from its centre.
+  With the population held at its true values, h comes out at 0.72 ± 0.04. So the Rank-1 model
+  does not describe this table well, and the joint fit inherits that misfit. The ratio of the two
+  widths is 1.09 from the sampler and 2.16 from the curvature at the best fit (the "non-Gaussian"
+  flag). Readout `results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md`.
 
 ## Open
 
