@@ -300,3 +300,5 @@ R_OPG)/R_OPG = −0.079 ± 0.032; seed62000 −0.108 ± 0.035, which does not de
 unchanged (3.18 / 3.23). The K = 128 R_OPG is 3.08 ± 0.10 / 3.05 ± 0.15 (the K = 16 s.e. understated
 the Monte Carlo error). Readout section "A2 settle run" in
 `results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`.
+
+**Rank-1 approval booked (M320 item 0, 2026-12-10):** `docs/RANK1_APPROVAL_20261210.md` — md5 `6ba97581ae84e03f914ce380d1fdee24` — the owner's answer on card `m316-r2` Q1 (09:51, "Approve the amended derivation") approves the Rank-1 derivation as amended by A1 and erratum E-1…E-4; it lifts "provisional" from that derivation and the round-2 numbers as filed (A1 readout, A2 settle run; headline 3.18, Monte Carlo error about 0.28 at K = 16), not from round 1's numbers, the post-hoc file, any round-3 number or any vault row. Ledger row APPROVED of 2026-12-10 supersedes the two PENDING-AUTHOR rows.
