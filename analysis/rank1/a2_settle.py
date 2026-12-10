@@ -62,6 +62,15 @@ def boot_se_g(Fo_k: Arr, Fh_k: Arr, seed: int = ef.SEED_BOOT, n_boot: int = N_BO
     return float(np.nanstd(vals))
 
 
+def boot_se_R(Fo_k: Arr, seed: int = ef.SEED_BOOT, n_boot: int = N_BOOT) -> float:
+    """Bootstrap over sets (one generator, seed 192400): s.e. of R_OPG (consistency row only)."""
+    rng = np.random.default_rng(seed)
+    K = len(Fo_k)
+    return float(
+        np.nanstd([sig(Fo_k[rng.integers(0, K, K)].mean(axis=0))["R"] for _ in range(n_boot)])
+    )
+
+
 def outcome(g: float, se: float) -> str:
     """A2 item 4: the three registered outcomes."""
     if abs(g) + 2 * se <= TOL:
@@ -82,17 +91,7 @@ def row(Fo_k: Arr, Fh_k: Arr) -> dict[str, Any]:
         "g_se": boot_se_g(Fo_k, Fh_k),
         "corr_hk_OPG": corr_hk(Fo),
         "corr_hk_H": corr_hk(Fh),
-        "R_OPG_se": float(
-            np.nanstd(
-                [
-                    sig(Fo_k[i].mean(axis=0))["R"]
-                    for i in (
-                        np.random.default_rng(ef.SEED_BOOT).integers(0, len(Fo_k), len(Fo_k))
-                        for _ in range(N_BOOT)
-                    )
-                ]
-            )
-        ),
+        "R_OPG_se": boot_se_R(Fo_k),
     }
 
 

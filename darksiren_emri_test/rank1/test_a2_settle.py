@@ -47,6 +47,12 @@ def test_boot_se_shrinks_with_K() -> None:
     assert s128 < s16
 
 
+def test_boot_se_R_is_positive_for_varying_sets() -> None:
+    """Regression: the R_OPG bootstrap uses one generator, so resamples differ (s.e. > 0)."""
+    F = _spd_sets(np.random.default_rng(7), 32)
+    assert a2.boot_se_R(F, n_boot=100) > 0.0
+
+
 def test_opg_sets_matches_budget() -> None:
     S = np.random.default_rng(1).normal(size=(2, 30, 6))
     got = a2.opg_sets(S)
