@@ -1,0 +1,102 @@
+{
+ "id": "m320-r3",
+ "title": "M320 R3 — Rank-1, round 3: the joint fit on the frozen events",
+ "date": "2026-12-10",
+ "mission": "M320",
+ "status": "open",
+ "summary": "UNDEFINED (one table, provisional): fitting h and the population together on the seed61000 events gives a widening factor of 1.09 ± 0.03, against a model band of 2.54–4.46 from 32 simulated tables, but the sampler did not settle within its 120-minute limit; flag: non-Gaussian (2.16 at the best fit). The fit pulls h to 0.38 (truth 0.73) and the mass-function slope far from its centre, while the model's own tables give 0.73 ± 0.06: the frozen events do not look like a draw from the Rank-1 model. The hunt for last round's 8–11 % gap found no cause: a finer calculation step changes nothing, and making distance errors independent of distance removes the gap only by changing the whole picture (the factor falls from about 3 to 1.00). The fit with the repo's full code waits for T-1, on its own page. Land is offered on the mission page once an independent check has passed; nothing to tap before that.",
+ "questions": [
+  {
+   "text": "This round fitted h and the population together on the frozen events: a new method beside last round's Fisher estimate. As last time, its numbers stay provisional until you approve the method (the addendum, linked). Skipping approves nothing. Approve the method?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing moves; asked again on the next programme card; every round-3 number stays provisional."
+    },
+    {
+     "label": "Approve the method",
+     "consequence": "Item 0 of the next Rank-1 round books the APPROVED row on a mission branch, with a dated note lifting 'provisional'."
+    },
+    {
+     "label": "Approve with changes — I'll write them",
+     "consequence": "Name them in free text; a dated amendment re-derives and re-runs; this round stays on record.",
+     "free": true
+    },
+    {
+     "label": "Do not approve",
+     "consequence": "This round's numbers stay a draft; none enters the paper or the vault."
+    }
+   ]
+  },
+  {
+   "text": "What should the next Rank-1 step be? Skip it and the suggested answer applies: the overseer drafts that round as a held page, and nothing starts.",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Golden events: what 20 well-placed hosts buy (Rank 3)",
+     "consequence": "Costs spectroscopy for the best events; their H₀ information does not lean on the population model."
+    },
+    {
+     "label": "The empty-catalogue control (first rule where its data come from)",
+     "consequence": "Needs your ruling on the pool source first."
+    },
+    {
+     "label": "Rest Rank 1 until T-1 has run",
+     "consequence": "Nothing new starts on Rank 1 before the blind mock."
+    },
+    {
+     "label": "Something else, I'll write it",
+     "consequence": "Free text; the overseer drafts it as a held page.",
+     "free": true
+    }
+   ],
+   "recommend": "Golden events: what 20 well-placed hosts buy (Rank 3)",
+   "recommend_reason": "This round found the frozen events do not fit the population model well; 20 hosts give a 0.3 % H₀ that does not depend on it."
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Approve the method",
+   "Approve with changes — I'll write them",
+   "Do not approve"
+  ],
+  [
+   "Golden events: what 20 well-placed hosts buy (Rank 3)",
+   "The empty-catalogue control (first rule where its data come from)",
+   "Rest Rank 1 until T-1 has run",
+   "Something else, I'll write it"
+  ]
+ ],
+ "kind": [
+  "ruling",
+  "ruling"
+ ],
+ "yes": [
+  "",
+  ""
+ ],
+ "links": [
+  {
+   "label": "Gate note for 15 December (react)",
+   "href": "/app/previews/m320-r3/RANK1_GATE_NOTE_20261215.md",
+   "role": "react"
+  },
+  {
+   "label": "Joint-fit readout (context)",
+   "href": "/app/previews/m320-r3/JOINT_LIKELIHOOD_READOUT.md",
+   "role": "context"
+  },
+  {
+   "label": "The method (addendum, for Q1) (context)",
+   "href": "/app/previews/m320-r3/rank1_information_budget_ADDENDUM_A3_20261210.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m320-r3/REPORT-R3.md",
+   "role": "context"
+  }
+ ]
+}
