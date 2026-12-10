@@ -22,6 +22,17 @@ when one closes, a line "closed: see Provisional" is appended under it.*
 (Round 3's numbers, each added as it lands; all provisional until the owner approves round 3's
 derivation addendum D3.)
 
+- **The gap's cause (item 1, outcome P): cause not found among the registered candidates.** The
+  finer-step re-run moves R by 0.1 % or less, so the numerics are ruled out. Cutting the link between
+  an event's distance error and its distance reads "unresolved" by the registered rule. It does remove
+  the gap, but it also moves the whole model into a regime where the population no longer widens
+  the H₀ error (R ≈ 1.00 instead of ≈ 3.1). That is worth the owner's eye: round 2's factor of
+  about 3 depends on how the distance errors scale with distance. Readout
+  `results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md`.
+- Zero-mean-score check (never decisive): fails on round 2's 128 stored model sets (κ −3.2 s.e. on
+  seed61000, h +4.5 / κ −4.8 on seed62000), passes once the distance error no longer depends on
+  distance — consistent with the distance-error link, not a test of it.
+
 ## Open
 
 - The cause of the 8–11 % gap between the two Fisher estimates of round 2 (curvature vs
