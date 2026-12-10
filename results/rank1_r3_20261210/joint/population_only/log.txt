@@ -1,0 +1,2 @@
+[seed61000 noise 192000 pop_only=True] R_Lap 2.147 h_MAP 0.3658 (57 s)
+rc=0

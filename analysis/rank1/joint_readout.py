@@ -131,6 +131,9 @@ def main(argv: list[str] | None = None) -> int:
             opt[name] = json.loads(p.read_text())
         elif (d / "joint" / sub / "pre_chain.json").exists():
             opt[name] = json.loads((d / "joint" / sub / "pre_chain.json").read_text())
+        elif (d / "joint" / sub / "laplace.json").exists():  # chain cut: R_Lap only
+            r0 = json.loads((d / "joint" / sub / "laplace.json").read_text())["rows"][0]
+            opt[name] = {"laplace": r0["laplace"], "map": r0["map"]}
     for name, sub in (("noise_seeds", "noise_seeds"), ("population_only", "population_only")):
         p = d / "joint" / sub / "laplace.json"
         if p.exists():

@@ -1,0 +1,9 @@
+[seed61000 noise 192000 pop_only=False] R_Lap 2.156 h_MAP 0.3659 (347 s)
+[seed61000 noise 192001 pop_only=False] R_Lap 2.211 h_MAP 0.3653 (308 s)
+[seed61000 noise 192002 pop_only=False] R_Lap 2.331 h_MAP 0.3668 (357 s)
+[seed61000 noise 192003 pop_only=False] R_Lap 2.209 h_MAP 0.3652 (280 s)
+[seed61000 noise 192004 pop_only=False] R_Lap 2.239 h_MAP 0.3667 (350 s)
+[seed61000 noise 192005 pop_only=False] R_Lap 2.033 h_MAP 0.3650 (340 s)
+[seed61000 noise 192006 pop_only=False] R_Lap 2.293 h_MAP 0.3660 (376 s)
+[seed61000 noise 192007 pop_only=False] R_Lap 2.252 h_MAP 0.3668 (305 s)
+rc=0
