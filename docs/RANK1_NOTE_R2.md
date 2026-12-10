@@ -40,7 +40,7 @@ seed62000 agrees: GLADE+ 0.039 / 0.126 / 3.23; LSST 3.12; spectroscopy 0.0021, R
 **A2 settle run (2026-12-10).** A registered re-test with K = 128 sets gives g = (R_H − R_OPG)/R_OPG
 = −0.079 ± 0.032 on seed61000 and −0.108 ± 0.035 on seed62000. By the A2 rule that is
 **unsettled**: the gap cannot be shown to be inside or outside the 10 % tolerance. It is negative on
-both tables. The Hessian reads R about 8–11 % lower, which looks systematic, not noise. The
+both tables. The Hessian reads R about 8–11 % lower; as a reading, not a registered result, that looks systematic rather than noise. The
 verdict and the headline do not move: R_H ≈ 2.7–2.8 is still far above 1.30. The K = 128 R_OPG is
 3.08 ± 0.10 / 3.05 ± 0.15; the K = 16 s.e. of 0.025 understated the Monte Carlo error.
 

@@ -23,7 +23,7 @@ about 08:25 CET (CLOCK.txt). Not landed. The verify waits for M304.
    pure noise looks unlikely. A modest systematic failure of the information equality (Hessian R
    8–11 % low) is the better reading; the cause is unidentified. The recommendation not to approve
    the gate row as filed stands under (c). Also: the K = 128 bootstrap s.e. of R_OPG (0.099) implies
-   that the K = 16 s.e. of 0.025 understated the Monte Carlo error about tenfold in variance. The
+   that the K = 16 s.e. of 0.025 understated the Monte Carlo error about elevenfold in standard error (over a hundredfold in variance). The
    verdict is unaffected: R − 2 × 0.28 ≈ 2.6 > 1.30.
 2. **Fallback interpreter.** `uv sync` offline failed (the `jedi` wheel is not cached, a dev
    extra). Every run and test used `/home/ops/Repositories/darksiren-emri/.venv/bin/python`, run as
@@ -156,18 +156,35 @@ on Q1.
 **Outcome: unsettled at K = 128** (|g| + 2 s.e. = 0.143 > 0.10; |g| − 2 s.e. = 0.014 ≤ 0.10). Sets 1–16
 reproduce A1 bit for bit on both tables. The headline R_GLADE stays A1's K = 16 value. The K = 128
 R_OPG consistency row reads 3.080 ± 0.099 and 3.045 ± 0.151.
+Stored value: g (seed61000, K = 128) = −0.07850 (`A2_SETTLE.json`, −0.078496…), which rounds to
+−0.078. The quoted −0.079 / −7.9 % is kept as published, so that the files and the answered card agree.
 
 - Git order: A2 `02d1dca4` → code and tests `36b54fe7` → consistency-row bootstrap fix `88a2a9c9`
   (a fresh generator per resample gave s.e. 0 for R_OPG only; the registered g, s.e.(g) and corr
   were unaffected) → outputs `02f80386` → this write-up. No A2 number existed before `02d1dca4`.
+  The report step first ran at 09:01 CET with the bug, so every A2 number and the outcome word existed
+  (working tree and session log, uncommitted) about 43 minutes before the fix commit. The fix touched
+  only the unregistered R_OPG s.e., and the re-run at 09:44 reproduced g, s.e.(g), corr and the outcome
+  digit for digit.
 - Compute: seed61000 11:37 wall, peak 132 MB; seed62000 16:46 wall, peak 129 MB (host shared).
-  A2 tests ran 6 in 4 s with INVOCATION_ID / JOURNAL_STREAM set. One guard wait: 09:01:57 → 09:44:19
-  (landing proper `mission-land-M305-…` and load1 11). The worker probe checked land units, any
+  A2 tests ran 6 in 4 s with INVOCATION_ID / JOURNAL_STREAM set. Two guard waits: 08:31:48 → 08:32:48 (MemAvailable 2,395 MB) and 09:01:57 → 09:44:19 (landing
+  proper `mission-land-M305-…`, load1 11). The two `report` steps (bootstrap only, seconds each) ran under
+  `nice -n 19` without the scope or the probe: the first between the run's end at 09:01:23 and the probe
+  at 09:01:57 (its exact start was not logged), the second ending 09:44:26 (output file time). The first
+  ran about 30 s before the probe found the M305 landing proper running. The worker probe checked land units, any
   `deploy/land.sh deploy` process, load1 ≤ 8 and MemAvailable > 2,500 MB.
 - Next round: unchanged under (c). The joint likelihood stays first. Item 4 above ("settle the
   regularity flag") ran as A2 and remains open as "unsettled"; finding the cause is not promoted
   under (c).
 - The card is staged held (`entry.json.held`); the overseer releases it after a fresh read says PASS.
+
+## Text fixes after the independent read (2026-12-10)
+
+The card `m316-r2` was answered at 09:51, before these edits. No number and no reading changed.
+1. A2 section: the line on the first report run at 09:01 (numbers existed, uncommitted, about 43 min before the fix commit).
+2. Least-confident entry 1: "tenfold in variance" → "elevenfold in standard error (over a hundredfold in variance)".
+3. A2 section: two guard waits, and the two `report` steps that ran outside the scope and the probe.
+4. `docs/RANK1_NOTE_R2.md`: "looks systematic, not noise" marked as a reading, not a registered result. Also the stored-value line for g under the A2 table.
 
 ## Items for the author (C-12)
 

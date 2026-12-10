@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   PENDING-AUTHOR), `docs/RANK1_NOTE_R2.md`, tests `darksiren_emri_test/rank1/test_expected_fisher.py`.
 - **`analysis/rank1/a2_settle.py`** (amendment A2): registered K = 128 regularity re-test; outcome
   "unsettled at K = 128" (`results/rank1_r2_20261210/a2_settle/`); tests `test_a2_settle.py`.
+- M316 text fixes after the independent read (REPORT-R2, `docs/RANK1_NOTE_R2.md`); no number or reading changed.
 
 ### Added (line-of-sight toy with a mass dimension, mission M192 item 4, 2026-11-10)
 - **`analysis/rank1/toy/`**: verbatim copy of the advisor's `q4_line_toy.py` (provenance header;
