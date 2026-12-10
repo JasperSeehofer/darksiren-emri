@@ -1,10 +1,10 @@
 # M316 — Dark-siren Rank 1, round 2: REPORT-R2
 
-**ABOVE — non-regular (provisional): R_GLADE (GLADE+ today, FULL information channel, all events,
+**ABOVE (provisional); regularity tripped at K = 16 (A1), unsettled at K = 128 (A2): R_GLADE (GLADE+ today, FULL information channel, all events,
 σ_κ = 0.5, expected Fisher over 16 model-drawn sets) = 3.18 ± 0.03 on seed61000 and 3.23 ± 0.01 on
-seed62000.** "Non-regular" means the registered regularity check tripped: the negative-Hessian
-R_H = 2.79 differs from R_OPG = 3.18 by 12.4 %, against a 10 % tolerance. Every number is
-provisional until the owner approves the amended derivation (C-10).
+seed62000.** At K = 16 the negative-Hessian R_H = 2.79 differed from R_OPG = 3.18 by 12.4 % (10 %
+tolerance). The registered K = 128 re-test (A2) gives g = −0.079 ± 0.032, which is neither inside
+nor outside the tolerance at 2 s.e. Every number is provisional until the owner approves the amended derivation (C-10).
 
 Branch `mission/M316-darksiren-rank1-expected-fisher`, base `main` `dfe5661a`. Wall time 07:45 to
 about 08:25 CET (CLOCK.txt). Not landed. The verify waits for M304.
@@ -18,6 +18,13 @@ about 08:25 CET (CLOCK.txt). Not landed. The verify waits for M304.
    a 2 % change in ρ moves R by 12 %. A real failure of the information equality from the σ_dL link
    is not excluded. K ≥ 64 sets for F_H would settle it. Per A1 item 3, **the overseer does not
    recommend approving the gate row as filed.**
+   *2026-12-10, A2:* the K = 128 re-test reads **unsettled** (seed61000 g = −0.079 ± 0.032; seed62000
+   −0.108 ± 0.035, which does not decide). The gap is negative on both tables at 2.4 and 3.1 s.e., so
+   pure noise looks unlikely. A modest systematic failure of the information equality (Hessian R
+   8–11 % low) is the better reading; the cause is unidentified. The recommendation not to approve
+   the gate row as filed stands under (c). Also: the K = 128 bootstrap s.e. of R_OPG (0.099) implies
+   that the K = 16 s.e. of 0.025 understated the Monte Carlo error about tenfold in variance. The
+   verdict is unaffected: R − 2 × 0.28 ≈ 2.6 > 1.30.
 2. **Fallback interpreter.** `uv sync` offline failed (the `jedi` wheel is not cached, a dev
    extra). Every run and test used `/home/ops/Repositories/darksiren-emri/.venv/bin/python`, run as
    `python -m analysis.rank1.<module>` from the worktree root. `module_files` in each
@@ -132,6 +139,35 @@ No landing proper was seen running at any step (the `mission-land-*` probe was e
 3. What the numbers favour: **Rank 3, golden-event follow-up costing** (20 spectroscopic hosts:
    σ_h 0.3 %, R = 1.001, population-free).
 4. Settle the regularity flag: F_H on K ≥ 64 sets (about 20 min of compute).
+
+## A2 settle run (2026-12-10)
+
+Registered by `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md` (md5 in
+THREAD.md), after the overseer's note asking for one better-powered look before the owner rules
+on Q1.
+
+| table | K | R_OPG | R_H | g | s.e.(g) | corr(h, κ) OPG | corr(h, κ) H |
+|---|---|---|---|---|---|---|---|
+| seed61000 | 16 | 3.182 | 2.788 | −0.124 | 0.062 | −0.992 | −0.975 |
+| seed61000 | 128 | 3.080 | 2.838 | −0.079 | 0.032 | −0.988 | −0.977 |
+| seed62000 | 16 | 3.229 | 3.368 | +0.043 | 0.138 | −0.992 | −0.996 |
+| seed62000 | 128 | 3.045 | 2.716 | −0.108 | 0.035 | −0.985 | −0.969 |
+
+**Outcome: unsettled at K = 128** (|g| + 2 s.e. = 0.143 > 0.10; |g| − 2 s.e. = 0.014 ≤ 0.10). Sets 1–16
+reproduce A1 bit for bit on both tables. The headline R_GLADE stays A1's K = 16 value. The K = 128
+R_OPG consistency row reads 3.080 ± 0.099 and 3.045 ± 0.151.
+
+- Git order: A2 `02d1dca4` → code and tests `36b54fe7` → consistency-row bootstrap fix `88a2a9c9`
+  (a fresh generator per resample gave s.e. 0 for R_OPG only; the registered g, s.e.(g) and corr
+  were unaffected) → outputs `02f80386` → this write-up. No A2 number existed before `02d1dca4`.
+- Compute: seed61000 11:37 wall, peak 132 MB; seed62000 16:46 wall, peak 129 MB (host shared).
+  A2 tests ran 6 in 4 s with INVOCATION_ID / JOURNAL_STREAM set. One guard wait: 09:01:57 → 09:44:19
+  (landing proper `mission-land-M305-…` and load1 11). The worker probe checked land units, any
+  `deploy/land.sh deploy` process, load1 ≤ 8 and MemAvailable > 2,500 MB.
+- Next round: unchanged under (c). The joint likelihood stays first. Item 4 above ("settle the
+  regularity flag") ran as A2 and remains open as "unsettled"; finding the cause is not promoted
+  under (c).
+- The card is staged held (`entry.json.held`); the overseer releases it after a fresh read says PASS.
 
 ## Items for the author (C-12)
 

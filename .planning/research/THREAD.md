@@ -293,3 +293,10 @@ the owner names the likelihood; the empty-catalogue control (input source unrule
 regularity settle run. K = 128 sets per table (A1's seed sequence; sets 1–16 are A1's), GLADE+ FULL,
 σ_κ = 0.5; g = (R_H − R_OPG)/R_OPG with a registered paired bootstrap s.e.; reading on seed61000:
 regular / non-regular, confirmed / unsettled at K = 128. The A1 verdict rule and headline are untouched.
+
+**A2 settle run (M316, 2026-12-10), provisional:** unsettled at K = 128. seed61000 g = (R_H −
+R_OPG)/R_OPG = −0.079 ± 0.032; seed62000 −0.108 ± 0.035, which does not decide. The verdict reads
+"ABOVE (provisional); regularity tripped at K = 16 (A1), unsettled at K = 128 (A2)". The headline is
+unchanged (3.18 / 3.23). The K = 128 R_OPG is 3.08 ± 0.10 / 3.05 ± 0.15 (the K = 16 s.e. understated
+the Monte Carlo error). Readout section "A2 settle run" in
+`results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`.

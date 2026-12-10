@@ -137,3 +137,32 @@ N139_scaled = F_exp × 139/N_T + P (never subset medians; erratum E-3).
 
 Probe (LSST+Euclid, seed61000, seed 192299): one set 6 s, peak RSS 128 MB.
 
+
+## A2 settle run (2026-12-10)
+
+Registered by `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md` (commit
+`02d1dca4`, before any A2 number). GLADE+ today, FULL information channel, σ_κ = 0.5; K = 128 sets
+per table with A1's seed sequence (sets 1–16 reproduce A1 bit for bit on both tables); g = (R_H −
+R_OPG)/R_OPG; s.e.(g) from a paired bootstrap over sets (1,000 resamples, seed 192400). Output
+`a2_settle/A2_SETTLE.json`, `a2_settle/A2_SETTLE.md`.
+
+| table | K | R_OPG | R_H | g | s.e.(g) | corr(h, κ) OPG | corr(h, κ) H |
+|---|---|---|---|---|---|---|---|
+| seed61000 | 16 | 3.182 | 2.788 | −0.124 | 0.062 | −0.992 | −0.975 |
+| seed61000 | 128 | 3.080 | 2.838 | −0.079 | 0.032 | −0.988 | −0.977 |
+| seed62000 | 16 | 3.229 | 3.368 | +0.043 | 0.138 | −0.992 | −0.996 |
+| seed62000 | 128 | 3.045 | 2.716 | −0.108 | 0.035 | −0.985 | −0.969 |
+
+**Outcome (decided on seed61000 at K = 128): unsettled at K = 128.** |g| + 2 s.e. = 0.143 > 0.10 and
+|g| − 2 s.e. = 0.014 ≤ 0.10. The seed62000 row (reported, never decides) is outside the
+tolerance by less than one s.e. The verdict reads: **ABOVE (provisional); regularity tripped at
+K = 16 (A1), unsettled at K = 128 (A2).** The A1 rule and the headline R_GLADE are untouched.
+
+Consistency row (K = 128 R_OPG beside the K = 16 headline): 3.080 ± 0.099 (seed61000), 3.045 ±
+0.151 (seed62000), against the headline 3.182 ± 0.025 and 3.229 ± 0.012. The K = 128 bootstrap
+s.e. implies about 0.28 at K = 16, so the K = 16 bootstrap understated the Monte Carlo error of R.
+Even at that size, R − 2 s.e. ≈ 2.6 stays far above the 1.30 line.
+
+Not registered, an observation only: at K = 128, g is negative on both tables, at 2.4 and 3.1
+s.e. The Hessian gives R about 8–11 % below the OPG, with a weaker h–κ correlation. That pattern
+looks systematic rather than noise; the σ_dL link (A1 item 3) is the registered candidate.

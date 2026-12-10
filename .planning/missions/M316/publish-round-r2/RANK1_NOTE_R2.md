@@ -17,7 +17,7 @@ is 1.30: below it, H-MTC-popdom (population dominance) is refuted.
 
 ## The answer
 
-**ABOVE — non-regular (provisional).** R_GLADE (FULL information channel, all events, σ_κ = 0.5) =
+**ABOVE (provisional); regularity tripped at K = 16 (A1), unsettled at K = 128 (A2).** R_GLADE (FULL information channel, all events, σ_κ = 0.5) =
 **3.18 ± 0.03** on seed61000 and **3.23 ± 0.01** on seed62000. The ± is the bootstrap s.e. over 16
 model-drawn sets: the Monte Carlo error of the expectation, not data noise. Population dominance
 stands by the registered rule. "Non-regular" is the registered regularity flag. On seed61000 the
@@ -36,6 +36,13 @@ R by 6 × 10⁻⁸.
 | pointed spectroscopy (N = 20) | 0.0022 (0.3 %) | 0.0022 | 1.001 | 0.003 |
 
 seed62000 agrees: GLADE+ 0.039 / 0.126 / 3.23; LSST 3.12; spectroscopy 0.0021, R 1.001.
+
+**A2 settle run (2026-12-10).** A registered re-test with K = 128 sets gives g = (R_H − R_OPG)/R_OPG
+= −0.079 ± 0.032 on seed61000 and −0.108 ± 0.035 on seed62000. By the A2 rule that is
+**unsettled**: the gap cannot be shown to be inside or outside the 10 % tolerance. It is negative on
+both tables. The Hessian reads R about 8–11 % lower, which looks systematic, not noise. The
+verdict and the headline do not move: R_H ≈ 2.7–2.8 is still far above 1.30. The K = 128 R_OPG is
+3.08 ± 0.10 / 3.05 ± 0.15; the K = 16 s.e. of 0.025 understated the Monte Carlo error.
 
 ## How much of R the κ prior decides
 

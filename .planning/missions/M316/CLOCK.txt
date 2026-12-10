@@ -35,3 +35,6 @@ wait start 2026-12-10 09:01:57 land='mission-land-M305-garden-land-check-three-a
 wait end 2026-12-10 09:44:19 memavail=2667 MB load1=5
 run start 2026-12-10 09:44:19 /tmp/m316-aKIx7w/t2
 run end 2026-12-10 09:44:25 rc=0 maxrss_kb=146680 wall=0:06.00 /tmp/m316-aKIx7w/t2
+run start 2026-12-10 09:45:41 /tmp/m316-aKIx7w/suite
+run end 2026-12-10 09:49:46 rc=0 maxrss_kb=1369756 wall=4:04.48 /tmp/m316-aKIx7w/suite
+a2 2026-12-10 09:49:53 A2 settle run written up; card refreshed and staged held (entry.json.held); suite 2049 passed
