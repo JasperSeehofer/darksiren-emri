@@ -1,0 +1,106 @@
+{
+  "id": "m316-r2",
+  "title": "M316 R2 — Rank-1 budget, round 2: the expected Fisher",
+  "date": "2026-12-10",
+  "mission": "M316",
+  "status": "open",
+  "summary": "ABOVE (provisional); regularity tripped at K = 16 (A1), unsettled at K = 128 (A2): R_GLADE at σ_κ 0.5 is 3.18 ± 0.03 (seed61000) and 3.23 ± 0.01 (seed62000). A registered 128-set re-test gives a Hessian-vs-expected-Fisher gap of −7.9 % ± 3.2 %, neither inside nor outside the 10 % tolerance; the verdict and headline do not move. κ curve: R crosses 1.30 at σ_κ* = 0.12, so the kill line mostly tests the κ prior width. This round did not run the empty-catalogue control: its inputs (pool mix200k_20260728) are not on this host, and their source is unruled; it stays named for the next round. The joint likelihood is its own round, after your answer on which one you meant. This project cannot be landed until the landing repair M304 lands — nothing for you to tap for it until Land is offered.",
+  "questions": [
+    {
+      "text": "Q1 [RULE] C-10: you approved with changes on 9 Dec; the changes are in (addendum, erratum). Approve the amended derivation? A 128-set re-test left the regularity flag unsettled, so I do not recommend approving the gate row as filed. Skipping approves nothing.",
+      "kind": "ruling",
+      "chips": [
+        {
+          "label": "Not yet — I will read it first",
+          "consequence": "Nothing moves; asked again on the next programme card; every number stays provisional."
+        },
+        {
+          "label": "Approve the amended derivation",
+          "consequence": "Item 0 of the next Rank-1 round adds the APPROVED ledger row on a mission branch, with a dated note lifting 'provisional'."
+        },
+        {
+          "label": "Approve with more changes — I'll write them",
+          "consequence": "Name them in free text; another dated amendment re-derives and re-runs; this read stays on record.",
+          "free": true
+        },
+        {
+          "label": "Do not approve",
+          "consequence": "The budget stays a draft; no Rank-1 number enters the paper or the vault."
+        }
+      ]
+    },
+    {
+      "text": "Q2 [RULE] What does the next Rank-1 round do? Your 9 Dec answer puts the joint likelihood next. Skip it and my suggested answer applies: the overseer drafts that round as a held page, and nothing starts.",
+      "kind": "ruling",
+      "chips": [
+        {
+          "label": "The joint likelihood round (the one you name on its own card)",
+          "consequence": "The overseer drafts it as a held page once you have named the likelihood; nothing starts before."
+        },
+        {
+          "label": "Rank 3, golden-event follow-up costing",
+          "consequence": "Costs spectroscopy for the best events: 20 hosts give σ_h 0.3 %, population-free (R 1.001)."
+        },
+        {
+          "label": "The empty-catalogue control (first rule where its inputs come from)",
+          "consequence": "Needs your ruling on the pool source (emri2, a new cluster window or the Storage Box) first."
+        },
+        {
+          "label": "Rank 2, the reverse problem",
+          "consequence": "Forecasts the BH–galaxy relation from EMRI hosts; weak at GLADE+ depth here (0.02 % catalogued hosts)."
+        },
+        {
+          "label": "Something else, I'll write it",
+          "consequence": "Free text; the overseer drafts it as a held page.",
+          "free": true
+        }
+      ],
+      "recommend": "The joint likelihood round (the one you name on its own card)"
+    }
+  ],
+  "suggested": [
+    [
+      "Not yet — I will read it first",
+      "Approve the amended derivation",
+      "Approve with more changes — I'll write them",
+      "Do not approve"
+    ],
+    [
+      "The joint likelihood round (the one you name on its own card)",
+      "Rank 3, golden-event follow-up costing",
+      "The empty-catalogue control (first rule where its inputs come from)",
+      "Rank 2, the reverse problem",
+      "Something else, I'll write it"
+    ]
+  ],
+  "kind": [
+    "ruling",
+    "ruling"
+  ],
+  "yes": [
+    "",
+    ""
+  ],
+  "links": [
+    {
+      "label": "The round-2 note: verdict, κ curve, what it licenses (react)",
+      "href": "/app/previews/m316-r2/RANK1_NOTE_R2.md"
+    },
+    {
+      "label": "Expected-Fisher readout, every table and check (context)",
+      "href": "/app/previews/m316-r2/EXPECTED_FISHER_READOUT.md"
+    },
+    {
+      "label": "The erratum E-1 to E-4 (context)",
+      "href": "/app/previews/m316-r2/RANK1_ERRATUM_20261210.md"
+    },
+    {
+      "label": "The derivation addendum you are asked to approve (context)",
+      "href": "/app/previews/m316-r2/rank1_information_budget_ADDENDUM_A1_20261210.md"
+    },
+    {
+      "label": "REPORT-R2: items, commits, least-confident decisions (context)",
+      "href": "/app/previews/m316-r2/REPORT-R2.md"
+    }
+  ]
+}

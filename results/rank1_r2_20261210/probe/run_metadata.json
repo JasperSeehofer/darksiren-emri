@@ -1,0 +1,26 @@
+{
+  "git_commit": "70863aba0c556fba03839343ada5c314c586bc91",
+  "timestamp": "2026-12-10T06:54:49.840027+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/expected_fisher.py",
+    "probe",
+    "--out",
+    "results/rank1_r2_20261210/probe"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "seed": 192299,
+  "set_wall_s": 5.974436283111572,
+  "total_wall_s": 11.994146347045898,
+  "ru_maxrss_kb": 131392,
+  "time_v_max_rss_kb": 131392,
+  "time_v_wall": "0:12.65"
+}

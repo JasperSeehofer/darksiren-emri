@@ -258,3 +258,45 @@ seeds), because the question text named "R-1 … R-2 … R-3"; an earlier versio
 the information budget (item 2) or the line-of-sight toy (item 4) was computed (C-14). Never
 edited after its commit; an amendment is a new dated file. Kill criterion (H-MTC-popdom): R_GLADE =
 σ_h,marg / σ_h,cond in the GLADE+-today scenario at the registered priors; R_GLADE < 1.30 refutes.
+
+## Rank 1 amendment A1 (mission M316, 2026-12-10)
+
+`.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md` — md5 `d39098095ebd01544264b78eda6b8680` — committed before any number of the round-2 expected Fisher existed (C-14).
+Amends the Rank-1 pre-registration (parent md5 `90dc4200f95f82c8a64b26f302f739c6`, unchanged):
+R_GLADE is read from the expected Fisher F_exp (mean over K model-drawn sets of the outer product
+of per-event scores), with the population and α integrated to z_max = 3.0, the comb divided by its
+exact expectation, a registered κ-prior curve beside the headline (σ_κ = 0.5), and four verdict
+words (ABOVE, BELOW, STRADDLES, UNDEFINED). Authority: the owner's answers of 2026-12-09 on card
+`m192-rank1-read-2026-12-09` ("Approve with changes"; "Expected Fisher + joint likelihood"), read as
+authorising the re-run, not approving the derivation. Every round-2 number is provisional (C-10).
+
+**Rank-1 erratum (M316, 2026-12-10):** `docs/RANK1_ERRATUM_20261210.md` — md5 `f96d4101d044593eee6fdacceaa2163d` — E-1 § 1.5 identity corrected (holds with
+the kink: F_hs + F_hκ = N ∂_h(∂_s + ∂_κ) ln α); E-2 comb normaliser text corrected to the code's
+exact expectation; E-3 the N = 139 "positive definite, R = 6.4" claim withdrawn; E-4 the bin-misfit
+inference withdrawn (misfit as a second cause of the round-1 verdict stays). No landed file edited.
+
+## Active experiment: Rank 1, round 2 (mission M316, 2026-12-10)
+
+**Registered under amendment A1** (md5 `d39098095ebd01544264b78eda6b8680`, above). **Result, provisional
+(C-10): ABOVE — non-regular.** R_GLADE (GLADE+ today, FULL information channel, σ_κ = 0.5, expected
+Fisher over 16 model-drawn sets, z_max = 3.0) = 3.18 ± 0.03 (seed61000), 3.23 ± 0.01 (seed62000);
+σ_h,cond 0.039, σ_h,marg 0.124. Population dominance stands by the registered rule. The registered
+regularity flag tripped (negative-Hessian R_H 2.79 vs R_OPG 3.18, gap 12.4 % > 10 %; post-hoc ≈ 2
+bootstrap s.e., opposite sign on seed62000). The zero-mean-score check passes; the grid has
+converged (6 × 10⁻⁸). κ curve: R 1.31 / 1.90 / 3.18 / 5.08 / 6.68 at σ_κ 0.125 / 0.25 / 0.5 / 1 / 2;
+σ_κ* = 0.122. Pointed spectroscopy (20 hosts) σ_h 0.0022, R 1.001. Readout
+`results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`; note `docs/RANK1_NOTE_R2.md`; derivation
+addendum presented / PENDING-AUTHOR (end card `m316-r2` Q1). Next: the joint-likelihood round, after
+the owner names the likelihood; the empty-catalogue control (input source unruled).
+
+**Rank 1 amendment A2 (M316, 2026-12-10):** `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md` — md5 `e5dc9728fe5c4808d2cc743b95354d79` — committed before any number of the
+regularity settle run. K = 128 sets per table (A1's seed sequence; sets 1–16 are A1's), GLADE+ FULL,
+σ_κ = 0.5; g = (R_H − R_OPG)/R_OPG with a registered paired bootstrap s.e.; reading on seed61000:
+regular / non-regular, confirmed / unsettled at K = 128. The A1 verdict rule and headline are untouched.
+
+**A2 settle run (M316, 2026-12-10), provisional:** unsettled at K = 128. seed61000 g = (R_H −
+R_OPG)/R_OPG = −0.079 ± 0.032; seed62000 −0.108 ± 0.035, which does not decide. The verdict reads
+"ABOVE (provisional); regularity tripped at K = 16 (A1), unsettled at K = 128 (A2)". The headline is
+unchanged (3.18 / 3.23). The K = 128 R_OPG is 3.08 ± 0.10 / 3.05 ± 0.15 (the K = 16 s.e. understated
+the Monte Carlo error). Readout section "A2 settle run" in
+`results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`.

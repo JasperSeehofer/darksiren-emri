@@ -1,0 +1,40 @@
+2026-12-10 07:45:05 CET
+07:47 uv sync --offline failed (jedi wheel not cached); fallback interpreter /home/ops/Repositories/darksiren-emri/.venv/bin/python
+run start 2026-12-10 07:45:41 /tmp/m316-FGm95t/suite_base
+run end 2026-12-10 07:49:08 rc=0 maxrss_kb=1372988 wall=3:27.28 /tmp/m316-FGm95t/suite_base
+run start 2026-12-10 07:54:23 /tmp/m316-FGm95t/newtests
+run end 2026-12-10 07:54:29 rc=0 maxrss_kb=170180 wall=0:06.17 /tmp/m316-FGm95t/newtests
+run start 2026-12-10 07:54:37 results/rank1_r2_20261210/probe
+run end 2026-12-10 07:54:49 rc=0 maxrss_kb=131392 wall=0:12.65 results/rank1_r2_20261210/probe
+run start 2026-12-10 07:54:57 results/rank1_r2_20261210/run_seed61000
+run end 2026-12-10 08:00:17 rc=0 maxrss_kb=134404 wall=5:19.51 results/rank1_r2_20261210/run_seed61000
+wait start 2026-12-10 08:00:17 land='' memavail=2312 MB (results/rank1_r2_20261210/run_seed62000)
+wait end 2026-12-10 08:03:17 memavail=2892 MB
+run start 2026-12-10 08:03:17 results/rank1_r2_20261210/run_seed62000
+run end 2026-12-10 08:08:24 rc=0 maxrss_kb=132168 wall=5:07.49 results/rank1_r2_20261210/run_seed62000
+run start 2026-12-10 08:08:24 results/rank1_r2_20261210/converge_seed61000
+run end 2026-12-10 08:09:43 rc=0 maxrss_kb=166108 wall=1:18.35 results/rank1_r2_20261210/converge_seed61000
+run start 2026-12-10 08:09:43 results/rank1_r2_20261210/diag_seed61000
+run end 2026-12-10 08:10:49 rc=0 maxrss_kb=131140 wall=1:06.84 results/rank1_r2_20261210/diag_seed61000
+run start 2026-12-10 08:10:49 results/rank1_r2_20261210/diag_seed62000
+run end 2026-12-10 08:11:53 rc=0 maxrss_kb=129568 wall=1:03.29 results/rank1_r2_20261210/diag_seed62000
+run start 2026-12-10 08:13:42 /tmp/m316-FGm95t/suite_final
+run end 2026-12-10 08:17:15 rc=0 maxrss_kb=1387176 wall=3:32.86 /tmp/m316-FGm95t/suite_final
+run start 2026-12-10 08:17:15 /tmp/m316-FGm95t/mypy_final
+run end 2026-12-10 08:17:33 rc=0 maxrss_kb=431444 wall=0:17.64 /tmp/m316-FGm95t/mypy_final
+report 2026-12-10 08:19:11 REPORT-R2 committed; card staged
+wait start 2026-12-10 08:31:48 land='' deploy='' load1=3 memavail=2395 MB (/tmp/m316-aKIx7w/t)
+wait end 2026-12-10 08:32:48 memavail=2936 MB load1=3
+run start 2026-12-10 08:32:48 /tmp/m316-aKIx7w/t
+run end 2026-12-10 08:32:53 rc=0 maxrss_kb=146824 wall=0:05.24 /tmp/m316-aKIx7w/t
+run start 2026-12-10 08:33:00 results/rank1_r2_20261210/a2_settle/run_seed61000
+run end 2026-12-10 08:44:37 rc=0 maxrss_kb=132444 wall=11:36.54 results/rank1_r2_20261210/a2_settle/run_seed61000
+run start 2026-12-10 08:44:37 results/rank1_r2_20261210/a2_settle/run_seed62000
+run end 2026-12-10 09:01:23 rc=0 maxrss_kb=128828 wall=16:45.68 results/rank1_r2_20261210/a2_settle/run_seed62000
+wait start 2026-12-10 09:01:57 land='mission-land-M305-garden-land-check-three-at-a-time-1796888829.service' deploy='' load1=11 memavail=3106 MB (/tmp/m316-aKIx7w/t2)
+wait end 2026-12-10 09:44:19 memavail=2667 MB load1=5
+run start 2026-12-10 09:44:19 /tmp/m316-aKIx7w/t2
+run end 2026-12-10 09:44:25 rc=0 maxrss_kb=146680 wall=0:06.00 /tmp/m316-aKIx7w/t2
+run start 2026-12-10 09:45:41 /tmp/m316-aKIx7w/suite
+run end 2026-12-10 09:49:46 rc=0 maxrss_kb=1369756 wall=4:04.48 /tmp/m316-aKIx7w/suite
+a2 2026-12-10 09:49:53 A2 settle run written up; card refreshed and staged held (entry.json.held); suite 2049 passed
