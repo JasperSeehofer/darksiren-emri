@@ -258,3 +258,14 @@ seeds), because the question text named "R-1 … R-2 … R-3"; an earlier versio
 the information budget (item 2) or the line-of-sight toy (item 4) was computed (C-14). Never
 edited after its commit; an amendment is a new dated file. Kill criterion (H-MTC-popdom): R_GLADE =
 σ_h,marg / σ_h,cond in the GLADE+-today scenario at the registered priors; R_GLADE < 1.30 refutes.
+
+## Rank 1 amendment A1 (mission M316, 2026-12-10)
+
+`.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md` — md5 `d39098095ebd01544264b78eda6b8680` — committed before any number of the round-2 expected Fisher existed (C-14).
+Amends the Rank-1 pre-registration (parent md5 `90dc4200f95f82c8a64b26f302f739c6`, unchanged):
+R_GLADE is read from the expected Fisher F_exp (mean over K model-drawn sets of the outer product
+of per-event scores), with the population and α integrated to z_max = 3.0, the comb divided by its
+exact expectation, a registered κ-prior curve beside the headline (σ_κ = 0.5), and four verdict
+words (ABOVE, BELOW, STRADDLES, UNDEFINED). Authority: the owner's answers of 2026-12-09 on card
+`m192-rank1-read-2026-12-09` ("Approve with changes"; "Expected Fisher + joint likelihood"), read as
+authorising the re-run, not approving the derivation. Every round-2 number is provisional (C-10).

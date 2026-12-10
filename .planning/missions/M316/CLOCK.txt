@@ -1,0 +1,3 @@
+2026-12-10 07:45:05 CET
+07:47 uv sync --offline failed (jedi wheel not cached); fallback interpreter /home/ops/Repositories/darksiren-emri/.venv/bin/python
+run start 2026-12-10 07:45:41 /tmp/m316-FGm95t/suite_base
