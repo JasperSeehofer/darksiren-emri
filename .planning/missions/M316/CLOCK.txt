@@ -4,3 +4,17 @@ run start 2026-12-10 07:45:41 /tmp/m316-FGm95t/suite_base
 run end 2026-12-10 07:49:08 rc=0 maxrss_kb=1372988 wall=3:27.28 /tmp/m316-FGm95t/suite_base
 run start 2026-12-10 07:54:23 /tmp/m316-FGm95t/newtests
 run end 2026-12-10 07:54:29 rc=0 maxrss_kb=170180 wall=0:06.17 /tmp/m316-FGm95t/newtests
+run start 2026-12-10 07:54:37 results/rank1_r2_20261210/probe
+run end 2026-12-10 07:54:49 rc=0 maxrss_kb=131392 wall=0:12.65 results/rank1_r2_20261210/probe
+run start 2026-12-10 07:54:57 results/rank1_r2_20261210/run_seed61000
+run end 2026-12-10 08:00:17 rc=0 maxrss_kb=134404 wall=5:19.51 results/rank1_r2_20261210/run_seed61000
+wait start 2026-12-10 08:00:17 land='' memavail=2312 MB (results/rank1_r2_20261210/run_seed62000)
+wait end 2026-12-10 08:03:17 memavail=2892 MB
+run start 2026-12-10 08:03:17 results/rank1_r2_20261210/run_seed62000
+run end 2026-12-10 08:08:24 rc=0 maxrss_kb=132168 wall=5:07.49 results/rank1_r2_20261210/run_seed62000
+run start 2026-12-10 08:08:24 results/rank1_r2_20261210/converge_seed61000
+run end 2026-12-10 08:09:43 rc=0 maxrss_kb=166108 wall=1:18.35 results/rank1_r2_20261210/converge_seed61000
+run start 2026-12-10 08:09:43 results/rank1_r2_20261210/diag_seed61000
+run end 2026-12-10 08:10:49 rc=0 maxrss_kb=131140 wall=1:06.84 results/rank1_r2_20261210/diag_seed61000
+run start 2026-12-10 08:10:49 results/rank1_r2_20261210/diag_seed62000
+run end 2026-12-10 08:11:53 rc=0 maxrss_kb=129568 wall=1:03.29 results/rank1_r2_20261210/diag_seed62000
