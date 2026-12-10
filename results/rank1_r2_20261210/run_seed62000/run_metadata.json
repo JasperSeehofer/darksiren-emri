@@ -1,0 +1,482 @@
+{
+  "git_commit": "70863aba0c556fba03839343ada5c314c586bc91",
+  "timestamp": "2026-12-10T07:03:23.617382+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/expected_fisher.py",
+    "run",
+    "--table",
+    "seed62000",
+    "--K",
+    "16",
+    "--out",
+    "results/rank1_r2_20261210/run_seed62000"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M316-darksiren-rank1-expected-fisher/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "table": "seed62000",
+  "seeds": [
+    192300,
+    192301,
+    192302,
+    192303,
+    192304,
+    192305,
+    192306,
+    192307,
+    192308,
+    192309,
+    192310,
+    192311,
+    192312,
+    192313,
+    192314,
+    192315
+  ],
+  "K": 16,
+  "channels": [
+    "POP",
+    "GLADE+ today",
+    "LSST+Euclid photometry",
+    "pointed spectroscopy (N=20)"
+  ],
+  "kappa0": -1.4,
+  "selection": {
+    "c0": 1.2660704463133408,
+    "c1": -0.4117976220071441,
+    "c2": -0.8997059666907836,
+    "sig": 0.5053131134892042,
+    "mass_dependent": true
+  },
+  "zmax": 3.0,
+  "pdet_edge_at_z3_heaviest_Mz": 4.539131115648278e-18,
+  "n_table": 1545,
+  "census": [
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.01423948220064725,
+        "n_empty": 22.0,
+        "median_K_nonempty": 376.0,
+        "mean_K_nonempty": 1992.2127380170716,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 22575.0,
+        "mean_K_nonempty": 68058.79611650485,
+        "host_catalogued_share": 0.6718446601941748,
+        "host_catalogued_n": 1038.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 22649.0,
+        "mean_K_nonempty": 68047.26084142395,
+        "host_catalogued_share": 0.658252427184466,
+        "host_catalogued_n": 1017.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.021359223300970873,
+        "n_empty": 33.0,
+        "median_K_nonempty": 436.5,
+        "mean_K_nonempty": 2335.5291005291006,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.001941747572815534,
+        "n_empty": 3.0,
+        "median_K_nonempty": 24786.5,
+        "mean_K_nonempty": 84839.07652399481,
+        "host_catalogued_share": 0.654368932038835,
+        "host_catalogued_n": 1011.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24645.0,
+        "mean_K_nonempty": 84662.57540453074,
+        "host_catalogued_share": 0.654368932038835,
+        "host_catalogued_n": 1011.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.020711974110032363,
+        "n_empty": 32.0,
+        "median_K_nonempty": 376.0,
+        "mean_K_nonempty": 1838.5109054857899,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 21752.0,
+        "mean_K_nonempty": 65613.22344559585,
+        "host_catalogued_share": 0.6796116504854369,
+        "host_catalogued_n": 1050.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 21756.0,
+        "mean_K_nonempty": 65565.11844660195,
+        "host_catalogued_share": 0.6692556634304208,
+        "host_catalogued_n": 1034.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.022006472491909384,
+        "n_empty": 34.0,
+        "median_K_nonempty": 403.0,
+        "mean_K_nonempty": 2655.640635340834,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0012944983818770227,
+        "n_empty": 2.0,
+        "median_K_nonempty": 23332.0,
+        "mean_K_nonempty": 88616.15035644847,
+        "host_catalogued_share": 0.6770226537216828,
+        "host_catalogued_n": 1046.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 23184.0,
+        "mean_K_nonempty": 88513.03883495145,
+        "host_catalogued_share": 0.6815533980582524,
+        "host_catalogued_n": 1053.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.017475728155339806,
+        "n_empty": 27.0,
+        "median_K_nonempty": 393.0,
+        "mean_K_nonempty": 1659.7555994729908,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 22433.0,
+        "mean_K_nonempty": 61546.576424870465,
+        "host_catalogued_share": 0.686084142394822,
+        "host_catalogued_n": 1060.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 22404.0,
+        "mean_K_nonempty": 61501.29385113269,
+        "host_catalogued_share": 0.6718446601941748,
+        "host_catalogued_n": 1038.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.020711974110032363,
+        "n_empty": 32.0,
+        "median_K_nonempty": 417.0,
+        "mean_K_nonempty": 1918.9656311962988,
+        "host_catalogued_share": 0.0006472491909385113,
+        "host_catalogued_n": 1.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24851.0,
+        "mean_K_nonempty": 70546.92297734627,
+        "host_catalogued_share": 0.6815533980582524,
+        "host_catalogued_n": 1053.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24881.0,
+        "mean_K_nonempty": 70551.48284789643,
+        "host_catalogued_share": 0.6699029126213593,
+        "host_catalogued_n": 1035.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.016181229773462782,
+        "n_empty": 25.0,
+        "median_K_nonempty": 389.0,
+        "mean_K_nonempty": 2091.8914473684213,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 22747.0,
+        "mean_K_nonempty": 70076.18511326861,
+        "host_catalogued_share": 0.6647249190938511,
+        "host_catalogued_n": 1027.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 22776.0,
+        "mean_K_nonempty": 70093.17475728155,
+        "host_catalogued_share": 0.6627831715210356,
+        "host_catalogued_n": 1024.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.018770226537216828,
+        "n_empty": 29.0,
+        "median_K_nonempty": 425.0,
+        "mean_K_nonempty": 1926.4868073878629,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0012944983818770227,
+        "n_empty": 2.0,
+        "median_K_nonempty": 23485.0,
+        "mean_K_nonempty": 70086.29163966299,
+        "host_catalogued_share": 0.6692556634304208,
+        "host_catalogued_n": 1034.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 23484.0,
+        "mean_K_nonempty": 70003.86537216828,
+        "host_catalogued_share": 0.6718446601941748,
+        "host_catalogued_n": 1038.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.02459546925566343,
+        "n_empty": 38.0,
+        "median_K_nonempty": 452.0,
+        "mean_K_nonempty": 1831.510285335103,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 23812.0,
+        "mean_K_nonempty": 68554.58419689118,
+        "host_catalogued_share": 0.6938511326860841,
+        "host_catalogued_n": 1072.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 23751.0,
+        "mean_K_nonempty": 68502.61812297735,
+        "host_catalogued_share": 0.654368932038835,
+        "host_catalogued_n": 1011.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.0284789644012945,
+        "n_empty": 44.0,
+        "median_K_nonempty": 425.0,
+        "mean_K_nonempty": 1954.36908727515,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 24119.5,
+        "mean_K_nonempty": 71624.47992227979,
+        "host_catalogued_share": 0.6750809061488673,
+        "host_catalogued_n": 1043.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24068.0,
+        "mean_K_nonempty": 71578.0640776699,
+        "host_catalogued_share": 0.6783171521035599,
+        "host_catalogued_n": 1048.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.018122977346278317,
+        "n_empty": 28.0,
+        "median_K_nonempty": 417.0,
+        "mean_K_nonempty": 2191.068556361239,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 23185.5,
+        "mean_K_nonempty": 80592.87953367876,
+        "host_catalogued_share": 0.6699029126213593,
+        "host_catalogued_n": 1035.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 23123.0,
+        "mean_K_nonempty": 80551.67896440129,
+        "host_catalogued_share": 0.6802588996763754,
+        "host_catalogued_n": 1051.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.02330097087378641,
+        "n_empty": 36.0,
+        "median_K_nonempty": 413.0,
+        "mean_K_nonempty": 1802.3949635520212,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 23607.0,
+        "mean_K_nonempty": 68539.42422279793,
+        "host_catalogued_share": 0.686084142394822,
+        "host_catalogued_n": 1060.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 23458.0,
+        "mean_K_nonempty": 68487.4207119741,
+        "host_catalogued_share": 0.6705501618122978,
+        "host_catalogued_n": 1036.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.02394822006472492,
+        "n_empty": 37.0,
+        "median_K_nonempty": 477.5,
+        "mean_K_nonempty": 2086.924403183024,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 26180.0,
+        "mean_K_nonempty": 79193.87249190938,
+        "host_catalogued_share": 0.656957928802589,
+        "host_catalogued_n": 1015.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 26113.0,
+        "mean_K_nonempty": 79195.12427184466,
+        "host_catalogued_share": 0.6504854368932039,
+        "host_catalogued_n": 1005.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.020064724919093852,
+        "n_empty": 31.0,
+        "median_K_nonempty": 391.5,
+        "mean_K_nonempty": 1564.4821664464994,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 21859.0,
+        "mean_K_nonempty": 61269.67572815534,
+        "host_catalogued_share": 0.6867313915857605,
+        "host_catalogued_n": 1061.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 21775.0,
+        "mean_K_nonempty": 61277.2860841424,
+        "host_catalogued_share": 0.6724919093851133,
+        "host_catalogued_n": 1039.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.018122977346278317,
+        "n_empty": 28.0,
+        "median_K_nonempty": 424.0,
+        "mean_K_nonempty": 1888.6710613052076,
+        "host_catalogued_share": 0.0006472491909385113,
+        "host_catalogued_n": 1.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24387.0,
+        "mean_K_nonempty": 70852.51909385114,
+        "host_catalogued_share": 0.6614886731391586,
+        "host_catalogued_n": 1022.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 24412.0,
+        "mean_K_nonempty": 70855.11585760518,
+        "host_catalogued_share": 0.6498381877022654,
+        "host_catalogued_n": 1004.0
+      }
+    },
+    {
+      "GLADE+ today": {
+        "frac_empty": 0.02459546925566343,
+        "n_empty": 38.0,
+        "median_K_nonempty": 388.0,
+        "mean_K_nonempty": 1913.7571333775713,
+        "host_catalogued_share": 0.0,
+        "host_catalogued_n": 0.0
+      },
+      "LSST+Euclid photometry": {
+        "frac_empty": 0.0006472491909385113,
+        "n_empty": 1.0,
+        "median_K_nonempty": 21811.0,
+        "mean_K_nonempty": 74308.15025906736,
+        "host_catalogued_share": 0.6880258899676376,
+        "host_catalogued_n": 1063.0
+      },
+      "pointed spectroscopy (N=20)": {
+        "frac_empty": 0.0,
+        "n_empty": 0.0,
+        "median_K_nonempty": 21713.0,
+        "mean_K_nonempty": 74249.2854368932,
+        "host_catalogued_share": 0.6796116504854369,
+        "host_catalogued_n": 1050.0
+      }
+    }
+  ],
+  "ru_maxrss_kb": 132168,
+  "time_v_max_rss_kb": 132168,
+  "time_v_wall": "5:07.49"
+}
