@@ -1,3 +1,5 @@
 Sun Dec 13 11:07:08 PM CET 2026 — M329 R1 brain executor session start (host clock)
 2026-12-13 23:09:26 CET — item 1 committed 2ef2e028 (A4 md5 1d84224a5a52ad8393bfedacce247e5d; parent/A1/A2/A3 md5s unchanged).
 2026-12-13 23:09:26 CET — to-laptop/: step_s.sbatch (e651bb04c2d4105d0e12d3adba348cfe), step_l.sbatch (2e5403a86c45f30110f93c9ccb2cdb7f), .md5 files, then A4-REGISTERED.DONE (22:09:19Z). Date token fixed: 20261213 (UTC; host clock 22:09Z on 2026-12-13). Partition fixed in both scripts: cpu_il. shellcheck -S warning clean, bash -n clean.
+2026-12-13 23:12:59 — fast tests of new files (systemd-run scope MemoryMax=1536M, nice 19, 1 thread); available 3271 MB
+2026-12-13 23:13:40 — 19 new tests pass; ruff check, ruff format --check (format diff applied by patch to the 4 new files only), mypy --explicit-package-bases clean on the 6 new files; a4_compare self-check on round 3's folder (stage L): PASS
