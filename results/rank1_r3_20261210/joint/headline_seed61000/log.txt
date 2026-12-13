@@ -1,0 +1,17 @@
+MAP [0.36592073310268197, -1.1011619589573376, 0.8193150039783734, 7.483341051671075, 0.5389855829673391] multimodal=False (582 s, 1108 evals)
+R_Lap 2.156 (608 s)
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 5;
+tau: [21.47584377 18.37328017 20.07520886 18.45703443 13.10888143]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 10;
+tau: [30.06619693 28.77539723 26.73701218 25.50672038 24.5988563 ]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 15;
+tau: [36.75779133 38.6418742  33.02666134 28.74648075 30.47767386]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 20;
+tau: [42.39411532 43.76160098 35.70392914 32.99971148 36.99256212]
+chain converged=False steps=1000 tau_max=43.8 (8487 s)
+{"R_post": 1.0912388621204738, "R_post_mc_err": 0.029449610610635644, "sd_h": 0.0418848117349968, "mean_h": 0.3769806979979643, "pull": -8.428336845240512, "half_width_68": 0.042311206179864475, "q005": 0.2867057605193733, "q995": 0.49874005381913866, "touches_support": false, "share_fcat_outside_window": 0.0}
+rc=0

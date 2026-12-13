@@ -1,0 +1,50 @@
+{
+  "git_commit": "c95e63e68e21c5e2a8a564f82a0e3689dac51962",
+  "timestamp": "2026-12-10T20:43:56.434301+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M320-darksiren-rank1-joint-likelihood/analysis/rank1/joint_likelihood.py",
+    "laplace",
+    "--table",
+    "seed61000",
+    "--noise",
+    "192000,192001,192002,192003,192004,192005,192006,192007",
+    "--exact_C",
+    "--out",
+    "results/rank1_r3_20261210/joint/noise_seeds"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M320-darksiren-rank1-joint-likelihood/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M320-darksiren-rank1-joint-likelihood/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "registration_A3": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md",
+  "derivation_D3": "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md",
+  "module_files_joint": "/home/ops/Repositories/darksiren-emri-wt/M320-darksiren-rank1-joint-likelihood/analysis/rank1/joint_likelihood.py",
+  "steps": {
+    "h": 0.002,
+    "kappa": 0.02,
+    "s": 0.02,
+    "a": 0.02,
+    "sig_rel": 0.02,
+    "Om": 0.005
+  },
+  "table": "seed61000",
+  "noise_seeds": [
+    192000,
+    192001,
+    192002,
+    192003,
+    192004,
+    192005,
+    192006,
+    192007
+  ],
+  "pop_only": false,
+  "half_steps": false,
+  "ru_maxrss_kb": 267340
+}

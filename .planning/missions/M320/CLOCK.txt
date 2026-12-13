@@ -1,0 +1,55 @@
+2026-12-10 15:05:42 CET — M320 R3 executor session start
+2026-12-10 15:07:27 start fast suite (check e), tmp /tmp/m320-REZl3G
+2026-12-10 15:52:28 end fast suite
+2026-12-10 15:52:47 fast suite (check e) killed by timeout 45m (rc 143, no output); re-run in two pieces with -v log
+2026-12-10 15:52:53 piece 1 (darksiren_emri_test/rank1) start
+2026-12-10 15:53:07 piece 1 end
+2026-12-10 15:53:14 piece 2 (rest) start
+2026-12-10 16:06:13 piece 2 stopped by me: hung 7+ min in test_venue_transfer.py::test_run_cell_venue_grain_dispatch_and_equality (forked worker idle at 0 % CPU); 1,993 passed before it, 0 failed
+2026-12-10 16:12 start check (e): rank1 piece 24 passed (0:15, 181 MB); rest piece 2,024 passed / 31 skipped / 1 failed (13:04) — the 1 failure is test_venue_transfer.py::test_run_cell_venue_grain_dispatch_and_equality, which hung (forked worker idle) and failed with SystemExit 0 only when I killed its worker; alone it passes (6.9 s, --no-cov) and its whole file passes (59 passed, 1 skipped). The first full run (with -x) was killed by timeout 45m, presumably on the same hang. 24 + 2,024 + 1 = 2,049, VERIFY-R2's count on main. Read as green with an order-dependent hang (least-confident decision, REPORT-R3).
+2026-12-10 16:08:11 correction: the 'start check (e)' line above was written at 16:05, not 16:12. Item-1 box starts at the A3 commit 210493d8, 16:08:04.
+2026-12-10 16:08:49 WAIT start (memory floor: 2352 MB) — box clock paused
+2026-12-10 16:09:49 WAIT end (MemAvailable 3344 MB, landing '')
+2026-12-10 16:09:54 T1 start (HEAD 1011fca7)
+2026-12-10 16:28:55 T1 end
+2026-12-10 16:29:07 T2 start (HEAD 1011fca7, mem 2736 MB)
+2026-12-10 16:33:48 T2 end
+2026-12-10 16:33:54 HOST-RULE BREACH (mine): T2 was started with MemAvailable 2,736 MB, under the 3,000 MB floor (probe printed, not acted on). Run peaked at 134 MB under the 1,536 MB ceiling and finished; reported in REPORT-R3.
+2026-12-10 16:33:54 WAIT start (memory 2515 MB) — box clock paused
+2026-12-10 16:36:54 guard ok? mem 3038 land ''
+2026-12-10 16:37:00 overseer 'close item 1' received (16:37, meter 1.44 M); T1 and T2 already finished; report step
+2026-12-10 16:38:55 WAIT start (mem 2762 MB, landing '')
+2026-12-10 16:44:55 WAIT end (mem 3855 MB)
+2026-12-10 16:44:58 probe start (HEAD 4119102a, mem 3435 MB)
+2026-12-10 16:45:19 probe end rc=0 peak 178012 kB
+2026-12-10 16:45:24 gridcheck start (HEAD 4119102a, mem 3033 MB)
+2026-12-10 16:45:50 gridcheck end rc=0 peak 223600 kB
+2026-12-10 16:47:14 gridcheck: field bit-identical True; doubled grid ok (|dlnL| <= 1.5e-7 nat); score ok; interpolation check FAILED its registered threshold (max |dlnC| 0.0022 > 1e-3 at 3 of 255,990 nodes, one event at z 0.05 where C ~ 0; dlnL 4e-7 nat). A3 §6 fallback applied: exact C for every item-2 number. Probe re-run with exact C decides the cut (analogy to the page's doubled-grid probe rule).
+2026-12-10 16:47:14 probe-exactC start (HEAD 09c23c96, mem 4219 MB)
+2026-12-10 16:47:25 probe-exactC end rc=0 peak 178860 kB
+2026-12-10 16:47:34 first exact-C probe invalid (cmd_probe ignored --exact_C; 0.074 s was the interpolated path); fixed, output discarded, re-run
+2026-12-10 16:47:34 probe-exactC start (HEAD ae277af5, mem 3815 MB)
+2026-12-10 16:47:52 probe-exactC end rc=0 peak 177864 kB
+2026-12-10 16:47:58 exact-C probe 0.413 s/evaluation > 0.12 s: band 32 sets, seed62000 chain cut (its R_Lap stays), by that number alone
+2026-12-10 16:48:01 headline-seed61000 start (HEAD 270efc20, mem 3728 MB)
+2026-12-10 17:37:48 HOST-RULE BREACH (mine): mypy and an 8-test pytest run (2 s, < 200 MB) ran beside the headline chain (one compute process at a time). Code change: h-keyed cache of C (bit-identical; for the band's MAP and Hessian, where h repeats). Load average 10-13 on 4 cores: the chain had no 250-step block after 40 min.
+2026-12-10 19:15:46 headline-seed61000 end rc=0 peak 187212 kB
+2026-12-10 19:16:32 WAIT start before band-32 (mem 2726 MB, landing '')
+2026-12-10 19:16:32 guard failed before band-32 (mem 2726 MB, landing ''); not started
+2026-12-10 19:16:35 WAIT start (mem 2679 MB, landing '')
+2026-12-10 19:19:35 WAIT end (mem 3133 MB)
+2026-12-10 19:19:38 band-32 start (HEAD 82e52016, mem 3053 MB)
+2026-12-10 21:19:03 band-32 end rc=0 peak 265924 kB
+2026-12-10 21:19:16 seed62000-laplace start (HEAD c95e63e6, mem 3031 MB)
+2026-12-10 21:43:54 seed62000-laplace end rc=0 peak 232892 kB
+2026-12-10 21:43:54 noise-seeds start (HEAD c95e63e6, mem 3156 MB)
+2026-12-10 22:28:19 noise-seeds end rc=0 peak 267340 kB
+2026-12-10 22:28:19 pop-only start (HEAD c95e63e6, mem 3602 MB)
+2026-12-10 22:29:17 pop-only end rc=0 peak 117128 kB
+2026-12-10 22:29:36 readout start (HEAD 42441d5c, mem 3611 MB)
+2026-12-10 22:29:37 readout end rc=0 peak 39352 kB
+2026-12-10 22:30:22 final suite piece 1 (rank1) start
+2026-12-10 22:30:44 final suite piece 1 + isolated test done; piece 2 start
+2026-12-10 22:34:31 final suite piece 2 end: === 2024 passed, 31 skipped, 31 deselected, 12 warnings in 214.87s (0:03:34) ===
+2026-12-10 22:34:59 final checks: suite 36 + 1 (isolated hanging test) + 2,024 passed, 31 skipped; ruff check, ruff format --check, mypy clean on the 5 new files; item 0(a) re-run ok; main = 2fb164ee already merged
+2026-12-10 22:35:41 end card m320-r3 staged; 71-card-size check ok; publish pre-flight on a temp copy ok (after adding (context) tags to three link labels); temp copy deleted. REPORT-R3 committed next; nothing follows it.

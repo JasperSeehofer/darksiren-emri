@@ -1,0 +1,23 @@
+	Command being timed: "/home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.joint_likelihood band --n_sets 32 --exact_C --out results/rank1_r3_20261210/joint/band"
+	User time (seconds): 5896.73
+	System time (seconds): 208.53
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:59:24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 265924
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 606
+	Minor (reclaiming a frame) page faults: 95579833
+	Voluntary context switches: 2685
+	Involuntary context switches: 2450794
+	Swaps: 0
+	File system inputs: 217840
+	File system outputs: 592
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

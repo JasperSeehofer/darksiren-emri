@@ -300,3 +300,28 @@ R_OPG)/R_OPG = −0.079 ± 0.032; seed62000 −0.108 ± 0.035, which does not de
 unchanged (3.18 / 3.23). The K = 128 R_OPG is 3.08 ± 0.10 / 3.05 ± 0.15 (the K = 16 s.e. understated
 the Monte Carlo error). Readout section "A2 settle run" in
 `results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md`.
+
+**Rank-1 approval booked (M320 item 0, 2026-12-10):** `docs/RANK1_APPROVAL_20261210.md` — md5 `6ba97581ae84e03f914ce380d1fdee24` — the owner's answer on card `m316-r2` Q1 (09:51, "Approve the amended derivation") approves the Rank-1 derivation as amended by A1 and erratum E-1…E-4; it lifts "provisional" from that derivation and the round-2 numbers as filed (A1 readout, A2 settle run; headline 3.18, Monte Carlo error about 0.28 at K = 16), not from round 1's numbers, the post-hoc file, any round-3 number or any vault row. Ledger row APPROVED of 2026-12-10 supersedes the two PENDING-AUTHOR rows.
+
+**Rank 1 amendment A3 (M320, 2026-12-10):** `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md` — md5 `7062868143080e5aa99fc1b998f02bdd` — committed before any number of round 3's items 1 or 2. Item 1 (the gap's cause, one 90-min box): T0 zero-mean score at K = 128 (never decisive), T1 the σ_dL link (A2's 128 sets with distance-independent σ_dL; link / not the link / unresolved), T2 the numerics (steps halved on sets 1–32; stop / numerics / not the numerics); outcome letters P / L / N / S decide how item 2 runs. Item 2 (the Rank-1 model's own joint likelihood on the frozen table): headline R_post on seed61000 against a model band of single-table R_Lap; AGREES / DIFFERS / UNDEFINED. Parent, A1 and A2 unchanged. Every round-3 number provisional (C-10).
+
+## Active experiment: Rank 1, round 3 (mission M320, 2026-12-10)
+
+**Registered under amendment A3** (md5 `7062868143080e5aa99fc1b998f02bdd`, above); derivation addendum
+A3 presented / PENDING-AUTHOR (end card `m320-r3` Q1). Every number provisional (C-10). Round 2's
+derivation and numbers approved and booked (item 0, `docs/RANK1_APPROVAL_20261210.md`).
+**Item 1, the gap's cause — outcome P.** T2 (steps halved) moves R_H by −0.1 %: not the numerics.
+T1 (σ_dL drawn independently of distance) reads "unresolved" by the registered rule: the gap
+vanishes (g −0.0002), but R itself falls from 3.1 to 1.00 (σ_h,cond 0.0008): the alteration changes
+the information regime, so round 2's R ≈ 3 hinges on how σ_dL scales with d_L in the draws. T0
+(zero mean score, never decisive) fails on A2's stored sets and passes on T1's.
+**Item 2, the Rank-1 model's own joint likelihood on the seed61000 table — UNDEFINED.** The chain
+did not converge within its 120-min limit (1,000 steps, τ_max 44; host load ≈ 10 on 4 cores; exact
+C adopted after the interpolation check failed its threshold). From it: R_post 1.09 ± 0.03,
+posterior h 0.377 ± 0.042; conditional h (population at the fiducials) 0.719 ± 0.038; MAP h 0.366,
+s +0.82 (fiducial −0.43); R_Lap(table) 2.16 (non-Gaussian flag), below the model band
+2.54–4.46 (2.5–97.5 % of R_Lap over 32 model-drawn sets; median 3.03; coverage 0.97; h_MAP 0.730 ± 0.061, s_MAP −0.42 ±
+0.05 on the model's own sets). seed62000: R_Lap 2.28, MAP h 0.29. Noise seeds 192000–192007: R_Lap 2.03–2.33, h_MAP 0.365–0.367; population-only R_Lap 2.15. The table does not look like a
+draw from the Rank-1 model (round 1's misfit, now as a candidate in the joint fit). Readout
+`results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md`; item 1 `results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md`;
+gate note `docs/RANK1_GATE_NOTE_20261215.md`. Next: the full-stack fit after T-1 (held page).

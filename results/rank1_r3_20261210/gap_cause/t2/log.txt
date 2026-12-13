@@ -1,0 +1,6 @@
+[t2] standard-step sets 1-16 regenerated, 97 s
+[t2] halved 8/32, 143 s
+[t2] halved 16/32, 185 s
+[t2] halved 24/32, 230 s
+[t2] halved 32/32, 274 s
+rc=0
