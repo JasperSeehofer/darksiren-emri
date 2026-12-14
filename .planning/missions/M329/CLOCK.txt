@@ -3,3 +3,18 @@ Sun Dec 13 11:07:08 PM CET 2026 — M329 R1 brain executor session start (host c
 2026-12-13 23:09:26 CET — to-laptop/: step_s.sbatch (e651bb04c2d4105d0e12d3adba348cfe), step_l.sbatch (2e5403a86c45f30110f93c9ccb2cdb7f), .md5 files, then A4-REGISTERED.DONE (22:09:19Z). Date token fixed: 20261213 (UTC; host clock 22:09Z on 2026-12-13). Partition fixed in both scripts: cpu_il. shellcheck -S warning clean, bash -n clean.
 2026-12-13 23:12:59 — fast tests of new files (systemd-run scope MemoryMax=1536M, nice 19, 1 thread); available 3271 MB
 2026-12-13 23:13:40 — 19 new tests pass; ruff check, ruff format --check (format diff applied by patch to the 4 new files only), mypy --explicit-package-bases clean on the 6 new files; a4_compare self-check on round 3's folder (stage L): PASS
+2026-12-13 23:23:39 — wait 1/12 for STEP_S.DONE: 
+2026-12-13 23:27:43 — wait 2/12 for STEP_S.DONE: PREFLIGHT.txt STOP.txt 
+2026-12-13 23:27 — from-laptop/: PREFLIGHT.txt + STOP.txt (runner, 23:27:37). R0 ok; R1: cluster HEAD d9e50179 on fix/p32d-classg-venue-repair, 706 dirty (1 tracked: cluster/graph1_s0b_truth_hbounds060.sbatch, PIN_COMMIT -> d9e50179 in two lines, md5 9d38c636…), queue empty, emri2 59 d 21 h left (exp 2027-02-11 21:03:35, 2 extensions), venv python 3.13.3 / numpy 2.4.3 / scipy 1.17.1 / emcee 3.1.6; git fetch origin ok, a6160929 present on origin/main with both trees as A4 §3 pins. R2: `git checkout --detach a6160929` REFUSED by git (local change to that file would be overwritten; the file differs between d9e50179 and a6160929). Runner stop (§ Path step 3). Cluster checkout unchanged; no job submitted. Needs the owner's decision on his uncommitted edit.
+2026-12-13 23:31:59 — wait 3/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-13 23:31 — STOP resolved by the owner (STOP_R2_resolved.txt: "owner had the runner clear the edit"); PREFLIGHT.DONE 23:31:42 (PREFLIGHT.txt md5 037a610bf41e706318a0524ed8055e2a). Cluster HEAD a6160929 detached, trees 62866ada…/71acb98b…, analysis/ + darksiren_emri_test/ clean, 705 untracked left in place; repo preflight at new HEAD VERDICT: READY ✓ (WARN: 72 unregistered dataset dirs, pre-existing); workspace_check VERDICT: OK ✓. Restore target d9e50179 on fix/p32d-classg-venue-repair. NOTE for item 9: the owner's uncommitted edit to cluster/graph1_s0b_truth_hbounds060.sbatch (md5 9d38c636…, diff recorded in PREFLIGHT.txt) was cleared at his instruction, so "the modified file as it was found" cannot hold literally at the restore; the diff is on record for re-application.
+2026-12-13 23:42:00 — wait 4/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-13 23:52:00 — wait 5/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:01:54 — wait 6/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:11:49 — wait 7/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:21:42 — wait 8/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:31:35 — wait 9/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:41:28 — wait 10/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:51:21 — wait 11/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 01:01:15 — wait 12/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 01:01:51 — Step S wait limit (12 calls) reached without STEP_S.DONE; CHECKPOINT-1.md written; session ends (overseer spawns the resume round).
