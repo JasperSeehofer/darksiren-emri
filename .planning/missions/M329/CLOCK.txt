@@ -18,3 +18,6 @@ Sun Dec 13 11:07:08 PM CET 2026 — M329 R1 brain executor session start (host c
 2026-12-14 00:51:21 — wait 11/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
 2026-12-14 01:01:15 — wait 12/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
 2026-12-14 01:01:51 — Step S wait limit (12 calls) reached without STEP_S.DONE; CHECKPOINT-1.md written; session ends (overseer spawns the resume round).
+Mon Dec 14 08:01:39 AM CET 2026
+2026-12-14 08:01:58 — resume: first_block copied to results/rank1_a4_20261213/first_block, 11 md5s OK vs MD5_cluster.txt; round 3 pins OK; running a4_compare stage S (scope MemoryMax=1536M, nice 19, 1 thread)
+2026-12-14 08:02:13 — a4_compare: PASS bit-identical (a)-(c); to-laptop/STEP_S_VERDICT.txt written: GO (atomic rename). time-v absent: not required (A4 §6).

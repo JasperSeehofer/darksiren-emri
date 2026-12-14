@@ -1,0 +1,25 @@
+Loading bwUniCluster modules...
+  Loaded: compiler/gnu/14.2
+  Loaded: devel/cuda/12.8
+  Loaded: devel/python/3.13.3-gnu-14.2
+  Workspace: /pfs/work9/workspace/scratch/st_ac147838-emri2
+provenance stamp: /pfs/work9/workspace/scratch/st_ac147838-emri2/rank1_a4_20261213/first_block/provenance_9415023_none.json (commit=a6160929619b4f229926794f5b5d6103d3ec5132 dirty=705 job=9415023/none)
+MAP [0.36592073310268197, -1.1011619589573376, 0.8193150039783734, 7.483341051671075, 0.5389855829673391] multimodal=False (490 s, 1108 evals)
+R_Lap 2.156 (498 s)
+chain converged=False steps=250 tau_max=21.5 (3303 s)
+{"R_post": 1.0076408903639003, "R_post_mc_err": 0.0352535007963149, "sd_h": 0.03867608683525519, "mean_h": 0.38228599096518845, "pull": -8.990413392025296, "half_width_68": 0.03812867375886625, "q005": 0.30050262485188606, "q995": 0.49874005381913866, "touches_support": false, "share_fcat_outside_window": 0.0}
+
+============================= JOB FEEDBACK =============================
+
+NodeName=uc2n624
+Job ID: 9415023
+Cluster: uc3
+User/Group: st_ac147838/st_us-403333
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 2
+CPU Utilized: 01:05:08
+CPU Efficiency: 49.42% of 02:11:48 core-walltime
+Job Wall-clock time: 01:05:54
+Memory Utilized: 224.64 MB
+Memory Efficiency: 11.23% of 1.95 GB (1.95 GB/node)
