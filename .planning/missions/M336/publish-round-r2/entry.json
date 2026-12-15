@@ -1,0 +1,53 @@
+{
+ "id": "m336-r2",
+ "title": "Dark siren: blind test package, round 2",
+ "date": "2026-12-15",
+ "mission": "M336",
+ "status": "open",
+ "summary": "Landing this puts the whole blind test package of both rounds on the main line. Your ratification of the dated note is booked. The cluster reads you gave the line for are on record: every file fingerprint matched and none was red. They also gave the random seed of the old pool, so the small test pool can be set up. One part is inferred, not read: we saw where the first of the twenty old files comes from, and conclude the others from that. The check that compares the two pools now says in its own text what it cannot see, and the plan says which extra number to read beside it. Your ruling on the pairing check was not on record when this was written, so that check is unchanged. The small test pool still waits for three things: that ruling, this landing, and one line for your laptop session, which you will get on its own card in a field you can copy with one click. Nothing ran on the cluster from this side, nothing was drawn, and no ratified file was edited. Landing also waits for an independent check of this round.",
+ "questions": [
+  {
+   "text": "Land the blind test package? It holds your ratified note, the cluster reads, the seeds and the job for the small test pool, the pairing check and the launch plan. Landing starts nothing on the cluster and draws nothing. Your ruling on the pairing check stays a separate question.",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing lands; the test pool keeps waiting."
+    },
+    {
+     "label": "Land",
+     "consequence": "The package lands once the independent check says PASS. The test pool then waits for your pairing ruling and your one line."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "merge"
+ ],
+ "yes": [
+  "Land"
+ ],
+ "links": [
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m336-r2/REPORT-R2.md",
+   "role": "context"
+  },
+  {
+   "label": "The cluster reads (context)",
+   "href": "/app/previews/m336-r2/READS_RECORD.md",
+   "role": "context"
+  },
+  {
+   "label": "Your ratification, as booked (context)",
+   "href": "/app/previews/m336-r2/RATIFICATION.md",
+   "role": "context"
+  }
+ ]
+}
