@@ -1,0 +1,636 @@
+M336 reads, round 1 — written on the laptop by the owner's Claude session
+Sheet: READS_SHEET.md, md5 1c51db1240697c24d493df3d402a2dfc (checked, equal to READS_SHEET.md.md5)
+How written: assembled on the laptop by a local script from the logged outputs; the words MATCH/MISMATCH are computed. No cluster command wrote anything.
+
+=== R-0.1   2026-12-15T15:39:25+01:00
+command:  cluster/agent_ssh.sh run 'true'
+expected: none on the sheet
+exit code: 0
+output:
+
+result: READ
+
+=== R-0.2   2026-12-15T15:39:26+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git rev-parse HEAD'
+expected: d9e501790fdc2f451664d6c3027f0ed774d35ab8
+exit code: 0
+output:
+d9e501790fdc2f451664d6c3027f0ed774d35ab8
+result: MATCH
+
+=== R-0.3   2026-12-15T15:39:27+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git branch --show-current'
+expected: fix/p32d-classg-venue-repair
+exit code: 0
+output:
+fix/p32d-classg-venue-repair
+result: MATCH
+
+=== R-0.4   2026-12-15T15:39:28+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git rev-parse HEAD:darksiren_emri'
+expected: 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+exit code: 0
+output:
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+result: MATCH
+
+=== R-0.5   2026-12-15T15:39:29+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git status --porcelain -- darksiren_emri | wc -l'
+expected: 0
+exit code: 0
+output:
+0
+result: MATCH
+
+=== R-0.6   2026-12-15T15:39:30+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git status --porcelain | grep -v "^??"'
+expected:  M cluster/graph1_s0b_truth_hbounds060.sbatch
+exit code: 0
+output:
+ M cluster/graph1_s0b_truth_hbounds060.sbatch
+result: MATCH
+
+=== R-0.7   2026-12-15T15:39:31+01:00
+command:  cluster/agent_ssh.sh run 'cd ~/darksiren-emri && git worktree list | wc -l'
+expected: 1
+exit code: 0
+output:
+1
+result: MATCH
+
+=== R-0.8   2026-12-15T15:39:32+01:00
+command:  cluster/agent_ssh.sh run 'squeue -u $USER -h | wc -l'
+expected: none on the sheet
+exit code: 0
+output:
+0
+result: READ
+
+=== R-0.9   2026-12-15T15:39:33+01:00
+command:  cluster/agent_ssh.sh run 'ws_list emri2'
+expected: emri2 ending 2027-02-11 with 2 extensions
+exit code: 0
+output:
+id: emri2
+     workspace directory  : /pfs/work9/workspace/scratch/st_ac147838-emri2
+     remaining time       : 58 days 5 hours
+     creation time        : Sun Dec 13 21:03:35 2026
+     expiration date      : Thu Feb 11 21:03:35 2027
+     filesystem name      : pfs7wor9
+     available extensions : 2
+result: MATCH
+
+=== R-1.1   2026-12-15T15:39:45+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls $WS/run_20260729_seed61000/simulations/ | head; ls $WS/run_20260729_seed61000/simulations/run_metadata_*.json | wc -l'
+expected: none on the sheet
+exit code: 0
+output:
+cramer_rao_bounds.csv
+diagnostics
+fisher_quality.csv
+fisher_quality_diagnostic.pdf
+injections
+master_thesis_code_20260729_131015_h_0_73.log
+master_thesis_code_20260729_131250_h_0_73.log
+master_thesis_code_20260729_160524_h_0_73.log
+master_thesis_code_20260729_160755_h_0_73.log
+posteriors
+1
+result: READ
+
+=== R-1.2   2026-12-15T15:40:06+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; sacct -j 6090909,6090910,6090911,6090912 --format=JobID,JobName%20,State,Elapsed,AllocTRES%40 -X'
+expected: none on the sheet
+exit code: 0
+output:
+JobID                     JobName      State    Elapsed                                AllocTRES 
+------------ -------------------- ---------- ---------- ---------------------------------------- 
+6090910                emri-merge  COMPLETED   00:00:27 billing=2,cpu=2,energy=7709,mem=4000M,n+ 
+6090912              emri-combine  COMPLETED   00:02:04 billing=4,cpu=4,energy=67620,mem=8000M,+ 
+6090909_0           emri-simulate    TIMEOUT   00:30:07 billing=12,cpu=12,energy=1150481,gres/g+ 
+6090909_1           emri-simulate    TIMEOUT   00:30:00 billing=12,cpu=12,energy=1268013,gres/g+ 
+6090909_2           emri-simulate    TIMEOUT   00:30:00 billing=12,cpu=12,energy=1260543,gres/g+ 
+6090909_3           emri-simulate    TIMEOUT   00:30:00 billing=12,cpu=12,energy=1328655,gres/g+ 
+6090909_4           emri-simulate    TIMEOUT   00:30:00 billing=12,cpu=12,energy=1337665,gres/g+ 
+6090909_5           emri-simulate    TIMEOUT   00:30:00 billing=12,cpu=12,energy=1336635,gres/g+ 
+6090909_6           emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1317721,gres/g+ 
+6090909_7           emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1317721,gres/g+ 
+6090909_8           emri-simulate    TIMEOUT   00:30:15 billing=12,cpu=12,energy=1414348,gres/g+ 
+6090909_9           emri-simulate    TIMEOUT   00:30:27 billing=12,cpu=12,energy=1164809,gres/g+ 
+6090909_10          emri-simulate    TIMEOUT   00:30:27 billing=12,cpu=12,energy=1173181,gres/g+ 
+6090909_11          emri-simulate    TIMEOUT   00:30:27 billing=12,cpu=12,energy=1164809,gres/g+ 
+6090909_12          emri-simulate    TIMEOUT   00:30:27 billing=12,cpu=12,energy=1590149,gres/g+ 
+6090909_13          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1548326,gres/g+ 
+6090909_14          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1548326,gres/g+ 
+6090909_15          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1510957,gres/g+ 
+6090909_16          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1347385,gres/g+ 
+6090909_17          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1347385,gres/g+ 
+6090909_18          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1347385,gres/g+ 
+6090909_19          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1359697,gres/g+ 
+6090909_20          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1396612,gres/g+ 
+6090909_21          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1341865,gres/g+ 
+6090909_22          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1341865,gres/g+ 
+6090909_23          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1341865,gres/g+ 
+6090909_24          emri-simulate    TIMEOUT   00:30:23 billing=12,cpu=12,energy=1453978,gres/g+ 
+6090909_25          emri-simulate    TIMEOUT   00:30:23 billing=12,cpu=12,energy=1498815,gres/g+ 
+6090909_26          emri-simulate    TIMEOUT   00:30:23 billing=12,cpu=12,energy=1462530,gres/g+ 
+6090909_27          emri-simulate    TIMEOUT   00:30:23 billing=12,cpu=12,energy=1462530,gres/g+ 
+6090909_28          emri-simulate    TIMEOUT   00:30:18 billing=12,cpu=12,energy=1302138,gres/g+ 
+6090909_29          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1299982,gres/g+ 
+6090909_30          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1264390,gres/g+ 
+6090909_31          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1296022,gres/g+ 
+6090909_32          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1346166,gres/g+ 
+6090909_33          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1428910,gres/g+ 
+6090909_34          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1418020,gres/g+ 
+6090909_35          emri-simulate    TIMEOUT   00:30:22 billing=12,cpu=12,energy=1368764,gres/g+ 
+6090909_36          emri-simulate    TIMEOUT   00:30:22 billing=12,cpu=12,energy=1452379,gres/g+ 
+6090909_37          emri-simulate    TIMEOUT   00:30:22 billing=12,cpu=12,energy=1452379,gres/g+ 
+6090909_38          emri-simulate    TIMEOUT   00:30:13 billing=12,cpu=12,energy=1385004,gres/g+ 
+6090909_39          emri-simulate    TIMEOUT   00:30:13 billing=12,cpu=12,energy=1508213,gres/g+ 
+6090909_40          emri-simulate    TIMEOUT   00:30:13 billing=12,cpu=12,energy=1285281,gres/g+ 
+6090909_41          emri-simulate    TIMEOUT   00:30:13 billing=12,cpu=12,energy=1291551,gres/g+ 
+6090909_42          emri-simulate    TIMEOUT   00:30:05 billing=12,cpu=12,energy=1383917,gres/g+ 
+6090909_43          emri-simulate    TIMEOUT   00:30:05 billing=12,cpu=12,energy=1390734,gres/g+ 
+6090909_44          emri-simulate    TIMEOUT   00:30:05 billing=12,cpu=12,energy=1348025,gres/g+ 
+6090909_45          emri-simulate    TIMEOUT   00:30:26 billing=12,cpu=12,energy=1461689,gres/g+ 
+6090909_46          emri-simulate    TIMEOUT   00:30:26 billing=12,cpu=12,energy=1461689,gres/g+ 
+6090909_47          emri-simulate    TIMEOUT   00:30:26 billing=12,cpu=12,energy=1352186,gres/g+ 
+6090909_48          emri-simulate    TIMEOUT   00:30:26 billing=12,cpu=12,energy=1351201,gres/g+ 
+6090909_49          emri-simulate    TIMEOUT   00:30:17 billing=12,cpu=12,energy=1388524,gres/g+ 
+6090909_50          emri-simulate    TIMEOUT   00:30:29 billing=12,cpu=12,energy=1356825,gres/g+ 
+6090909_51          emri-simulate    TIMEOUT   00:30:29 billing=12,cpu=12,energy=1364415,gres/g+ 
+6090909_52          emri-simulate    TIMEOUT   00:30:21 billing=12,cpu=12,energy=1364022,gres/g+ 
+6090909_53          emri-simulate    TIMEOUT   00:30:22 billing=12,cpu=12,energy=1370787,gres/g+ 
+6090909_54          emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1434782,gres/g+ 
+6090909_55          emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1431930,gres/g+ 
+6090909_56          emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1434782,gres/g+ 
+6090909_57          emri-simulate    TIMEOUT   00:30:12 billing=12,cpu=12,energy=1323091,gres/g+ 
+6090909_58          emri-simulate    TIMEOUT   00:30:03 billing=12,cpu=12,energy=1258222,gres/g+ 
+6090909_59          emri-simulate    TIMEOUT   00:30:03 billing=12,cpu=12,energy=1258222,gres/g+ 
+6090909_60          emri-simulate    TIMEOUT   00:30:20 billing=12,cpu=12,energy=1266075,gres/g+ 
+6090909_61          emri-simulate    TIMEOUT   00:30:20 billing=12,cpu=12,energy=1266075,gres/g+ 
+6090909_62          emri-simulate    TIMEOUT   00:30:20 billing=12,cpu=12,energy=1337941,gres/g+ 
+6090909_63          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1361915,gres/g+ 
+6090909_64          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1362642,gres/g+ 
+6090909_65          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1338626,gres/g+ 
+6090909_66          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1335231,gres/g+ 
+6090909_67          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1639907,gres/g+ 
+6090909_68          emri-simulate    TIMEOUT   00:30:18 billing=12,cpu=12,energy=1315014,gres/g+ 
+6090909_69          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1441653,gres/g+ 
+6090909_70          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1306240,gres/g+ 
+6090909_71          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1298200,gres/g+ 
+6090909_72          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1298200,gres/g+ 
+6090909_73          emri-simulate    TIMEOUT   00:30:24 billing=12,cpu=12,energy=1279637,gres/g+ 
+6090909_74          emri-simulate    TIMEOUT   00:30:15 billing=12,cpu=12,energy=1259809,gres/g+ 
+6090909_75          emri-simulate    TIMEOUT   00:30:16 billing=12,cpu=12,energy=1259809,gres/g+ 
+6090909_76          emri-simulate    TIMEOUT   00:30:16 billing=12,cpu=12,energy=1361440,gres/g+ 
+6090909_77          emri-simulate    TIMEOUT   00:30:16 billing=12,cpu=12,energy=1361440,gres/g+ 
+6090909_78          emri-simulate    TIMEOUT   00:30:16 billing=12,cpu=12,energy=1358080,gres/g+ 
+6090909_79          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1434578,gres/g+ 
+6090909_80          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1429258,gres/g+ 
+6090909_81          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1429258,gres/g+ 
+6090909_82          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1251427,gres/g+ 
+6090909_83          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1248050,gres/g+ 
+6090909_84          emri-simulate    TIMEOUT   00:30:06 billing=12,cpu=12,energy=1410505,gres/g+ 
+6090909_85          emri-simulate    TIMEOUT   00:30:28 billing=12,cpu=12,energy=1436576,gres/g+ 
+6090909_86          emri-simulate    TIMEOUT   00:30:28 billing=12,cpu=12,energy=1439666,gres/g+ 
+6090909_87          emri-simulate    TIMEOUT   00:30:19 billing=12,cpu=12,energy=1245402,gres/g+ 
+6090909_88          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1502020,gres/g+ 
+6090909_89          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1508195,gres/g+ 
+6090909_90          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1261727,gres/g+ 
+6090909_91          emri-simulate    TIMEOUT   00:30:10 billing=12,cpu=12,energy=1261727,gres/g+ 
+6090909_92          emri-simulate    TIMEOUT   00:30:29 billing=12,cpu=12,energy=1560816,gres/g+ 
+6090909_93          emri-simulate    TIMEOUT   00:30:21 billing=12,cpu=12,energy=1403394,gres/g+ 
+6090909_94          emri-simulate    TIMEOUT   00:30:05 billing=12,cpu=12,energy=1395403,gres/g+ 
+6090909_95          emri-simulate    TIMEOUT   00:30:05 billing=12,cpu=12,energy=1395403,gres/g+ 
+6090909_96          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1346271,gres/g+ 
+6090909_97          emri-simulate    TIMEOUT   00:30:01 billing=12,cpu=12,energy=1513043,gres/g+ 
+6090909_98          emri-simulate    TIMEOUT   00:30:03 billing=12,cpu=12,energy=1597636,gres/g+ 
+6090909_99          emri-simulate    TIMEOUT   00:30:25 billing=12,cpu=12,energy=1136146,gres/g+ 
+6090911_0           emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=106303,mem=320+ 
+6090911_1           emri-evaluate  COMPLETED   00:03:10 billing=16,cpu=16,energy=100764,mem=320+ 
+6090911_2           emri-evaluate  COMPLETED   00:02:58 billing=16,cpu=16,energy=108099,mem=320+ 
+6090911_3           emri-evaluate  COMPLETED   00:03:29 billing=16,cpu=16,energy=143068,mem=320+ 
+6090911_4           emri-evaluate  COMPLETED   00:03:05 billing=16,cpu=16,energy=125637,mem=320+ 
+6090911_5           emri-evaluate  COMPLETED   00:03:04 billing=16,cpu=16,energy=119588,mem=320+ 
+6090911_6           emri-evaluate  COMPLETED   00:03:13 billing=16,cpu=16,energy=140117,mem=320+ 
+6090911_7           emri-evaluate  COMPLETED   00:03:11 billing=16,cpu=16,energy=139975,mem=320+ 
+6090911_8           emri-evaluate  COMPLETED   00:03:13 billing=16,cpu=16,energy=130164,mem=320+ 
+6090911_9           emri-evaluate  COMPLETED   00:02:59 billing=16,cpu=16,energy=66719,mem=3200+ 
+6090911_10          emri-evaluate  COMPLETED   00:03:00 billing=16,cpu=16,energy=95884,mem=3200+ 
+6090911_11          emri-evaluate  COMPLETED   00:02:59 billing=16,cpu=16,energy=92422,mem=3200+ 
+6090911_12          emri-evaluate  COMPLETED   00:03:14 billing=16,cpu=16,energy=141178,mem=320+ 
+6090911_13          emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=112832,mem=320+ 
+6090911_14          emri-evaluate  COMPLETED   00:03:05 billing=16,cpu=16,energy=112832,mem=320+ 
+6090911_15          emri-evaluate  COMPLETED   00:03:07 billing=16,cpu=16,energy=117697,mem=320+ 
+6090911_16          emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=92027,mem=3200+ 
+6090911_17          emri-evaluate  COMPLETED   00:03:17 billing=16,cpu=16,energy=87672,mem=3200+ 
+6090911_18          emri-evaluate  COMPLETED   00:03:02 billing=16,cpu=16,energy=85540,mem=3200+ 
+6090911_19          emri-evaluate  COMPLETED   00:03:09 billing=16,cpu=16,energy=120516,mem=320+ 
+6090911_20          emri-evaluate  COMPLETED   00:03:04 billing=16,cpu=16,energy=106977,mem=320+ 
+6090911_21          emri-evaluate  COMPLETED   00:03:02 billing=16,cpu=16,energy=69402,mem=3200+ 
+6090911_22          emri-evaluate  COMPLETED   00:03:02 billing=16,cpu=16,energy=69402,mem=3200+ 
+6090911_23          emri-evaluate  COMPLETED   00:03:02 billing=16,cpu=16,energy=72405,mem=3200+ 
+6090911_24          emri-evaluate  COMPLETED   00:03:01 billing=16,cpu=16,energy=69402,mem=3200+ 
+6090911_25          emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=72405,mem=3200+ 
+6090911_26          emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=121035,mem=320+ 
+6090911_27          emri-evaluate  COMPLETED   00:03:01 billing=16,cpu=16,energy=97683,mem=3200+ 
+6090911_28          emri-evaluate  COMPLETED   00:03:00 billing=16,cpu=16,energy=97683,mem=3200+ 
+6090911_29          emri-evaluate  COMPLETED   00:03:00 billing=16,cpu=16,energy=90247,mem=3200+ 
+6090911_30          emri-evaluate  COMPLETED   00:03:00 billing=16,cpu=16,energy=80743,mem=3200+ 
+6090911_31          emri-evaluate  COMPLETED   00:03:00 billing=16,cpu=16,energy=106492,mem=320+ 
+6090911_32          emri-evaluate  COMPLETED   00:03:04 billing=16,cpu=16,energy=106492,mem=320+ 
+6090911_33          emri-evaluate  COMPLETED   00:02:52 billing=16,cpu=16,energy=103426,mem=320+ 
+6090911_34          emri-evaluate  COMPLETED   00:04:15 billing=16,cpu=16,energy=190694,mem=320+ 
+6090911_35          emri-evaluate  COMPLETED   00:02:56 billing=16,cpu=16,energy=126700,mem=320+ 
+6090911_36          emri-evaluate  COMPLETED   00:02:57 billing=16,cpu=16,energy=111228,mem=320+ 
+6090911_37          emri-evaluate  COMPLETED   00:03:06 billing=16,cpu=16,energy=128247,mem=320+ 
+6090911_38          emri-evaluate  COMPLETED   00:03:03 billing=16,cpu=16,energy=125156,mem=320+ 
+6090911_39          emri-evaluate  COMPLETED   00:03:05 billing=16,cpu=16,energy=129126,mem=320+ 
+6090911_40          emri-evaluate  COMPLETED   00:02:54 billing=16,cpu=16,energy=64441,mem=3200+ 
+result: READ
+note: run at least 30 s after the squeue of R-0.8; the cut columns ('+') are sacct's own output at the width the sheet gives.
+
+=== R-2.1   2026-12-15T15:40:10+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; cd $WS/injection_pool_mix200k_20260728 && ls -1 *.csv | wc -l && ls -1 *.csv | sort | xargs md5sum | md5sum'
+expected: 707
+75f4030d5d3b0405fd948049bef5767e  -
+exit code: 0
+output:
+707
+75f4030d5d3b0405fd948049bef5767e  -
+result: MATCH
+
+=== R-2.2   2026-12-15T15:40:11+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; md5sum $WS/run_20260729_seed61000/simulations/prepared_cramer_rao_bounds.csv'
+expected: 9a1f2a14384a9281c97ca3be312ddaab
+exit code: 0
+output:
+9a1f2a14384a9281c97ca3be312ddaab  /pfs/work9/workspace/scratch/st_ac147838-emri2/run_20260729_seed61000/simulations/prepared_cramer_rao_bounds.csv
+result: MATCH
+
+=== R-2.3   2026-12-15T15:40:14+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; md5sum ~/darksiren-emri/darksiren_emri/galaxy_catalogue/reduced_galaxy_catalogue.csv'
+expected: c52c13b5cab61f6b3f04bbe202550969
+exit code: 0
+output:
+c52c13b5cab61f6b3f04bbe202550969  /home/st/st_us-403333/st_ac147838/darksiren-emri/darksiren_emri/galaxy_catalogue/reduced_galaxy_catalogue.csv
+result: MATCH
+
+=== R-2.4   2026-12-15T15:40:15+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; md5sum $WS/run_20260729_seed64000_h0p67/simulations/prepared_cramer_rao_bounds.csv'
+expected: 8e9253fef42f574c569a04a3e19299ab
+exit code: 0
+output:
+8e9253fef42f574c569a04a3e19299ab  /pfs/work9/workspace/scratch/st_ac147838-emri2/run_20260729_seed64000_h0p67/simulations/prepared_cramer_rao_bounds.csv
+result: MATCH
+
+=== R-3.1   2026-12-15T15:40:16+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; grep -h -m1 -i "seed" $WS/injection_pool_mix200k_20260728/../*mix200k*/*.out 2>/dev/null | head; ls $WS | grep -i mix200k'
+expected: none on the sheet
+exit code: 0
+output:
+injection_pool_mix200k_20260728
+result: READ
+
+=== R-3b.1   2026-12-15T15:40:17+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls $WS | grep -i -E "mix200k|inject"'
+expected: none on the sheet
+exit code: 0
+output:
+injection_20260331-115531_seed42
+injection_20260331-115657_seed42
+injection_20260331-115926_seed42
+injection_20260331-115937_seed42
+injection_20260331-120147_seed42
+injection_20260331-121331_seed42
+injection_20260331-185534_seed42
+injection_20260331-204506_seed43
+injection_20260331-231054_seed44
+injection_20260620-211950_seed43000
+injection_20260620-213449_seed43000
+injection_20260628-184208_seed700
+injection_20260703-112746_seed46910
+injection_20260703-121334_seed47000
+injection_20260703-121355_seed47300
+injection_20260703-123935_seed47300
+injection_20260728-080420_seed51000
+injection_20260728-082426_seed51100
+injection_20260728-112717_seed53000
+injection_20260728-114209_seed54000
+injection_20260728-115535_seed54100
+injection_20260728-123604_seed55000
+injection_20260728-131611_seed56000
+injection_pool_depth15_50k
+injection_pool_mix200k_20260728
+inject_submit.log
+RETIRED_injection_20260703-111901_seed46900_unstamped
+result: READ
+
+=== R-3b.2   2026-12-15T15:40:18+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls -l $WS/injection_pool_mix200k_20260728 | head -5'
+expected: none on the sheet
+exit code: 0
+output:
+total 2828
+lrwxrwxrwx 1 st_ac147838 st_us-403333 133 Sep 23 16:41 injection_h_0p73_task_0.csv -> /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/simulations/injections/injection_h_0p73_task_0.csv
+lrwxrwxrwx 1 st_ac147838 st_us-403333 133 Sep 23 16:41 injection_h_0p73_task_100.csv -> /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-115535_seed54100/simulations/injections/injection_h_0p73_task_0.csv
+lrwxrwxrwx 1 st_ac147838 st_us-403333 133 Sep 23 16:41 injection_h_0p73_task_101.csv -> /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-115535_seed54100/simulations/injections/injection_h_0p73_task_1.csv
+lrwxrwxrwx 1 st_ac147838 st_us-403333 133 Sep 23 16:41 injection_h_0p73_task_102.csv -> /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-115535_seed54100/simulations/injections/injection_h_0p73_task_2.csv
+result: READ
+
+=== R-3b.3   2026-12-15T15:40:19+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; head -2 $WS/injection_pool_mix200k_20260728/injection_h_0p73_task_0.csv'
+expected: none on the sheet
+exit code: 0
+output:
+z,M,phiS,qS,SNR,h_inj,luminosity_distance,z_cut,code_rev,stratum
+1.1854560453000973,271188.75664953067,4.675580860815496,1.7808384300592186,7.714188858826514,0.73,7.967239382239753,1.5,a9f29e82dee4d52668297459a11a2de85a1fbd22,a
+result: READ
+choice of source directory: injection_20260728-114209_seed54000, because R-3b.2 shows links and task_0 links into it (sheet: 'the one directory that task_0 links into'). R-3 printed no seed, so R-3b was run.
+
+=== R-3b.4   2026-12-15T15:40:26+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls $WS/injection_20260728-114209_seed54000/run_metadata*.json $WS/injection_20260728-114209_seed54000/simulations/run_metadata*.json 2>/dev/null | wc -l'
+expected: none on the sheet
+exit code: 0
+output:
+60
+result: READ
+
+=== R-3b.5   2026-12-15T15:40:27+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; grep -H "" $WS/injection_20260728-114209_seed54000/run_metadata_0.json $WS/injection_20260728-114209_seed54000/run_metadata_19.json $WS/injection_20260728-114209_seed54000/simulations/run_metadata_0.json $WS/injection_20260728-114209_seed54000/simulations/run_metadata_19.json 2>/dev/null'
+expected: none on the sheet
+exit code: 2
+output:
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:{
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "git_commit": "a9f29e82dee4d52668297459a11a2de85a1fbd22",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "timestamp": "2026-07-28T11:43:21.634861",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "random_seed": 54000,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "cli_args": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "working_directory": "/pfs/work9/workspace/scratch/st_ac147838-emri/injection_20260728-114209_seed54000",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "simulation_steps": 100,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "simulation_index": 0,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "evaluate": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "h_value": 0.73,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "h_values": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "snr_analysis": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "injection_campaign": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "injection_mixture": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "seed": 54000,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "generate_figures": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "use_gpu": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "num_workers": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "log_level": "INFO",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "combine": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "strategy": "physics-floor",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "generate_interactive": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "save_baseline": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "compare_baseline": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "catalog_only": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "allow_low_pdet_coverage": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "prescreen_audit": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "snapshot_ics": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "pdet_dl_bins": 60,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "pdet_mass_bins": 40,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "pdet_estimator": "local_linear",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "pdet_z_resolved": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "pdet_wbh_z_resolved": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "fisher_cond_threshold": 1e+16,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "host_z_kernel": "auto",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "host_mass_kernel": "auto",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "normalization_mode": "generator_marginal",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "smear_global_selection": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "max_redshift": null
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  },
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "slurm": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "SLURM_JOB_ID": "6073227",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "SLURM_ARRAY_TASK_ID": "0",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "SLURM_NODELIST": "uc2n562",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "CUDA_VISIBLE_DEVICES": "0",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "HOSTNAME": "uc2n562"
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  },
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "injection_mixture": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  "injection_stratum_counts": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "a": 47,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "b": 35,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:    "c": 18
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:  }
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_0.json:}
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:{
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "git_commit": "a9f29e82dee4d52668297459a11a2de85a1fbd22",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "timestamp": "2026-07-28T11:43:27.986471",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "random_seed": 54019,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "cli_args": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "working_directory": "/pfs/work9/workspace/scratch/st_ac147838-emri/injection_20260728-114209_seed54000",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "simulation_steps": 100,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "simulation_index": 19,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "evaluate": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "h_value": 0.73,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "h_values": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "snr_analysis": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "injection_campaign": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "injection_mixture": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "seed": 54019,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "generate_figures": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "use_gpu": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "num_workers": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "log_level": "INFO",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "combine": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "strategy": "physics-floor",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "generate_interactive": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "save_baseline": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "compare_baseline": null,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "catalog_only": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "allow_low_pdet_coverage": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "prescreen_audit": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "snapshot_ics": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "pdet_dl_bins": 60,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "pdet_mass_bins": 40,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "pdet_estimator": "local_linear",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "pdet_z_resolved": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "pdet_wbh_z_resolved": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "fisher_cond_threshold": 1e+16,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "host_z_kernel": "auto",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "host_mass_kernel": "auto",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "normalization_mode": "generator_marginal",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "smear_global_selection": false,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "max_redshift": null
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  },
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "slurm": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "SLURM_JOB_ID": "6073246",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "SLURM_ARRAY_TASK_ID": "19",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "SLURM_NODELIST": "uc2n569",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "CUDA_VISIBLE_DEVICES": "0",
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "HOSTNAME": "uc2n569"
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  },
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "injection_mixture": true,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  "injection_stratum_counts": {
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "a": 57,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "b": 20,
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:    "c": 23
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:  }
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/run_metadata_19.json:}
+result: READ
+note: exit code 2 comes from grep because the two simulations/run_metadata paths do not exist (errors hidden by 2>/dev/null, as the sheet wrote it); run_metadata_0 and _19 in the run directory itself were read.
+
+=== R-3b.6   2026-12-15T15:40:28+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls -v $WS/injection_20260728-114209_seed54000/logs/*.out | head -1; ls -rv $WS/injection_20260728-114209_seed54000/logs/*.out | head -1'
+expected: none on the sheet
+exit code: 0
+output:
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out
+result: READ
+
+=== R-3b.7   2026-12-15T15:40:35+01:00
+command:  cluster/agent_ssh.sh run 'grep -H -E "seed|BASE_SEED|Inj Steps|H Value|mixture" /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out'
+expected: none on the sheet
+exit code: 0
+output:
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out:  H Value:       0.73
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out:  Task Seed:     54000 (BASE_SEED=54000 + 0)
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out:  Inj Steps:     100
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out:  Run Dir:       /pfs/work9/workspace/scratch/st_ac147838-emri/injection_20260728-114209_seed54000
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_0.out:=== Task 0 completed (h=0.73, seed=54000) ===
+result: READ
+
+=== R-3b.8   2026-12-15T15:40:36+01:00
+command:  cluster/agent_ssh.sh run 'grep -H -E "seed|BASE_SEED|Inj Steps|H Value|mixture" /pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out'
+expected: none on the sheet
+exit code: 0
+output:
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out:  H Value:       0.73
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out:  Task Seed:     54059 (BASE_SEED=54000 + 59)
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out:  Inj Steps:     100
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out:  Run Dir:       /pfs/work9/workspace/scratch/st_ac147838-emri/injection_20260728-114209_seed54000
+/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_20260728-114209_seed54000/logs/inject_h_0_73_6073215_59.out:=== Task 59 completed (h=0.73, seed=54059) ===
+result: READ
+
+=== R-4.1   2026-12-15T15:40:37+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; ls -d $WS/run_20260902_graph1_headrebaseline_iiib'
+expected: none on the sheet
+exit code: 0
+output:
+/pfs/work9/workspace/scratch/st_ac147838-emri2/run_20260902_graph1_headrebaseline_iiib
+result: READ
+
+=== R-4.2   2026-12-15T15:40:38+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; md5sum $WS/run_20260902_graph1_headrebaseline_iiib/simulations/diagnostics/event_likelihoods.csv'
+expected: 8e6a2c18dc5838dd1d52641589243672
+exit code: 0
+output:
+8e6a2c18dc5838dd1d52641589243672  /pfs/work9/workspace/scratch/st_ac147838-emri2/run_20260902_graph1_headrebaseline_iiib/simulations/diagnostics/event_likelihoods.csv
+result: MATCH
+
+=== R-4.3   2026-12-15T15:40:48+01:00
+command:  rsync -avL --mkpath bwunicluster:/pfs/work9/workspace/scratch/st_ac147838-emri2/run_20260902_graph1_headrebaseline_iiib/simulations/diagnostics/event_likelihoods.csv ~/m336_reads/anchor_iiib_event_likelihoods.csv
+expected: none on the sheet
+exit code: 0
+output:
+receiving incremental file list
+event_likelihoods.csv
+
+sent 43 bytes  received 18.384.999 bytes  1.267.933,93 bytes/sec
+total size is 18.380.390  speedup is 1,00
+result: READ
+
+=== R-4.4   2026-12-15T15:41:02+01:00
+command:  md5sum ~/m336_reads/anchor_iiib_event_likelihoods.csv
+expected: 8e6a2c18dc5838dd1d52641589243672
+exit code: 0
+output:
+8e6a2c18dc5838dd1d52641589243672  /home/jasper/m336_reads/anchor_iiib_event_likelihoods.csv
+result: MATCH
+
+=== R-5.1   2026-12-15T15:40:39+01:00
+command:  cluster/agent_ssh.sh run 'WS=/pfs/work9/workspace/scratch/st_ac147838-emri2; cd $WS/injection_pool_mix200k_20260728 && md5sum injection_h_0p73_task_{0..19}.csv'
+expected: none on the sheet
+exit code: 0
+output:
+cd8926d4cbbb485e11ce625af244727b  injection_h_0p73_task_0.csv
+ed0052158ef12d2c2ccebf1a7f9e14f4  injection_h_0p73_task_1.csv
+b60b752bf8d94f629d10eb6e0aa7d494  injection_h_0p73_task_2.csv
+dee9f59deed2374f60be0060be7de16b  injection_h_0p73_task_3.csv
+17673fdb665167a9ef9536ec82f2ae56  injection_h_0p73_task_4.csv
+b94680295370b2f2f1932f99c7d90c6d  injection_h_0p73_task_5.csv
+ccaef8154da5e2f051f50d4ef7af79d0  injection_h_0p73_task_6.csv
+1e7176e980fbf70345a156311c269f55  injection_h_0p73_task_7.csv
+6985e5abec97084ccc5c6572be9ae32a  injection_h_0p73_task_8.csv
+5ceff7a61df29eff9841853f347d427e  injection_h_0p73_task_9.csv
+afaec5f6c490b6e08a979a43904e4c1e  injection_h_0p73_task_10.csv
+8b48d1e928ab9a81a8a378bd55af388b  injection_h_0p73_task_11.csv
+b5a595f5c3bf5001004f3d04d114f516  injection_h_0p73_task_12.csv
+36f2cfd68d928ed7b43410c9d75e677f  injection_h_0p73_task_13.csv
+ef27d84aedb945c714331688629d2c45  injection_h_0p73_task_14.csv
+baab21db64aecd2df3808181e14a1ae4  injection_h_0p73_task_15.csv
+461e8628d68a5083b1e24c08c9d8171e  injection_h_0p73_task_16.csv
+ae5da8ae717c5bd253ef9c451cef4c46  injection_h_0p73_task_17.csv
+b30d97217f7051160f5f4e337d926934  injection_h_0p73_task_18.csv
+9c843997cd1e730f8898c7718cc73de7  injection_h_0p73_task_19.csv
+result: READ
+
+=== R-5.2   2026-12-15T15:41:02+01:00
+command:  rsync -avL --mkpath bwunicluster:/pfs/work9/workspace/scratch/st_ac147838-emri2/injection_pool_mix200k_20260728/injection_h_0p73_task_{0..19}.csv ~/m336_reads/pool_of_record_t0-19/
+expected: none on the sheet
+exit code: 0
+output:
+receiving incremental file list
+created 1 directory for /home/jasper/m336_reads/pool_of_record_t0-19
+injection_h_0p73_task_0.csv
+injection_h_0p73_task_1.csv
+injection_h_0p73_task_10.csv
+injection_h_0p73_task_11.csv
+injection_h_0p73_task_12.csv
+injection_h_0p73_task_13.csv
+injection_h_0p73_task_14.csv
+injection_h_0p73_task_15.csv
+injection_h_0p73_task_16.csv
+injection_h_0p73_task_17.csv
+injection_h_0p73_task_18.csv
+injection_h_0p73_task_19.csv
+injection_h_0p73_task_2.csv
+injection_h_0p73_task_3.csv
+injection_h_0p73_task_4.csv
+injection_h_0p73_task_5.csv
+injection_h_0p73_task_6.csv
+injection_h_0p73_task_7.csv
+injection_h_0p73_task_8.csv
+injection_h_0p73_task_9.csv
+
+sent 404 bytes  received 325.334 bytes  217.158,67 bytes/sec
+total size is 324.077  speedup is 0,99
+result: READ
+
+=== R-5.3   2026-12-15T15:41:03+01:00
+command:  md5sum ~/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_{0..19}.csv
+expected: equal to R-5.1, 20 of 20
+exit code: 0
+output:
+cd8926d4cbbb485e11ce625af244727b  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_0.csv
+ed0052158ef12d2c2ccebf1a7f9e14f4  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_1.csv
+b60b752bf8d94f629d10eb6e0aa7d494  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_2.csv
+dee9f59deed2374f60be0060be7de16b  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_3.csv
+17673fdb665167a9ef9536ec82f2ae56  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_4.csv
+b94680295370b2f2f1932f99c7d90c6d  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_5.csv
+ccaef8154da5e2f051f50d4ef7af79d0  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_6.csv
+1e7176e980fbf70345a156311c269f55  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_7.csv
+6985e5abec97084ccc5c6572be9ae32a  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_8.csv
+5ceff7a61df29eff9841853f347d427e  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_9.csv
+afaec5f6c490b6e08a979a43904e4c1e  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_10.csv
+8b48d1e928ab9a81a8a378bd55af388b  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_11.csv
+b5a595f5c3bf5001004f3d04d114f516  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_12.csv
+36f2cfd68d928ed7b43410c9d75e677f  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_13.csv
+ef27d84aedb945c714331688629d2c45  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_14.csv
+baab21db64aecd2df3808181e14a1ae4  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_15.csv
+461e8628d68a5083b1e24c08c9d8171e  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_16.csv
+ae5da8ae717c5bd253ef9c451cef4c46  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_17.csv
+b30d97217f7051160f5f4e337d926934  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_18.csv
+9c843997cd1e730f8898c7718cc73de7  /home/jasper/m336_reads/pool_of_record_t0-19/injection_h_0p73_task_19.csv
+result: MATCH
+
+=== SUMMARY
+MATCH: 14  R-0.2 R-0.3 R-0.4 R-0.5 R-0.6 R-0.7 R-0.9 R-2.1 R-2.2 R-2.3 R-2.4 R-4.2 R-4.4 R-5.3
+MISMATCH: 0  
+READ: 17  R-0.1 R-0.8 R-1.1 R-1.2 R-3.1 R-3b.1 R-3b.2 R-3b.3 R-3b.4 R-3b.5 R-3b.6 R-3b.7 R-3b.8 R-4.1 R-4.3 R-5.1 R-5.2
+refused commands: none
+fetched: anchor_iiib_event_likelihoods.csv (1 file); pool_of_record_t0-19/ (20 csv files + MD5_cluster.txt)

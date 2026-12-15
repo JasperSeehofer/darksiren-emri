@@ -1,0 +1,8 @@
+M336 reads, round 1 — complete. Written 2026-12-15T15:42:05+01:00 on the laptop.
+steps run: R-0, R-1, R-2, R-3, R-3b (one source directory: injection_20260728-114209_seed54000), R-4, R-5
+results: 14 MATCH, 0 MISMATCH, 17 READ (no expectation on the sheet)
+mismatches: none
+refused commands: none
+files copied: 23 = READS.txt, reads/anchor_iiib_event_likelihoods.csv, reads/pool_of_record_t0-19/ (20 csv + MD5_cluster.txt); md5s equal on the laptop and the brain host
+READS.txt md5: 7c04ea26db292d8c7375747e9d39076d
+cluster: read-only; nothing submitted, written, moved or checked out
