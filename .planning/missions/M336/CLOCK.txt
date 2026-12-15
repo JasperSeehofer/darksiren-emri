@@ -45,3 +45,6 @@ match rule_block_hashes.py
 2026-12-15 14:01:13 CET | M336-darksiren-blind-test-launch cc tokens 868k cap 4.3M wall 0h19m/8.0h cost: known warned - capped - at 2026-12-15T14:00:44+01:00  | item 6 wait 1 of 3 ended; READS.DONE absent
 2026-12-15 14:10:57 CET | M336-darksiren-blind-test-launch cc tokens 939k cap 4.3M wall 0h29m/8.0h cost: known warned - capped - at 2026-12-15T14:09:56+01:00  | item 6 wait 2 of 3 ended; READS.DONE absent
 2026-12-15 14:20:03 CET | M336-darksiren-blind-test-launch cc tokens 974k cap 4.3M wall 0h38m/8.0h cost: known warned - capped - at 2026-12-15T14:19:09+01:00  | item 6 wait 3 of 3 ended; READS.DONE absent
+2026-12-15 14:20:15 CET | M336-darksiren-blind-test-launch cc tokens 974k cap 4.3M wall 0h39m/8.0h cost: known warned - capped - at 2026-12-15T14:20:09+01:00  | item 7 start
+== Law 10: merged main 470023db at 14:20
+2026-12-15 14:21:26 CET | M336-darksiren-blind-test-launch cc tokens 1.05M cap 4.3M wall 0h40m/8.0h cost: known warned - capped - at 2026-12-15T14:21:13+01:00  | before REPORT

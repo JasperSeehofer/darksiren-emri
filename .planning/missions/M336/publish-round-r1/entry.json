@@ -1,0 +1,59 @@
+{
+ "id": "m336-r1",
+ "title": "Dark siren: the blind test launch package",
+ "date": "2026-12-15",
+ "mission": "M336",
+ "status": "open",
+ "summary": "The preparation for the blind test is ready for your ruling. Nothing was drawn, nothing ran on the cluster, and no ratified file was edited. The note holds your date: verdict by 31 January 2027, launch by 15 January. Whether the 15 December rule fired is yours to say: ratifying the note accepts the reading that your words and your date extend it. The package also has the job for the small test pool, the check that decides whether the existing pool may be reused, and the plan from launch to verdict. One problem needs a separate ruling from you before the small test pool runs: the ratified pairing check cannot pass as it is worded. It compares the code version stamp, and two columns that the old files do not have. Left as it is, it would send us to the 250 GPU-hour path for a bookkeeping reason. The cluster reads had not come back when this was written. After you ratify and land, and once the pool's seeds are on record, you get one line for your laptop session. It moves the cluster checkout, checks that it is ready, runs one short test task, then nineteen, and puts the checkout back. Your unsaved edit of one cluster file has to be cleared for that; a copy is kept, and the session asks you first. The workspace ends on 11 February: please extend it before the launch. Landing is offered on the mission page once an independent check has passed.",
+ "questions": [
+  {
+   "text": "You said on 15 December that the research goes on. A dated note records your words, your new date, the laptop route for cluster steps, the workspace's end date, a corrected table name for the reader's self-check and two launch-order rules. It adds to the ratified rules and edits none. Ratify it?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing is ratified; the launch stays blocked until you ratify the note."
+    },
+    {
+     "label": "Ratify the note",
+     "consequence": "The note binds from your tap. The next round books it and builds the launch scripts."
+    },
+    {
+     "label": "Something else, I'll write it",
+     "consequence": "Your words go to the overseer; nothing is ratified until you say so.",
+     "free": true
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Ratify the note",
+   "Something else, I'll write it"
+  ]
+ ],
+ "kind": [
+  "ruling"
+ ],
+ "yes": [
+  ""
+ ],
+ "links": [
+  {
+   "label": "The dated note (react)",
+   "href": "/app/previews/m336-r1/ERRATUM_m2_20261215.md",
+   "role": "react"
+  },
+  {
+   "label": "The launch plan (context)",
+   "href": "/app/previews/m336-r1/LAUNCH_PLAN.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m336-r1/REPORT-R1.md",
+   "role": "context"
+  }
+ ]
+}
