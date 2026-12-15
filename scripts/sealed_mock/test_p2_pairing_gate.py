@@ -148,24 +148,62 @@ def test_pilot_reads_one_task_only(
     assert gate.main(args) == 2
 
 
-def test_code_rev_and_missing_columns_unpair_as_e5_is_worded(
+def drop_new_columns(record: Path) -> None:
+    """Give the record files the older layout, without ``t_plunge_yr`` and ``p0``."""
+    for path in record.glob("*.csv"):
+        pd.read_csv(path, dtype=str).drop(columns=["t_plunge_yr", "p0"]).to_csv(path, index=False)
+
+
+def test_pairing_note_pairs_across_code_rev_and_one_sided_columns(
     pools: tuple[Path, Path, Path, str],
 ) -> None:
-    """E-5 compares every column but three, so a provenance difference alone unpairs the pools."""
-    small, record, manifest, pin = pools
+    """Block X8: the code stamp is not compared, and one-sided columns are only listed."""
+    small, record, manifest, _ = pools
     for task in range(gate.K_TASKS):
         edit_small(small, task, "code_rev", ROWS_PER_TASK, "b" * 40)
+    drop_new_columns(record)
+    out = gate.run_gate(small, record, manifest, manifest_md5=make_manifest(record, manifest))
+    assert out["verdict"] == gate.PASS
+    assert out["match_fraction"] == 1.0
+    assert out["match_fraction_e5_literal"] == 0.0
+    assert out["compared_columns"] == ["z", "M", "phiS", "qS", "z_cut", "stratum"]
+    assert out["columns_only_in_small"] == ["p0", "t_plunge_yr"]
+    assert out["columns_only_in_record"] == []
+    assert out["excluded_columns"] == ["h_inj", "luminosity_distance", "SNR", "code_rev"]
+    assert out["max_abs_delta_pdet"] < 1e-9
+
+
+def test_a_shared_column_still_unpairs(pools: tuple[Path, Path, Path, str]) -> None:
+    small, record, manifest, pin = pools
+    for task in range(gate.K_TASKS):
+        edit_small(small, task, "z_cut", ROWS_PER_TASK, "2.0")
     out = gate.run_gate(small, record, manifest, manifest_md5=pin)
     assert out["verdict"] == gate.UNPAIRED
     assert out["match_fraction"] == 0.0
-    assert out["match_fraction_draw_columns"] == 1.0
 
-    for path in record.glob("*.csv"):
-        pd.read_csv(path, dtype=str).drop(columns=["t_plunge_yr", "p0"]).to_csv(path, index=False)
-    out = gate.run_gate(small, record, manifest, manifest_md5=make_manifest(record, manifest))
-    assert out["verdict"] == gate.UNPAIRED
-    assert out["columns_only_in_small"] == ["p0", "t_plunge_yr"]
-    assert out["match_fraction_draw_columns"] == 1.0
+
+def test_pilot_under_the_pairing_note(pools: tuple[Path, Path, Path, str]) -> None:
+    small, record, manifest, _ = pools
+    for task in range(1, gate.K_TASKS):
+        (small / gate.task_file(gate.H_SMALL, task)).unlink()
+    edit_small(small, 0, "code_rev", ROWS_PER_TASK, "b" * 40)
+    drop_new_columns(record)
+    pin = make_manifest(record, manifest)
+    out = gate.run_gate(small, record, manifest, manifest_md5=pin, pilot=True)
+    assert out["verdict"] == gate.PILOT_PASS
+    assert out["match_fraction_e5_literal"] == 0.0
+
+
+def test_pairing_note_fails_closed() -> None:
+    """Without z or M, or with a compared set that differs between tasks, there is no verdict."""
+    with pytest.raises(gate.GateError, match="lack"):
+        gate.compared_columns(
+            ["z", "SNR", "h_inj", "luminosity_distance", "code_rev"], ["z", "M", "SNR"]
+        )
+    a = pd.DataFrame({"z": ["0.1"], "M": ["1e5"], "phiS": ["1.0"]})
+    b = pd.DataFrame({"z": ["0.1"], "M": ["1e5"]})
+    with pytest.raises(gate.GateError, match="differ"):
+        gate.pair_rows({0: a, 1: b}, {0: a, 1: a})
 
 
 def test_list_md5_order_is_the_manifest_order() -> None:

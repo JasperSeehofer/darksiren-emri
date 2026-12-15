@@ -135,3 +135,41 @@ rc=0
 $ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md | diff - /tmp/m337-TpHz60/h0.txt && echo 'nine, seven and both file hashes equal to S0'
 nine, seven and both file hashes equal to S0
 rc=0
+## 2026-12-15 21:41:39 CET | S2 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ grep -Rn -e 'pairing_gate'  -e 099d35077bb4159b -e 3bee1bc4aa32e399 -e d43787088a67 -e 469b5e85784a4401 -e 7a46d1f8a13207a9 -e efcb5d959e79 -- .planning/research docs results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock .planning/missions/M336/RATIFICATION.md .planning/missions/M162-t1-governance-package results/campaign51_20260728/realistic_20260729/gate_b_20260730/BIAS_HISTORY_LEDGER.md
+.planning/research/THREAD.md:389:The note's section "Implementation notes" (outside the block, not hashed) is ORCHESTRATOR-DERIVED, not rule text. The gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block from this mission's next commit.
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md:26:How the gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block above. These are the choices of this mission's overseer, not the author's words.
+rc=0
+## 2026-12-15 21:42:22 CET | host | MemAvailable 3379 MB | landing: none
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py scripts/sealed_mock/test_draw_sealed_h.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -20
+..................                                                       [100%]
+18 passed in 2.76s
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+All checks passed!
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff format --check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+2 files already formatted
+rc=0
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --cache-dir=/tmp/m337-TpHz60/mypy scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py 2>&1 | tail -5
+scripts/sealed_mock/test_p2_pairing_gate.py:9: error: Cannot find implementation or library stub for module named "p2_pairing_gate"  [import-not-found]
+scripts/sealed_mock/test_p2_pairing_gate.py:9: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+scripts/sealed_mock/test_p2_pairing_gate.py:63: error: Returning Any from function declared to return "str"  [no-any-return]
+Found 2 errors in 1 file (checked 2 source files)
+rc=0
+$ EXTRA=MYPYPATH=scripts/sealed_mock capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --cache-dir=/tmp/m337-TpHz60/mypy scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py 2>&1 | tail -5
+scripts/sealed_mock/p2_pairing_gate.py: error: Source file found twice under different module names: "scripts.sealed_mock.p2_pairing_gate" and "p2_pairing_gate"
+scripts/sealed_mock/p2_pairing_gate.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+scripts/sealed_mock/p2_pairing_gate.py: note: Common resolutions include: a) adding `__init__.py` somewhere, b) using `--explicit-package-bases` or adjusting MYPYPATH
+Found 1 error in 1 file (errors prevented further checking)
+rc=0
+$ (cd /tmp/m337-TpHz60/tmp && EXTRA= capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --config-file /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/pyproject.toml --cache-dir=/tmp/m337-TpHz60/mypy2 test_old.py 2>&1 | tail -4) # same file at a8612689, no MYPYPATH
+test_old.py:13: error: Skipping analyzing "darksiren_emri.physical_relations": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+test_old.py:13: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+test_old.py:63: error: Returning Any from function declared to return "str"  [no-any-return]
+Found 3 errors in 1 file (checked 1 source file)
+rc=0
+$ git hash-object scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+54a02d156e89d8b2dd707d679219214db23dad3c
+70fbeca8fb83cef385a1681871b643cb1795be59
+rc=0

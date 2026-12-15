@@ -1,12 +1,16 @@
 """P2 pairing and invariance gate for the T-1 small test pool (erratum E-5, mission M336).
 
-Implements rule block E-5 of ``ERRATUM_m2_R27_R28.md`` as written. Two checks, in this order:
+Implements rule block E-5 of ``ERRATUM_m2_R27_R28.md``, with P2-0's column list as the author ruled
+it on 2026-12-15 19:42 (``ERRATUM_m2_20261215_pairing.md``, block X8). Two checks, in this order:
 
 P2-0, pairing
     Small-pool rows (h = 0.67) are matched to rows of the SAME task of the pool of record
-    (h = 0.73) by exact equality of every column except ``h_inj``, ``luminosity_distance`` and
-    ``SNR``. Passes if at least 95 % of the small-pool rows find a match. Below that the
-    verdict is ``FAILED (unpaired)`` and the second check is not computed.
+    (h = 0.73) by exact equality of every column both files of the task have, except ``h_inj``,
+    ``luminosity_distance``, ``SNR`` and the code stamp ``code_rev``. Columns only one file has
+    are listed, not compared. Passes if at least 95 % of the small-pool rows find a match. Below
+    that the verdict is ``FAILED (unpaired)`` and the second check is not computed. The gate
+    refuses, with no verdict, if the compared columns lack ``z`` or ``M`` or differ between tasks
+    (the note's implementation notes: a choice of mission M337, not the author's words).
 
 Invariance
     The production survival grid (60 d_L bins x 40 M bins, ``local_linear``, z-resolved) is built
@@ -16,8 +20,8 @@ Invariance
 
 Where E-5 leaves a choice open, the stricter reading is taken, except in the last point:
 
-* "exact equality" is equality of the text in the CSV files, column by column. A column that
-  exists on one side only counts as unequal, so no row matches.
+* "exact equality" is equality of the text in the CSV files, column by column, on the compared
+  columns of the pairing note.
 * Each row of the pool of record is used at most once; tasks are never mixed.
 * Both surfaces that E-5's grid names are compared, and the larger difference counts: the with-mass
   surface at every (d_L, M) centre, and the z-resolved surface at every d_L centre on all 121
@@ -34,8 +38,8 @@ Where E-5 leaves a choice open, the stricter reading is taken, except in the las
 Every file of the pool of record is first checked against ``POOL_MANIFEST.md5``; a difference is a
 refusal, not a verdict. The script reads only the two folders and the manifest, all at public h.
 
-``match_fraction_draw_columns`` in the output is a diagnostic, NOT verdict-bearing: the same fraction
-on the columns both sides have, without the provenance column ``code_rev``.
+``match_fraction_e5_literal`` in the output is a diagnostic, NOT verdict-bearing: the fraction under
+E-5 as worded (every column except its three; a column on one side only counts as unequal).
 
 Usage::
 
@@ -75,6 +79,8 @@ from darksiren_emri.constants import SNR_THRESHOLD  # noqa: E402
 K_TASKS = 20
 H_SMALL, H_RECORD = 0.67, 0.73
 EXCLUDED_COLUMNS = ("h_inj", "luminosity_distance", "SNR")
+CODE_STAMP_COLUMN = "code_rev"
+PAIRING_NOTE = "ERRATUM_m2_20261215_pairing.md"
 MIN_MATCH_FRACTION = 0.95
 MAX_ABS_DELTA_PDET = 1e-3
 DL_BINS, MASS_BINS, ESTIMATOR = 60, 40, "local_linear"
@@ -106,6 +112,7 @@ class Pairing:
     n_small: int
     n_record: int
     n_matched: int
+    columns: tuple[str, ...] = ()  # the compared columns (empty for the literal E-5 diagnostic)
 
     @property
     def fraction(self) -> float:
@@ -175,29 +182,50 @@ def load_tasks(folder: Path, h: float, tasks: list[int]) -> dict[int, pd.DataFra
     return frames
 
 
+def compared_columns(small_cols: list[str], record_cols: list[str]) -> list[str]:
+    """The pairing note's columns (block X8): in both files, minus E-5's three and the code stamp."""
+    cols = [
+        c
+        for c in small_cols
+        if c in record_cols and c not in EXCLUDED_COLUMNS and c != CODE_STAMP_COLUMN
+    ]
+    missing = [c for c in ("z", "M") if c not in cols]
+    if missing:
+        raise GateError(f"compared columns {cols} lack {missing}; the pairing note refuses")
+    return cols
+
+
 def pair_rows(
     small: dict[int, pd.DataFrame],
     record: dict[int, pd.DataFrame],
     *,
-    draw_columns_only: bool = False,
+    literal_e5: bool = False,
 ) -> Pairing:
-    """P2-0: match rows task by task on every column but the three excluded ones.
+    """P2-0: match rows task by task on the compared columns of the pairing note.
 
-    ``draw_columns_only`` is the diagnostic variant (common columns, without ``code_rev``).
+    ``literal_e5`` is the diagnostic variant: E-5 as worded, every column but its three, and no
+    match at all when the two files do not have the same columns.
     """
     small_rows: dict[int, pd.DataFrame] = {}
     record_rows: dict[int, pd.DataFrame] = {}
     n_matched = 0
+    first: int | None = None
+    reference: list[str] = []
     for task, s in small.items():
         r = record[task]
-        s_cols = [c for c in s.columns if c not in EXCLUDED_COLUMNS]
-        r_cols = [c for c in r.columns if c not in EXCLUDED_COLUMNS]
-        if draw_columns_only:
-            cols = [c for c in s_cols if c in r_cols and c != "code_rev"]
-            comparable = bool(cols)
+        if literal_e5:
+            cols = [c for c in s.columns if c not in EXCLUDED_COLUMNS]
+            comparable = set(cols) == {c for c in r.columns if c not in EXCLUDED_COLUMNS}
         else:
-            cols = s_cols
-            comparable = set(s_cols) == set(r_cols)
+            cols = compared_columns(list(s.columns), list(r.columns))
+            comparable = True
+            if first is None:
+                first, reference = task, cols
+            elif set(cols) != set(reference):
+                raise GateError(
+                    f"compared columns of task {task} {sorted(cols)} differ from those of "
+                    f"task {first} {sorted(reference)}"
+                )
         s_idx: list[int] = []
         r_idx: list[int] = []
         if comparable:
@@ -217,6 +245,7 @@ def pair_rows(
         sum(len(f) for f in small.values()),
         sum(len(f) for f in record.values()),
         n_matched,
+        tuple(reference),
     )
 
 
@@ -352,7 +381,7 @@ def run_gate(
     small = load_tasks(small_dir, H_SMALL, tasks)
     record = load_tasks(record_dir, H_RECORD, tasks)
     pairing = pair_rows(small, record)
-    diagnostic = pair_rows(small, record, draw_columns_only=True)
+    literal = pair_rows(small, record, literal_e5=True)
 
     s_cols = {c for f in small.values() for c in f.columns}
     r_cols = {c for f in record.values() for c in f.columns}
@@ -364,10 +393,19 @@ def run_gate(
         "rows_matched": pairing.n_matched,
         "match_fraction": pairing.fraction,
         "match_fraction_required": MIN_MATCH_FRACTION,
+        "pairing_rule": (
+            f"{PAIRING_NOTE}, block X8: every column both files of a task have, except h_inj, "
+            "luminosity_distance, SNR and code_rev"
+        ),
+        "compared_columns": list(pairing.columns),
+        "excluded_columns": [*EXCLUDED_COLUMNS, CODE_STAMP_COLUMN],
         "columns_only_in_small": sorted(s_cols - r_cols),
         "columns_only_in_record": sorted(r_cols - s_cols),
-        "match_fraction_draw_columns": diagnostic.fraction,
-        "match_fraction_draw_columns_note": "diagnostic, not verdict-bearing",
+        "match_fraction_e5_literal": literal.fraction,
+        "match_fraction_e5_literal_note": (
+            "diagnostic, not verdict-bearing: E-5 as worded, before the author's ruling of "
+            "2026-12-15 19:42"
+        ),
         "small_pool_list_md5": list_md5(small_dir),
         "max_abs_delta_pdet": None,
         "max_abs_delta_pdet_allowed": MAX_ABS_DELTA_PDET,
