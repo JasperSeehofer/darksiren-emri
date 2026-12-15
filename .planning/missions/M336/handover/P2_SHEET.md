@@ -120,17 +120,30 @@ rsync -avL ~/m336_p2/p2_pilot ops@10.44.0.1:/home/ops/handover/M336/from-laptop/
 scp ~/m336_p2/P2_PILOT.DONE ops@10.44.0.1:/home/ops/handover/M336/from-laptop/P2_PILOT.DONE
 ```
 
-`P2_PILOT.DONE` (your file-writing tool, sent last): job id, state, elapsed time, node, partition,
-`<DATE>`, `<LANDED>`.
+`P2_PILOT.DONE` (your file-writing tool, sent last), exactly these seven lines and nothing else:
+
+```
+job: <JOBID_A>
+state: COMPLETED
+elapsed: <hh:mm:ss>
+node: <node>
+partition: <partition>
+date: <DATE>
+landed: <LANDED>
+```
 
 ## Step 4. Wait for the verdict
 
-The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. Look at
-most every five minutes, for at most three hours, with
-`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`. Past three hours
-tell the owner and end; he starts you again when the verdict is there. The checkout stays where it is.
-- First line exactly `GO`: step 5.
-- Anything else: no stage B; go to step 6.
+The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. The file
+is not there when you start to look; it comes later. Look at most every five minutes, for at most three
+hours, with
+`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`.
+- No file yet ("No such file or directory", or no output), or the brain host does not answer: that is
+  not a verdict. Keep looking.
+- The file is there and its first line is exactly `GO`: step 5.
+- The file is there and its first line is anything else: no stage B; go to step 6.
+- Three hours without a file: tell the owner and end; he starts you again when the verdict is there.
+  The checkout stays where it is.
 
 ## Step 5. Stage B: tasks 1 to 19
 
