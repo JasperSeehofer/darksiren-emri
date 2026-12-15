@@ -89,3 +89,49 @@ $ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest script
 ...............                                                          [100%]
 15 passed in 2.42s
 rc=0
+## 2026-12-15 21:41:21 CET | S1 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ sed -n 347p .planning/missions/M336/reads/READS.txt
+z,M,phiS,qS,SNR,h_inj,luminosity_distance,z_cut,code_rev,stratum
+rc=0
+$ sed -n '875,897p' darksiren_emri/main.py
+_INJECTION_COLUMNS = [
+    "z",
+    "M",
+    "phiS",
+    "qS",
+    "SNR",
+    "h_inj",
+    "luminosity_distance",
+    "z_cut",
+    "code_rev",
+    # Issue #51 stratified sampling measure (SIZING_ANALYSIS.md §4 option 1):
+    # 'a' = Babak M1 emcee population draw, 'b' = catalogue-coverage draw,
+    # 'c' = flat-(u, m) draw. Pure-a campaigns write 'a' for every row; the
+    # estimator treats an absent column as all-'a' (legacy pools).
+    "stratum",
+    # Plunge-window provenance (2026-07-28): drawn plunge time (yr; NaN under
+    # --snapshot_ics) and derived p0. NB _flush_injection_results writes with
+    # an explicit columns= list, so a key missing HERE is silently dropped —
+    # pilot #3 (job 6073215, 6k rows) shipped without these two columns for
+    # exactly that reason; optional for the estimator, so those rows stay valid.
+    "t_plunge_yr",
+    "p0",
+]
+rc=0
+$ date '+%Y%m%d %Y-%m-%d'
+20261215 2026-12-15
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md  file-sha256 8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d
+  X8-p2-pairing-columns    beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c
+rc=0
+$ sha256sum results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d  results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+rc=0
+$ git diff --cached --numstat a8612689 -- .planning/research results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock docs
+15	0	.planning/research/THREAD.md
+31	0	results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md | diff - /tmp/m337-TpHz60/h0.txt && echo 'nine, seven and both file hashes equal to S0'
+nine, seven and both file hashes equal to S0
+rc=0

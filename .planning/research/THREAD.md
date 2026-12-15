@@ -372,3 +372,18 @@ File sha256 `6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e`, 
 **Kill criterion 3:** X1, "these words together with that answer are the new author ruling that E-7 asks for a third extension, and criterion 3's date becomes X2's"; X2, "Verdict deadline: 2027-01-31, end of day Europe/Berlin", "Launch by: 2027-01-15".
 
 Gate 1 (route): X3 ratified on card `m336-r1`, 2026-12-15 15:37 CET.
+
+## T-1, pairing note (mission M337), 2026-12-15
+
+`results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md` — file sha256
+`8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d`.
+**RULED** by the author on card `darksiren-pairing-check-rule-2026-12-15`, 2026-12-15 19:42 CET, with the answer
+"Compare the shared columns". It replaces only the column list of E-5's gate P2-0 and edits no file; E-5's
+hash above and the seven hashes of erratum 2 still recompute. Recompute with
+`python scripts/sealed_mock/rule_block_hashes.py <file>`.
+
+| block | records | sha256 |
+|---|---|---|
+| X8-p2-pairing-columns | his question and answer; P2-0 compares every column both files of a task have, except `h_inj`, `luminosity_distance`, `SNR` and `code_rev`; a column on one side only is listed, not compared | `beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c` |
+
+The note's section "Implementation notes" (outside the block, not hashed) is ORCHESTRATOR-DERIVED, not rule text. The gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block from this mission's next commit.
