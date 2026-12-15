@@ -41,3 +41,8 @@ Mon Dec 14 08:01:39 AM CET 2026
 2026-12-15 16:52:15 CET  compareL: start, HEAD 7b118cdc, dirty(analysis,tests) 0, mem 3600 MB
 2026-12-15 16:52:15 CET  compareL: end rc 0, wall 0:00.26, peak RSS 37108 kB
 2026-12-15 16:52:21 CET  step 5 decision: rule "PASS: bit-identical to round 3 (A4 §6 (a)-(c))" (4 chain-log lines equal, samples steps 107-999 equal, 893 steps); no cause needed; read-out runs WITHOUT --not_bit_identical
+2026-12-15 16:52:21 CET  width: start, HEAD 25cf9476, dirty(analysis,tests) 0, mem 3655 MB
+2026-12-15 17:03:30 CET  width: end rc 0, wall 11:09.13, peak RSS 240740 kB
+2026-12-15 17:03:43 CET  readout: start, HEAD 25cf9476, dirty(analysis,tests) 0, mem 3167 MB
+2026-12-15 17:03:44 CET  readout: end rc 0, wall 0:00.83, peak RSS 90004 kB
+2026-12-15 17:04:02 CET  width.time copied to factor/time-v.txt after the run (fiducial check bit-identical 0.03838280800741192; sigma_A4 0.016957848610471282); read-out word: DIFFERS (A4), below (row 7)

@@ -1,0 +1,162 @@
+{
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md",
+  "width_variant": "A",
+  "band": {
+    "p2_5": 2.541154091704266,
+    "p97_5": 4.462963844569878,
+    "median": 3.0309134498293036,
+    "n_sets": 32
+  },
+  "status_in": "auto",
+  "not_bit_identical": false,
+  "settling": {
+    "test_met": true,
+    "test_met_at_steps": 1750,
+    "test_met_at_wall_s": 14906.067650556564,
+    "settled_by_limit": true,
+    "late_settling": false,
+    "steps": 1750,
+    "tau_max": 53.11028301494223,
+    "tau_history": [
+      [
+        250,
+        21.47584376931499,
+        Infinity,
+        2091.2232687473297
+      ],
+      [
+        500,
+        30.06619693294822,
+        0.28571465765327436,
+        4248.792187929153
+      ],
+      [
+        750,
+        38.641874201653295,
+        0.22192705312254662,
+        6376.09389257431
+      ],
+      [
+        1000,
+        43.76160098074339,
+        0.11699130434791337,
+        8511.070353031158
+      ],
+      [
+        1250,
+        50.11946571593006,
+        0.12685420014694765,
+        10653.06392288208
+      ],
+      [
+        1500,
+        51.67813300822007,
+        0.030161060424572315,
+        12823.774646759033
+      ],
+      [
+        1750,
+        53.11028301494223,
+        0.026965587931799092,
+        14906.067650556564
+      ]
+    ],
+    "code_flag_converged": true
+  },
+  "map": {
+    "theta": [
+      0.36592073310268197,
+      -1.1011619589573376,
+      0.8193150039783734,
+      7.483341051671075,
+      0.5389855829673391
+    ],
+    "multimodal": false
+  },
+  "laplace": {
+    "R_Lap": 2.1562451190337844,
+    "min_eig": 4.718280836586073,
+    "sd_marg": 0.03598837297205352,
+    "sd_cond": 0.01669029770983549,
+    "covers": 0.0,
+    "pull": -10.116580351660822
+  },
+  "factor_check": {
+    "present": true,
+    "fiducial_sd": 0.03838280800741192,
+    "fiducial_registered": 0.03838280800741192,
+    "bit_identical": true,
+    "theta_hat_matches_pre_chain": true,
+    "ok": true
+  },
+  "posterior": {
+    "sd_h": 0.042109055841068214,
+    "mean_h": 0.3758673522714639,
+    "q005": 0.28766385075905315,
+    "q995": 0.5004178387519156,
+    "touches_support": false,
+    "n_steps_stored": 1643,
+    "burn": 107
+  },
+  "F_A4": {
+    "value": 2.4831602645082196,
+    "mc_err": 0.05706194323354878,
+    "sigma_A4": 0.016957848610471282,
+    "sigma_A4_mean_h": 0.36681084529324026,
+    "sigma_A4_edge_mass": 9.108407999539213e-16
+  },
+  "kappa_curve_A4": [
+    {
+      "sigma_kappa": 0.125,
+      "R": 1.5853258990661474,
+      "ess": 21.385874366724103,
+      "resolved": 0.0
+    },
+    {
+      "sigma_kappa": 0.25,
+      "R": 2.00404368891428,
+      "ess": 78.69337947356387,
+      "resolved": 0.0
+    },
+    {
+      "sigma_kappa": 0.5,
+      "R": 2.4831602645082196,
+      "ess": 494.9700605550161,
+      "resolved": 0.0
+    }
+  ],
+  "beside_curvature": {
+    "value": 2.5229661311705427,
+    "mc_err": 0.05797666474239087,
+    "sd_cond": 0.01669029770983549
+  },
+  "beside_registered_R_post": {
+    "value": 1.0970811680306645,
+    "mc_err": 0.025210448245135388,
+    "fiducial_cond_sd": 0.03838280800741192,
+    "source": "headline.json"
+  },
+  "kappa_curve_fiducial": [
+    {
+      "sigma_kappa": 0.125,
+      "R": 0.7004103657406102,
+      "ess": 21.385874366724103,
+      "resolved": 0.0
+    },
+    {
+      "sigma_kappa": 0.25,
+      "R": 0.8854034201670765,
+      "ess": 78.69337947356387,
+      "resolved": 0.0
+    },
+    {
+      "sigma_kappa": 0.5,
+      "R": 1.0970811680306645,
+      "ess": 494.9700605550161,
+      "resolved": 0.0
+    }
+  ],
+  "flag_non_gaussian": true,
+  "row": 7,
+  "word": "DIFFERS (A4), below: R_Lap(table) outside on the same side: round 1's misfit is a candidate, not a finding; provisional (C-10)"
+}
