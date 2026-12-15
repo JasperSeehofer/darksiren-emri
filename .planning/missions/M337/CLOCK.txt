@@ -1,0 +1,344 @@
+2026-12-15 21:40:32 CET | meter: 
+## 2026-12-15 21:41:02 CET | S0 start | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ git merge-base --is-ancestor a8612689 main; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor ca18c2d0 main; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor a8612689 HEAD; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor ca18c2d0 HEAD; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor HEAD main; echo $?
+0
+rc=0
+$ git rev-parse HEAD main
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+rc=0
+$ test ! -e "$(git rev-parse --git-path MERGE_HEAD)" && test ! -d "$(git rev-parse --git-path rebase-merge)" && test ! -d "$(git rev-parse --git-path rebase-apply)"
+rc=0
+$ git status --porcelain
+rc=0
+$ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+$ git diff --quiet a8612689 HEAD -- scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py .planning/missions/M336/handover/P2_SHEET.md .planning/missions/M336/handover/P2_LINE.txt .planning/missions/M336/LAUNCH_PLAN.md .planning/missions/M336/P2_PARAMS.env .planning/missions/M336/P2_PARAMS.env.md5 cluster/t1_m2_p2_inject.sbatch results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md; echo $?
+0
+rc=0
+$ md5sum scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py .planning/missions/M336/handover/P2_SHEET.md .planning/missions/M336/handover/P2_LINE.txt .planning/missions/M336/LAUNCH_PLAN.md .planning/missions/M336/P2_PARAMS.env .planning/missions/M336/P2_PARAMS.env.md5 cluster/t1_m2_p2_inject.sbatch
+3bee1bc4aa32e39946e0214cf4212bc2  scripts/sealed_mock/p2_pairing_gate.py
+7a46d1f8a13207a975164843bb7b5012  scripts/sealed_mock/test_p2_pairing_gate.py
+d974f2c53314aed62e2438664cac7958  .planning/missions/M336/handover/P2_SHEET.md
+0e18717ab6236c2a89a4eb12ccb95fe2  .planning/missions/M336/handover/P2_LINE.txt
+1c3591c3c1b5af0d5957e9e65f0a83c3  .planning/missions/M336/LAUNCH_PLAN.md
+34d498d01cc51184a246fb0ee534c721  .planning/missions/M336/P2_PARAMS.env
+8333123311c6c89af45fc7187bc15a3a  .planning/missions/M336/P2_PARAMS.env.md5
+39076ad9ede9fad4d537e7d9544f9c0f  cluster/t1_m2_p2_inject.sbatch
+rc=0
+$ sha256sum results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md
+6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e  results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md > /tmp/m337-TpHz60/h0.txt; cat /tmp/m337-TpHz60/h0.txt; for h in $(grep '^  ' /tmp/m337-TpHz60/h0.txt | awk '{print $2}'); do grep -q $h .planning/research/THREAD.md && echo in-THREAD || echo MISSING; done | sort | uniq -c
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md  file-sha256 46ef3846086b7b0ca9c0b3ac761aa73ab8d9e057f88aa2b293768e2da87edb1b
+  E1-pool-identity         120dc00242710bacc651018df05195356e3826c3af113b82d228e60089241f68
+  E2-precedence            5f6688ed0046d6c87bb7358cbfdef05a96c31600d967a981dfd5790adb04cdc9
+  E3-sigma-treatment       fe8822b9341fffc3611ce9504fab139712fb3301f0f8380f10bb1769ada28f6c
+  E4-code-freeze           a974f3352abe956239f34f819bf0039b258b56331d50d6edc27e99607722b4c9
+  E5-pool-option           5b65b897eb0afd2544396756de558ccdf498202df0c8fd39986eec99367dcbd3
+  E6-read-rule-gates       20d2f4b91814be242dc297e7c0c454a042ffc591426eca2ba95e630736169813
+  E7-dated-default         75c8e307e64e8ba0e01cc2a3617346cac6d50d60e5332e0c130d7f78a944faf1
+  E8-disposition           944a8ec2a0296598aedaaaf69c76bc2640c7e7503b49d822d23b12fc46c69283
+  T1-SEAL-PARAMS           0df280258bc1523f1c5c91cb1fd11745e595843e438dd3175293908c23200715
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md  file-sha256 6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e
+  X1-criterion-3           bba4efbab5aa02219f1d721fd2ad83f34c844537297ca4c55e239234589ac024
+  X2-deadline              29a4db6cd742971487f5ad56c39bddd249655a5910b99364e4977684280e9989
+  X3-cluster-route         a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41
+  X4-workspace             619eb0792962b70814e1da5da2673396f131da656e6ce16ec938465fd6e2fc26
+  X5-instrument-table      8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1
+  X6-launch-row-order      73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4
+  X7-p2-pilot-and-place    5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b
+     16 in-THREAD
+rc=0
+$ (cd .planning/missions/M336 && md5sum -c P2_PARAMS.env.md5)
+P2_PARAMS.env: OK
+rc=0
+$ ls results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_*_pairing.md
+ls: cannot access 'results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_*_pairing.md': No such file or directory
+rc=2
+$ grep -c 'analysis/rank1/a4_best_fit_width.py' docs/gates/PHYSICS-GATE-LEDGER.md
+1
+rc=0
+$ grep -c 'a4_best_fit_width.*APPROVED\|APPROVED.*a4_best_fit_width' docs/gates/PHYSICS-GATE-LEDGER.md
+0
+rc=1
+$ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M336-darksiren-blind-test-launch.md | grep -n -A1 -F '19:42 — **ruling**'
+277:- 2026-12-15 19:42 — **ruling** on card `darksiren-pairing-check-rule-2026-12-15` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261215T184241Z-3b336g):
+278-  - **Q:** The pairing check you ratified (E-5) cannot pass as worded: old pool files carry another code stamp and lack two columns that new files have. Rule it to compare every column both sides have, except the three named ones and the code stamp? — **A:** Compare the shared columns
+rc=0
+$ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M329-darksiren-cluster-chain-a4.md | grep -n -A1 -F '19:40 — **ruling**'
+208:- 2026-12-15 19:40 — **ruling** on card `m329-r1` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261215T184023Z-5d1013):
+209-  - **Q:** This run divided the chain's spread by a new width taken at the table's best fit: a new definition of the factor. Its number stays provisional until you approve that definition (the write-up, linked). Skipping approves nothing. Approve the definition? — **A:** Approve the definition
+rc=0
+## 2026-12-15 21:41:03 CET | host | MemAvailable 3291 MB | landing: none
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py scripts/sealed_mock/test_draw_sealed_h.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -8
+...............                                                          [100%]
+15 passed in 2.42s
+rc=0
+## 2026-12-15 21:41:21 CET | S1 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ sed -n 347p .planning/missions/M336/reads/READS.txt
+z,M,phiS,qS,SNR,h_inj,luminosity_distance,z_cut,code_rev,stratum
+rc=0
+$ sed -n '875,897p' darksiren_emri/main.py
+_INJECTION_COLUMNS = [
+    "z",
+    "M",
+    "phiS",
+    "qS",
+    "SNR",
+    "h_inj",
+    "luminosity_distance",
+    "z_cut",
+    "code_rev",
+    # Issue #51 stratified sampling measure (SIZING_ANALYSIS.md §4 option 1):
+    # 'a' = Babak M1 emcee population draw, 'b' = catalogue-coverage draw,
+    # 'c' = flat-(u, m) draw. Pure-a campaigns write 'a' for every row; the
+    # estimator treats an absent column as all-'a' (legacy pools).
+    "stratum",
+    # Plunge-window provenance (2026-07-28): drawn plunge time (yr; NaN under
+    # --snapshot_ics) and derived p0. NB _flush_injection_results writes with
+    # an explicit columns= list, so a key missing HERE is silently dropped —
+    # pilot #3 (job 6073215, 6k rows) shipped without these two columns for
+    # exactly that reason; optional for the estimator, so those rows stay valid.
+    "t_plunge_yr",
+    "p0",
+]
+rc=0
+$ date '+%Y%m%d %Y-%m-%d'
+20261215 2026-12-15
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md  file-sha256 8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d
+  X8-p2-pairing-columns    beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c
+rc=0
+$ sha256sum results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d  results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+rc=0
+$ git diff --cached --numstat a8612689 -- .planning/research results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock docs
+15	0	.planning/research/THREAD.md
+31	0	results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md | diff - /tmp/m337-TpHz60/h0.txt && echo 'nine, seven and both file hashes equal to S0'
+nine, seven and both file hashes equal to S0
+rc=0
+## 2026-12-15 21:41:39 CET | S2 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ grep -Rn -e 'pairing_gate'  -e 099d35077bb4159b -e 3bee1bc4aa32e399 -e d43787088a67 -e 469b5e85784a4401 -e 7a46d1f8a13207a9 -e efcb5d959e79 -- .planning/research docs results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock .planning/missions/M336/RATIFICATION.md .planning/missions/M162-t1-governance-package results/campaign51_20260728/realistic_20260729/gate_b_20260730/BIAS_HISTORY_LEDGER.md
+.planning/research/THREAD.md:389:The note's section "Implementation notes" (outside the block, not hashed) is ORCHESTRATOR-DERIVED, not rule text. The gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block from this mission's next commit.
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md:26:How the gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block above. These are the choices of this mission's overseer, not the author's words.
+rc=0
+## 2026-12-15 21:42:22 CET | host | MemAvailable 3379 MB | landing: none
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py scripts/sealed_mock/test_draw_sealed_h.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -20
+..................                                                       [100%]
+18 passed in 2.76s
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+All checks passed!
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff format --check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+2 files already formatted
+rc=0
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --cache-dir=/tmp/m337-TpHz60/mypy scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py 2>&1 | tail -5
+scripts/sealed_mock/test_p2_pairing_gate.py:9: error: Cannot find implementation or library stub for module named "p2_pairing_gate"  [import-not-found]
+scripts/sealed_mock/test_p2_pairing_gate.py:9: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+scripts/sealed_mock/test_p2_pairing_gate.py:63: error: Returning Any from function declared to return "str"  [no-any-return]
+Found 2 errors in 1 file (checked 2 source files)
+rc=0
+$ EXTRA=MYPYPATH=scripts/sealed_mock capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --cache-dir=/tmp/m337-TpHz60/mypy scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py 2>&1 | tail -5
+scripts/sealed_mock/p2_pairing_gate.py: error: Source file found twice under different module names: "scripts.sealed_mock.p2_pairing_gate" and "p2_pairing_gate"
+scripts/sealed_mock/p2_pairing_gate.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+scripts/sealed_mock/p2_pairing_gate.py: note: Common resolutions include: a) adding `__init__.py` somewhere, b) using `--explicit-package-bases` or adjusting MYPYPATH
+Found 1 error in 1 file (errors prevented further checking)
+rc=0
+$ (cd /tmp/m337-TpHz60/tmp && EXTRA= capped /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --config-file /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/pyproject.toml --cache-dir=/tmp/m337-TpHz60/mypy2 test_old.py 2>&1 | tail -4) # same file at a8612689, no MYPYPATH
+test_old.py:13: error: Skipping analyzing "darksiren_emri.physical_relations": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+test_old.py:13: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+test_old.py:63: error: Returning Any from function declared to return "str"  [no-any-return]
+Found 3 errors in 1 file (checked 1 source file)
+rc=0
+$ git hash-object scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+54a02d156e89d8b2dd707d679219214db23dad3c
+70fbeca8fb83cef385a1681871b643cb1795be59
+rc=0
+## 2026-12-15 21:42:41 CET | S3 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 249k	cap 1.5M	wall 0h01m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:41:46+01:00 
+$ git log -1 --format=%s ca18c2d0
+merge(M336-darksiren-blind-test-launch): land mission/M336-darksiren-blind-test-launch — fresh-context PASS (VERIFY-R3.md)
+rc=0
+$ md5sum .planning/missions/M336/P2_PARAMS.env
+34d498d01cc51184a246fb0ee534c721  .planning/missions/M336/P2_PARAMS.env
+rc=0
+$ git diff a8612689 --stat -- .planning/missions/M336
+ .planning/missions/M336/DATED_NOTE_20261215.md | 16 ++++++++++++++
+ .planning/missions/M336/LAUNCH_PLAN.md         | 29 +++++++++++++++++---------
+ .planning/missions/M336/handover/P2_LINE.txt   |  2 +-
+ .planning/missions/M336/handover/P2_SHEET.md   |  8 +++----
+ 4 files changed, 40 insertions(+), 15 deletions(-)
+rc=0
+$ wc -l .planning/missions/M336/handover/P2_LINE.txt
+1 .planning/missions/M336/handover/P2_LINE.txt
+rc=0
+$ diff <(git show a8612689:.planning/missions/M336/handover/P2_SHEET.md | sed -n '/^## Rules/,/^10\./p') <(sed -n '/^## Rules/,/^10\./p' .planning/missions/M336/handover/P2_SHEET.md) && echo 'ten rules byte-equal' && grep -cE '^[0-9]+\. ' <(sed -n '/^## Rules/,/^10\./p' .planning/missions/M336/handover/P2_SHEET.md)
+ten rules byte-equal
+10
+rc=0
+## 2026-12-15 21:43:30 CET | S4 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 302k	cap 1.5M	wall 0h02m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:42:46+01:00 
+$ git show --stat --format=%h%n%s 8b870cba
+8b870cba
+M329 R1: 2 D4 (derivation addendum A4, variant A) and its PENDING-AUTHOR ledger row
+
+ ...ank1_information_budget_ADDENDUM_A4_20261213.md | 67 ++++++++++++++++++++++
+ docs/gates/PHYSICS-GATE-LEDGER.md                  |  1 +
+ 2 files changed, 68 insertions(+)
+rc=0
+$ git show --format=%h%n%s --stat 945ec985 | head -8
+945ec985
+M320 R3: D3 derivation addendum A3 presented, ledger row PENDING-AUTHOR
+
+ ...ank1_information_budget_ADDENDUM_A3_20261210.md | 110 +++++++++++++++++++++
+ docs/gates/PHYSICS-GATE-LEDGER.md                  |   1 +
+ 2 files changed, 111 insertions(+)
+rc=0
+$ grep -n '^| 2026-12-13 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/a4_best_fit_width.py' docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-120
+134:| 2026-12-13 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/a4_best_fit_width.py (new; imports analysis/
+rc=0
+$ git diff --numstat a8612689 -- docs/gates/PHYSICS-GATE-LEDGER.md
+1	0	docs/gates/PHYSICS-GATE-LEDGER.md
+rc=0
+$ git show a8612689:docs/gates/PHYSICS-GATE-LEDGER.md | cmp - <(head -n -1 docs/gates/PHYSICS-GATE-LEDGER.md) && echo 'all earlier rows byte-equal'
+all earlier rows byte-equal
+rc=0
+## 2026-12-15 21:43:31 CET | S5 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 302k	cap 1.5M	wall 0h02m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:42:46+01:00 
+$ git rev-parse main; git merge main 2>&1 | tail -3
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+Already up to date.
+rc=0
+## 2026-12-15 21:43:31 CET | host | MemAvailable 3700 MB | landing: none
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py scripts/sealed_mock/test_draw_sealed_h.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -5
+..................                                                       [100%]
+18 passed in 2.67s
+rc=0
+## 2026-12-15 21:43:35 CET | host | MemAvailable 3622 MB | landing: none
+$ EXTRA='INVOCATION_ID=precheck JOURNAL_STREAM=precheck' capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -5
+..........                                                               [100%]
+10 passed in 1.92s
+rc=0
+## 2026-12-15 21:43:37 CET | host | MemAvailable 3748 MB | landing: none
+## 2026-12-15 21:43:59 CET | fast suite started at c5f0b2cd: timeout 45m, -m 'not gpu and not slow'
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+All checks passed!
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/ruff format --check scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py
+2 files already formatted
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --cache-dir=/tmp/m337-TpHz60/mypy scripts/sealed_mock/p2_pairing_gate.py 2>&1 | tail -3
+Success: no issues found in 1 source file
+rc=0
+$ (cd scripts/sealed_mock && MYPYPATH=.:/home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover /home/ops/Repositories/darksiren-emri/.venv/bin/mypy --config-file /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/pyproject.toml --explicit-package-bases --cache-dir=/tmp/m337-TpHz60/mypy3 test_p2_pairing_gate.py p2_pairing_gate.py 2>&1 | tail -5)
+Success: no issues found in 2 source files
+rc=0
+$ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md | diff - /tmp/m337-TpHz60/h0.txt && echo 'nine, seven and both file hashes equal to S0'
+nine, seven and both file hashes equal to S0
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md; grep -c -e 8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d -e beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c .planning/research/THREAD.md
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md  file-sha256 8238a874f8e361da012da503b085ca15608631aa80785a0e422c08b5d1e4bb2d
+  X8-p2-pairing-columns    beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c
+2
+rc=0
+$ git diff --numstat main...HEAD -- .planning/research docs results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock
+15	0	.planning/research/THREAD.md
+1	0	docs/gates/PHYSICS-GATE-LEDGER.md
+31	0	results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+rc=0
+$ git diff --name-status main...HEAD
+A	.planning/missions/M336/DATED_NOTE_20261215.md
+M	.planning/missions/M336/LAUNCH_PLAN.md
+M	.planning/missions/M336/handover/P2_LINE.txt
+M	.planning/missions/M336/handover/P2_SHEET.md
+A	.planning/missions/M337/CLOCK.txt
+M	.planning/research/THREAD.md
+M	docs/gates/PHYSICS-GATE-LEDGER.md
+A	results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md
+M	scripts/sealed_mock/p2_pairing_gate.py
+M	scripts/sealed_mock/test_p2_pairing_gate.py
+rc=0
+## 2026-12-15 21:44:10 CET | card checks, first run (placeholder report in the folder)
+## card-size
+m337-r1	228
+rc=0
+## publish pre-flight
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.planning/missions/M337/.card-check/app/public/previews/index.json
+
+SKIPPED (--no-check): reachability not verified
+rc=0
+## lint
+rc=0
+lint lines naming m337-r1: 0
+## fast suite result
+=== 2080 passed, 31 skipped, 30 deselected, 12 warnings in 262.10s (0:04:22) ===
+rc=0
+2026-12-15 21:48:27 CET
+$ git rev-parse main HEAD; git merge-base --is-ancestor main HEAD; echo $?
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+c5f0b2cd69102ba291385afb42353586c4f52816
+0
+rc=0
+$ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+## 2026-12-15 21:48:35 CET | before REPORT-R1 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 429k	cap 1.5M	wall 0h07m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:47:57+01:00 
+## 2026-12-15 21:49:25 CET | card checks, second run (real report in the folder)
+## card-size
+m337-r1	228
+rc=0
+## publish pre-flight
+SKIPPED (--no-check): reachability not verified
+rc=0
+## lint
+rc=0
+lint lines naming m337-r1: 0
+$ cmp .planning/missions/M337/publish-round-r1/REPORT-R1.md .planning/missions/M337/REPORT-R1.md && cmp .planning/missions/M337/publish-round-r1/ERRATUM_m2_20261215_pairing.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215_pairing.md && cmp .planning/missions/M337/publish-round-r1/DATED_NOTE_20261215.md .planning/missions/M336/DATED_NOTE_20261215.md && echo 'three linked files equal'
+three linked files equal
+rc=0
+## 2026-12-15 21:49:26 CET | temp root /tmp/m337-TpHz60 removed (present now: 0)

@@ -1,0 +1,268 @@
+Tue Dec 15 10:30:52 PM CET 2026 | M337-darksiren-pairing-rule-and-handover	cc	tokens 708k	cap 1.5M	wall 0h50m/4.0h	cost: known	warned -	capped -	at 2026-12-15T22:30:27+01:00 
+## start checks Tue Dec 15 10:30:52 PM CET 2026
+++ git branch --show-current
+mission/M337-darksiren-pairing-rule-and-handover
+++ git rev-parse HEAD
+b9fe1bb498b67e64c39b136df1ca957b002e425a
++++ git rev-parse --git-path MERGE_HEAD
+++ test '!' -e /home/ops/Repositories/darksiren-emri/.git/worktrees/M337-darksiren-pairing-rule-and-handover/MERGE_HEAD
++++ git rev-parse --git-path rebase-merge
+++ test '!' -d /home/ops/Repositories/darksiren-emri/.git/worktrees/M337-darksiren-pairing-rule-and-handover/rebase-merge
++++ git rev-parse --git-path rebase-apply
+++ test '!' -d /home/ops/Repositories/darksiren-emri/.git/worktrees/M337-darksiren-pairing-rule-and-handover/rebase-apply
+++ echo rc=0
+rc=0
+++ git status --porcelain
+++ git status --porcelain --ignored -- .planning/missions/M337
+!! .planning/missions/M337/CLOCK-R2.txt
+!! .planning/missions/M337/VERIFY-R1.md
+!! .planning/missions/M337/publish-round-r1/report.html
+++ head -1 .planning/missions/M337/VERIFY-R1.md
+Verdict: PASS
+++ git rev-parse HEAD:darksiren_emri
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+++ wc -l
+++ git status --porcelain -- darksiren_emri
+0
+++ git rev-parse HEAD:scripts/sealed_mock/p2_pairing_gate.py
+54a02d156e89d8b2dd707d679219214db23dad3c
+++ md5sum .planning/missions/M336/handover/P2_SHEET.md .planning/missions/M336/handover/P2_LINE.txt .planning/missions/M336/DATED_NOTE_20261215.md
+a94ea80b23b842f9f24d0e3e5231ec56  .planning/missions/M336/handover/P2_SHEET.md
+57bdaf7c27a4c0249c7b48462bd877ad  .planning/missions/M336/handover/P2_LINE.txt
+9158137fd40e97b22e9f9b4f891b8bab  .planning/missions/M336/DATED_NOTE_20261215.md
+++ wc -l .planning/missions/M336/handover/P2_LINE.txt
+1 .planning/missions/M336/handover/P2_LINE.txt
+++ od -c
+++ tail -c1 .planning/missions/M336/handover/P2_LINE.txt
+0000000  \n
+0000001
+++ od -c
+++ tail -c1 .planning/missions/M336/DATED_NOTE_20261215.md
+0000000  \n
+0000001
+++ git grep -n -e a94ea80b23b842f9 -e 27439ff55bf7a057 -e 300320e47c11 -e 57bdaf7c27a4c024 -e 4740bec69ad6257b -e d688cc1cee04 HEAD
+++ echo 'grep rc=1'
+grep rc=1
+++ set +x
+## start checks a-f all as expected; check f: no hit
+## R2-a..c pre-edit Tue Dec 15 10:31:03 PM CET 2026 | M337-darksiren-pairing-rule-and-handover	cc	tokens 708k	cap 1.5M	wall 0h50m/4.0h	cost: known	warned -	capped -	at 2026-12-15T22:30:27+01:00 
+sheet grep -c -F: 1 | `P2_PILOT.DONE` (your file-writing tool, sent last): job id, state, elapsed time, node, partition,
+sheet grep -c -F: 1 | The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. Look at
+sheet grep -c -F: 1 | - Anything else: no stage B; go to step 6.
+line grep -c -F: 1
+## R2-a..c edited Tue Dec 15 10:31:16 PM CET 2026
+diff --git a/.planning/missions/M336/handover/P2_LINE.txt b/.planning/missions/M336/handover/P2_LINE.txt
+index d688cc1c..36eafe91 100644
+--- a/.planning/missions/M336/handover/P2_LINE.txt
++++ b/.planning/missions/M336/handover/P2_LINE.txt
+@@ -1 +1 @@
+-Fetch /home/ops/handover/M336/to-laptop/P2_SHEET.md from the brain host (ops@10.44.0.1), check it against P2_SHEET.md.md5, then do exactly what it says: it saves your edit of one cluster file and asks you before setting it aside, moves the cluster checkout, checks READY, submits one test task, waits up to three hours for a GO from the brain host, submits the other nineteen only on that GO, and puts the checkout and your edit back; on any stop, or with no verdict within three hours, it tells you and ends without putting the checkout back; results only into /home/ops/handover/M336/from-laptop/ there.
++Fetch /home/ops/handover/M336/to-laptop/P2_SHEET.md from the brain host (ops@10.44.0.1), check it against P2_SHEET.md.md5, then do exactly what it says: it saves your edit of one cluster file and asks you before setting it aside, moves the cluster checkout, checks READY, submits one test task, waits up to three hours for a verdict from the brain host, submits the other nineteen only on a GO, and puts the checkout and your edit back; if the brain host says anything but GO, it skips the nineteen and still puts both back; if something goes wrong, or with no verdict within three hours, it tells you and ends without putting them back; results only into /home/ops/handover/M336/from-laptop/ there.
+diff --git a/.planning/missions/M336/handover/P2_SHEET.md b/.planning/missions/M336/handover/P2_SHEET.md
+index 300320e4..a70ded04 100644
+--- a/.planning/missions/M336/handover/P2_SHEET.md
++++ b/.planning/missions/M336/handover/P2_SHEET.md
+@@ -123,2 +123,11 @@ scp ~/m336_p2/P2_PILOT.DONE ops@10.44.0.1:/home/ops/handover/M336/from-laptop/P2
+-`P2_PILOT.DONE` (your file-writing tool, sent last): job id, state, elapsed time, node, partition,
+-`<DATE>`, `<LANDED>`.
++`P2_PILOT.DONE` (your file-writing tool, sent last), exactly these seven lines and nothing else:
++
++```
++job: <JOBID_A>
++state: COMPLETED
++elapsed: <hh:mm:ss>
++node: <node>
++partition: <partition>
++date: <DATE>
++landed: <LANDED>
++```
+@@ -128,6 +137,10 @@ scp ~/m336_p2/P2_PILOT.DONE ops@10.44.0.1:/home/ops/handover/M336/from-laptop/P2
+-The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. Look at
+-most every five minutes, for at most three hours, with
+-`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`. Past three hours
+-tell the owner and end; he starts you again when the verdict is there. The checkout stays where it is.
+-- First line exactly `GO`: step 5.
+-- Anything else: no stage B; go to step 6.
++The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. The file
++is not there when you start to look; it comes later. Look at most every five minutes, for at most three
++hours, with
++`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`.
++- No file yet ("No such file or directory", or no output), or the brain host does not answer: that is
++  not a verdict. Keep looking.
++- The file is there and its first line is exactly `GO`: step 5.
++- The file is there and its first line is anything else: no stage B; go to step 6.
++- Three hours without a file: tell the owner and end; he starts you again when the verdict is there.
++  The checkout stays where it is.
+1 .planning/missions/M336/handover/P2_LINE.txt
+0000000  \n
+0000001
+e89a4b2153793ce2ac96c4cf603ffaa7  .planning/missions/M336/handover/P2_SHEET.md
+5a4e2a4a23f162fad1aed960fe781f5e  .planning/missions/M336/handover/P2_LINE.txt
+## R2-d Tue Dec 15 10:31:33 PM CET 2026 | M337-darksiren-pairing-rule-and-handover	cc	tokens 817k	cap 1.5M	wall 0h51m/4.0h	cost: known	warned 2026-12-15T22:31:28+01:00	capped -	at 2026-12-15T22:31:28+01:00 
+numstat: 11	0	.planning/missions/M336/DATED_NOTE_20261215.md
+new line in note: 1; old line in note: 2 (expect 1 and 2)
+fetch: note tail newline   \n
+ M .planning/missions/M336/DATED_NOTE_20261215.md
+ M .planning/missions/M336/handover/P2_LINE.txt
+ M .planning/missions/M336/handover/P2_SHEET.md
+## after first commit Tue Dec 15 10:31:34 PM CET 2026
+635873b53c966ab88da9272dde96aad8eebc651d
+ .planning/missions/M336/DATED_NOTE_20261215.md |  11 +++
+ .planning/missions/M336/handover/P2_LINE.txt   |   2 +-
+ .planning/missions/M336/handover/P2_SHEET.md   |  29 +++++--
+ .planning/missions/M337/CLOCK-R2.txt           | 107 +++++++++++++++++++++++++
+ 4 files changed, 140 insertions(+), 9 deletions(-)
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+main ancestor rc=0
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+54a02d156e89d8b2dd707d679219214db23dad3c
+0
+## R2-e Tue Dec 15 10:31:53 PM CET 2026 | M337-darksiren-pairing-rule-and-handover	cc	tokens 817k	cap 1.5M	wall 0h51m/4.0h	cost: known	warned 2026-12-15T22:31:28+01:00	capped -	at 2026-12-15T22:31:28+01:00 
+2c2
+<  "id": "m337-r1",
+---
+>  "id": "m337-r2",
+7c7
+<  "summary": "Landing this puts your two answers of this evening to work. First, your pairing ruling, \"Compare the shared columns\", now stands as a dated not
+---
+>  "summary": "Landing this puts your two answers of this evening to work. First, your pairing ruling, \"Compare the shared columns\", now stands as a dated not
+39c39
+<    "href": "/app/previews/m337-r1/REPORT-R1.md",
+---
+>    "href": "/app/previews/m337-r2/REPORT-R2.md",
+44c44
+<    "href": "/app/previews/m337-r1/ERRATUM_m2_20261215_pairing.md",
+---
+>    "href": "/app/previews/m337-r2/ERRATUM_m2_20261215_pairing.md",
+49c49
+<    "href": "/app/previews/m337-r1/DATED_NOTE_20261215.md",
+---
+>    "href": "/app/previews/m337-r2/DATED_NOTE_20261215.md",
+## card checks first Tue Dec 15 10:31:53 PM CET 2026
+m337-r2	228
+size rc=0
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.planning/missions/M337/.card-check/app/public/previews/index.json
+
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+preflight rc=0
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+lint rc=0
+DATED_NOTE_20261215.md
+entry.json
+ERRATUM_m2_20261215_pairing.md
+REPORT-R2.md
+## before REPORT Tue Dec 15 10:31:58 PM CET 2026 | M337-darksiren-pairing-rule-and-handover	cc	tokens 817k	cap 1.5M	wall 0h51m/4.0h	cost: known	warned 2026-12-15T22:31:28+01:00	capped -	at 2026-12-15T22:31:28+01:00 
+## card checks second Tue Dec 15 10:32:28 PM CET 2026
+m337-r2	228
+size rc=0
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs /home/ops/Repositories/darksiren-emri-wt/M337-darksiren-pairing-rule-and-handover/.planning/missions/M337/.card-check/app/public/previews/index.json
+
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+preflight rc=0
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+lint rc=0
+DATED_NOTE_20261215.md
+entry.json
+ERRATUM_m2_20261215_pairing.md
+REPORT-R2.md
+card copies byte-equal

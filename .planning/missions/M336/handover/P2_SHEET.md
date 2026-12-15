@@ -6,10 +6,10 @@ started and tasked by the owner. Written for option (a) of block X7 in `ERRATUM_
 is used **only** if the author ruled (b).
 
 **Do not start unless all of these are true** (the overseer puts this sheet into `to-laptop/` only
-then): the author ratified the dated note (done, 2026-12-15 15:37); the package is landed on main and main
-is on `origin`; `P2_PARAMS.env` is on main (it lands with the package); **still open on 2026-12-15:** the
-author has ruled which columns the pairing check compares (REPORT-R1,
-first [RULE] item: as worded, the check cannot pass).
+then): the author ratified the dated note (done, 2026-12-15 15:37); the author ruled which columns the
+pairing check compares (done, 2026-12-15 19:42: "Compare the shared columns"; the brain side applies it,
+nothing in this sheet changes for it); the package and the round that applied the ruling are landed on
+main and main is on `origin`; `P2_PARAMS.env` is on main. `P2_SHEET.DONE` names the landed commit.
 
 h = 0.67 is public. Nothing here is sealed. You decide nothing about the numbers; you commit and push
 nothing, on the laptop or on the cluster. You submit exactly two jobs: one task, then nineteen.
@@ -120,17 +120,30 @@ rsync -avL ~/m336_p2/p2_pilot ops@10.44.0.1:/home/ops/handover/M336/from-laptop/
 scp ~/m336_p2/P2_PILOT.DONE ops@10.44.0.1:/home/ops/handover/M336/from-laptop/P2_PILOT.DONE
 ```
 
-`P2_PILOT.DONE` (your file-writing tool, sent last): job id, state, elapsed time, node, partition,
-`<DATE>`, `<LANDED>`.
+`P2_PILOT.DONE` (your file-writing tool, sent last), exactly these seven lines and nothing else:
+
+```
+job: <JOBID_A>
+state: COMPLETED
+elapsed: <hh:mm:ss>
+node: <node>
+partition: <partition>
+date: <DATE>
+landed: <LANDED>
+```
 
 ## Step 4. Wait for the verdict
 
-The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. Look at
-most every five minutes, for at most three hours, with
-`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`. Past three hours
-tell the owner and end; he starts you again when the verdict is there. The checkout stays where it is.
-- First line exactly `GO`: step 5.
-- Anything else: no stage B; go to step 6.
+The brain side runs the pairing check on task 0 and writes `to-laptop/P2_PILOT_VERDICT.txt`. The file
+is not there when you start to look; it comes later. Look at most every five minutes, for at most three
+hours, with
+`ssh ops@10.44.0.1 'head -1 /home/ops/handover/M336/to-laptop/P2_PILOT_VERDICT.txt'`.
+- No file yet ("No such file or directory", or no output), or the brain host does not answer: that is
+  not a verdict. Keep looking.
+- The file is there and its first line is exactly `GO`: step 5.
+- The file is there and its first line is anything else: no stage B; go to step 6.
+- Three hours without a file: tell the owner and end; he starts you again when the verdict is there.
+  The checkout stays where it is.
 
 ## Step 5. Stage B: tasks 1 to 19
 

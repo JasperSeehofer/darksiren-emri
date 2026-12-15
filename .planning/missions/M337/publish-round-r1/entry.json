@@ -1,0 +1,53 @@
+{
+ "id": "m337-r1",
+ "title": "Dark siren: pairing rule and hand-over",
+ "date": "2026-12-15",
+ "mission": "M337",
+ "status": "open",
+ "summary": "Landing this puts your two answers of this evening to work. First, your pairing ruling, \"Compare the shared columns\", now stands as a dated note, and the check that compares the small test pool with the old pool follows it. Columns that only the new pool has are listed and not compared. How the check matches rows, and that it refuses broken input instead of giving a verdict, are the overseer's choices, not your words; the note says so. Second, your approval of the widening-factor write-up is booked. The line for your laptop session now says what its sheet does. It saves your edit of one cluster file and asks you before setting it aside, runs one test task, and runs nineteen more only after a go from here. Then it puts the checkout and your edit back. On a stop, or with no go within three hours, it tells you and ends without putting them back. The plans no longer call your ruling open. Nothing ran on the cluster, nothing was drawn, and no ratified file was edited. After you tap Land, and once the independent check says PASS, the overseer hands over the sheet, and you get the line on its own card, in a field you can copy with one click.",
+ "questions": [
+  {
+   "text": "Land this round? It puts your pairing ruling into a dated note and into the pairing check, makes the line for your laptop session say what its sheet does, and books your approval of the widening-factor write-up. Landing starts nothing on the cluster.",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing lands; the test pool keeps waiting."
+    },
+    {
+     "label": "Land",
+     "consequence": "The round lands once the independent check says PASS. Then you get the line for the test pool on its own card."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "merge"
+ ],
+ "yes": [
+  "Land"
+ ],
+ "links": [
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m337-r1/REPORT-R1.md",
+   "role": "context"
+  },
+  {
+   "label": "The pairing note (react)",
+   "href": "/app/previews/m337-r1/ERRATUM_m2_20261215_pairing.md",
+   "role": "react"
+  },
+  {
+   "label": "What changed in the plans (context)",
+   "href": "/app/previews/m337-r1/DATED_NOTE_20261215.md",
+   "role": "context"
+  }
+ ]
+}
