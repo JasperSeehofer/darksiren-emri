@@ -1,18 +1,21 @@
 # The blind test (T-1, stage (m2)): launch plan, from the Land tap to the verdict
 
-Mission M336, round 1, 2026-12-15. A plan, not a rule: the rules are `ERRATUM_m2_R27_R28.md`,
-`UNSEAL_CEREMONY_m2.md`, `PREREG_EXP-MTC-T1.md` (ratified 2026-10-20) and, once the author ratifies
-it, `ERRATUM_m2_20261215.md`. Where this plan and a rule differ, the rule binds. Nothing here has run.
+Mission M336, round 1, 2026-12-15; brought up to date in round 2 the same day. A plan, not a rule: the
+rules are `ERRATUM_m2_R27_R28.md`, `UNSEAL_CEREMONY_m2.md`, `PREREG_EXP-MTC-T1.md` (ratified 2026-10-20)
+and `ERRATUM_m2_20261215.md` (ratified 2026-12-15). Where this plan and a rule differ, the rule binds.
+Only step 0, the cluster reads, has run. **"Round 2" below** means the round that builds the reader and the
+sealed submit. The mission's own round 2 only booked the reads and the ratification, so that work comes after it.
 
 **Deadline: verdict by 2027-01-31, end of day Europe/Berlin; launch by 2027-01-15.** This is the
-author's answer of 2026-12-15, "Verdict by 31 January" (block X2 of the new note, pending his
-ratification). From 15 December that leaves 31 days for steps 0 to 14, and 16 days for steps 15 to 25.
+author's answer of 2026-12-15, "Verdict by 31 January" (block X2 of the new note, ratified
+2026-12-15 15:37). From 15 December that leaves 31 days for steps 0 to 14, and 16 days for steps 15 to 25.
 The run crosses about 2027-01-28, so **the owner extends the workspace before the launch** (X4).
 
-**Three things stand between the Land tap and the first GPU job:**
-1. the author's ratification of the note;
-2. the seeds of the pool's tasks 0–19, read on the cluster (`P2_PARAMS.env`);
-3. his ruling on the pairing check. As E-5 is worded it cannot pass: it compares the generating
+**Of the three things between the Land tap and the first GPU job, one is open:**
+1. the author's ratification of the note: done, 2026-12-15 15:37 (`RATIFICATION.md`);
+2. the seeds of the pool's tasks 0–19: read on the cluster (`P2_PARAMS.env`; the link of task 0 was read,
+   tasks 1–18 are inferred, see `reads/READS_RECORD.md`);
+3. **open:** his ruling on the pairing check. As E-5 is worded it cannot pass: it compares the generating
    commit, and two columns that tasks 0–19 do not have (REPORT-R1, first [RULE] item).
 
 ## 1. The steps in order
@@ -23,10 +26,10 @@ mission executor on the brain host); **reader** (a fresh session that sees the w
 
 | # | step | who | preconditions | queue and wall time (source) | if it fails |
 |---|---|---|---|---|---|
-| 0 | Cluster reads R-0 to R-5 (`READS_SHEET.md`) | owner gives the line; runner | the overseer's check of the sheet; the card that names the additions | no job, no queue; minutes; total not on record | a red R-2 line stops T-1; never a re-pin |
-| 1 | Ratify the note; Land the package; main is on `origin` | owner | fresh PASS of this round | — | not ratified: no P2, no sealed scripts |
-| 2 | Ruling on the pairing check | owner | a card with the two facts and the options | — | no ruling: no pilot |
-| 3 | `P2_PARAMS.env` on main | brain (item 6 of this round, or round 2 first) | R-3/R-3b read plainly | — | ambiguous seeds go back to the author |
+| 0 | Cluster reads R-0 to R-5 (`READS_SHEET.md`) | owner gives the line; runner | the overseer's check of the sheet; the card that names the additions | **done** 2026-12-15, 15:39 to 15:41, no red line (`reads/READS_RECORD.md`) | a red R-2 line stops T-1; never a re-pin |
+| 1 | Ratify the note (**done** 2026-12-15 15:37); Land the package; main is on `origin` | owner | fresh PASS of this round | — | not landed: no P2, no sealed scripts |
+| 2 | Ruling on the pairing check | owner | the card with the two facts and the options (published 2026-12-15 15:56; not answered when round 2 read the page) | — | no ruling: no pilot |
+| 3 | `P2_PARAMS.env` on main | brain: written 2026-12-15 (seed 54000, 100 steps, mixture on); on main with step 1 | R-3/R-3b read plainly | — | ambiguous seeds go back to the author |
 | 4 | P2: checkout to the landed commit, pre-flight, **pilot** task 0 | owner gives the line; runner (`P2_SHEET.md`) | 1, 2, 3; empty queue | queue not on record; ≤ 30 min (`cluster/inject.sbatch:19`); tasks of 100 events took ≤ 8:06 min (`PILOT3_READOUT.md`) | not READY, or git refuses the move: stop, owner |
 | 5 | Pilot check: `p2_pairing_gate.py --pilot` | brain, never the overseer | `P2_PILOT.DONE` | minutes, CPU | below 95 %: pool stops, author rules |
 | 6 | P2 tasks 1–19; fetch; checkout restored | runner | verdict file says `GO` | queue not on record; ≤ 30 min per task; ≤ 10 GPU-h in all (`POOL_OPTION_MEMO_m2.md:70`) | a task not COMPLETED: stop, new sheet |
@@ -38,7 +41,7 @@ mission executor on the brain host); **reader** (a fresh session that sees the w
 | 12 | **The draw** (§ 5) | owner, his own terminal | 11 | seconds | refused: nothing is drawn, the one draw is not used up |
 | 13 | **Post-draw row** committed | brain | the receipt the owner pastes | — | no row, no submission |
 | 14 | Submit the sealed chain | runner (or owner: open [RULE] for round 2) | 13 | — | a submit that fails before any job exists is repeated unchanged |
-| 15 | Simulate, N_tasks on GPU | cluster | 14 | 30 min per task (`cluster/simulate.sbatch:36–38`); N_tasks not on record until R-1; GPU queue not on record | § 6 |
+| 15 | Simulate, N_tasks on GPU | cluster | 14 | 30 min per task (`cluster/simulate.sbatch:36–38`); N_tasks still not on record after R-1 (§ 9); GPU queue not on record | § 6 |
 | 16 | Merge, then prepare | cluster | `afterany` on 15 | ≤ 30 min, 1 core (`cluster/merge.sbatch:24`) | § 6 |
 | 17 | Evaluate, 55 nodes | cluster | 16 | 55 × 16 cores × about 6.3 min ≈ 92 core-h, cap 94 (`POOL_OPTION_MEMO_m2.md:133`); limit 45 min per task (`cluster/a18_ma1d_headreadout_iiib.sbatch:72`) | § 6 |
 | 18 | Monitoring | runner | from 14 | `squeue` and `sacct` only (§ 4) | — |
@@ -72,10 +75,10 @@ A verdict exists at step 25, when the unseal row holds a banked cell (E-7).
 | item | state on 2026-12-15 |
 |---|---|
 | erratum 1 ratified, hashes in THREAD | done; nine hashes recomputed equal today |
-| erratum 2 (`ERRATUM_m2_20261215.md`) ratified | pending, card `m336-r1` |
+| erratum 2 (`ERRATUM_m2_20261215.md`) ratified | done, card `m336-r1`, 2026-12-15 15:37 |
 | M65 landing (`387cf33f` in main) | done |
 | H_code on main with the frozen tree | after round 2 lands |
-| R-1 to R-3 green | handed over; not run when this was written |
+| R-1 to R-3 green | run 2026-12-15; R-2 4 of 4 equal; R-1 and R-3 had no expected value |
 | P2 run and gated, or P1 chosen | waits on steps 1–6 |
 | pre-flight `VERDICT: READY ✓` | at step 10 |
 | reader, sealed submit and job scripts committed, blob hashes noted | round 2 |
@@ -170,3 +173,15 @@ two centres does not show in the verdict: in the fresh check of round 1, one row
 gave PASS at 5.6e-16, and the diagnostic showed 0.4. How closely the GPU repeats an SNR is not on
 record, so no normal value can be named yet. The diagnostic does
 not change the verdict; a large value beside a PASS is reported to the author.
+
+## 9. What read R-1 shows (added 2026-12-15, round 2)
+
+Source: `reads/READS.txt`, R-1.1 and R-1.2.
+
+- **The run of record, seed61000: N_tasks was not read plainly.** The count of `run_metadata_*.json` under
+  `run_20260729_seed61000/simulations/` is 1, which is not a task count. The number of simulate tasks for the
+  sealed run is still to be proposed in round 2 and ruled by the author.
+- **Another run, for scale only: h = 0.67, seed 64000** (jobs 6090909 to 6090912). 100 simulate tasks, each
+  at its 30-minute limit (TIMEOUT, 00:30:00 to 00:30:29), about 50 GPU-h; 41 evaluate tasks on 16 cores,
+  about 3 minutes each (00:02:52 to 00:04:15); merge 27 s; combine 2 min 4 s.
+- No partition was read: the table has no such column.

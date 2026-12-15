@@ -6,8 +6,9 @@ started and tasked by the owner. Written for option (a) of block X7 in `ERRATUM_
 is used **only** if the author ruled (b).
 
 **Do not start unless all of these are true** (the overseer puts this sheet into `to-laptop/` only
-then): the author ratified the dated note; the package is landed on main and main is on `origin`;
-`P2_PARAMS.env` is on main; the author has ruled which columns the pairing check compares (REPORT-R1,
+then): the author ratified the dated note (done, 2026-12-15 15:37); the package is landed on main and main
+is on `origin`; `P2_PARAMS.env` is on main (it lands with the package); **still open on 2026-12-15:** the
+author has ruled which columns the pairing check compares (REPORT-R1,
 first [RULE] item: as worded, the check cannot pass).
 
 h = 0.67 is public. Nothing here is sealed. You decide nothing about the numbers; you commit and push
@@ -19,7 +20,7 @@ nothing, on the laptop or on the cluster. You submit exactly two jobs: one task,
 |---|---|
 | `P2_SHEET.md`, `P2_SHEET.md.md5` | this sheet |
 | `t1_m2_p2_inject.sbatch`, `.md5` | the job script; also in the landed commit, under `cluster/` |
-| `P2_PARAMS.env`, `.md5` | `BASE_SEED`, `INJ_STEPS`, `INJ_MIXTURE`, and the source of each |
+| `P2_PARAMS.env`, `.md5` | `BASE_SEED`, `INJ_STEPS`, `INJ_MIXTURE`, and the source of each; `POOL_CODE_REV` is for the record only, never passed to the job |
 | `P2_SHEET.DONE` | written last by the overseer; holds the landed commit, 40 hex digits: `<LANDED>` below |
 | `P2_PILOT_VERDICT.txt` | later, from the brain side: first line `GO` or `STOP` |
 

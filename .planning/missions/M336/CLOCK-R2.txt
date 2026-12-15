@@ -124,3 +124,5 @@ MemAvailable MB 3186
 landings: 
 ...............                                                          [100%]
 15 passed in 2.47s
+2026-12-15 16:26:51 CET | before item 6 | M336-darksiren-blind-test-launch	cc	tokens 1.86M	cap 4.3M	wall 2h46m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:26:50+01:00 
+ten rules word for word: same
