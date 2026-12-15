@@ -110,3 +110,6 @@ a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41 THREAD 2 RATIFI
 8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1 THREAD 2 RATIFICATION 1
 73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4 THREAD 2 RATIFICATION 1
 5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b THREAD 2 RATIFICATION 1
+2026-12-15 16:25:56 CET | before item 4 | M336-darksiren-blind-test-launch	cc	tokens 1.79M	cap 4.3M	wall 2h45m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:25:50+01:00 
+== page status log, rail ruling lines for the pairing card (garden main ee3127ce):
+none
