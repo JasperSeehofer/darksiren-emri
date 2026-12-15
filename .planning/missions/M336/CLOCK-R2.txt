@@ -97,3 +97,4 @@ recorded, not in sheet:
 18 100 {'a': 49, 'b': 28, 'c': 23} {'a9f29e82dee4d52668297459a11a2de85a1fbd22'} {'0.73'} {'1.5'} 10
 19 100 {'a': 57, 'b': 20, 'c': 23} {'a9f29e82dee4d52668297459a11a2de85a1fbd22'} {'0.73'} {'1.5'} 10
 rows 2000 ['z', 'M', 'phiS', 'qS', 'SNR', 'h_inj', 'luminosity_distance', 'z_cut', 'code_rev', 'stratum']
+2026-12-15 16:25:28 CET | before item 2 | M336-darksiren-blind-test-launch	cc	tokens 1.70M	cap 4.3M	wall 2h43m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:24:48+01:00 

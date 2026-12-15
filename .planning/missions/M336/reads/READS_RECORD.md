@@ -80,3 +80,17 @@ files it needs were read.
 - **R-1.2 is another run.** Its job ids belong to the h = 0.67 run (seed 64000), as the sheet notes. Its
   100 simulate tasks all ended at their 30-minute limit, which is `simulate.sbatch`'s own.
 - **The partition: none read.** R-1.2 has no partition column, and no other read prints one.
+
+## Where pool tasks 0 to 19 come from: one link read, the rest inferred
+
+- **Read:** R-3b.2 printed the link of task **0** only. It points to task 0 of the seed-54000 run.
+- **Corroborated for tasks 0 and 19, from the public files:** the rows per stratum in the fetched pool files equal
+  the counts in that run's metadata. Task 0: a 47, b 35, c 18 (lines 414–416). Task 19: a 57, b 20, c 23
+  (lines 468–470).
+- **Inferred, not read:** that pool tasks 1 to 18 are tasks 1 to 18 of the same run. It rests on tasks 0 and 19,
+  on that run's 60 metadata files (R-3b.4), and on the same commit and 100 rows in each of the 20 files.
+- **If the inference were wrong,** the pilot (task 0 only) would not show it. It would show as
+  `FAILED (unpaired)` on the full pool.
+
+Every one of the 20 files has 100 rows, `h_inj` 0.73 and `code_rev`
+`a9f29e82dee4d52668297459a11a2de85a1fbd22`; none has `t_plunge_yr` or `p0`. 2,000 rows in all.
