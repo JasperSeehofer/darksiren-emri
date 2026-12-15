@@ -1,0 +1,91 @@
+2026-12-15 21:40:32 CET | meter: 
+## 2026-12-15 21:41:02 CET | S0 start | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 166k	cap 1.5M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:40:46+01:00 
+$ git merge-base --is-ancestor a8612689 main; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor ca18c2d0 main; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor a8612689 HEAD; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor ca18c2d0 HEAD; echo $?
+0
+rc=0
+$ git merge-base --is-ancestor HEAD main; echo $?
+0
+rc=0
+$ git rev-parse HEAD main
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+ca18c2d0e83f2cd38a7a6a3977c5214c279d78b1
+rc=0
+$ test ! -e "$(git rev-parse --git-path MERGE_HEAD)" && test ! -d "$(git rev-parse --git-path rebase-merge)" && test ! -d "$(git rev-parse --git-path rebase-apply)"
+rc=0
+$ git status --porcelain
+rc=0
+$ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+$ git diff --quiet a8612689 HEAD -- scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py .planning/missions/M336/handover/P2_SHEET.md .planning/missions/M336/handover/P2_LINE.txt .planning/missions/M336/LAUNCH_PLAN.md .planning/missions/M336/P2_PARAMS.env .planning/missions/M336/P2_PARAMS.env.md5 cluster/t1_m2_p2_inject.sbatch results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md; echo $?
+0
+rc=0
+$ md5sum scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/test_p2_pairing_gate.py .planning/missions/M336/handover/P2_SHEET.md .planning/missions/M336/handover/P2_LINE.txt .planning/missions/M336/LAUNCH_PLAN.md .planning/missions/M336/P2_PARAMS.env .planning/missions/M336/P2_PARAMS.env.md5 cluster/t1_m2_p2_inject.sbatch
+3bee1bc4aa32e39946e0214cf4212bc2  scripts/sealed_mock/p2_pairing_gate.py
+7a46d1f8a13207a975164843bb7b5012  scripts/sealed_mock/test_p2_pairing_gate.py
+d974f2c53314aed62e2438664cac7958  .planning/missions/M336/handover/P2_SHEET.md
+0e18717ab6236c2a89a4eb12ccb95fe2  .planning/missions/M336/handover/P2_LINE.txt
+1c3591c3c1b5af0d5957e9e65f0a83c3  .planning/missions/M336/LAUNCH_PLAN.md
+34d498d01cc51184a246fb0ee534c721  .planning/missions/M336/P2_PARAMS.env
+8333123311c6c89af45fc7187bc15a3a  .planning/missions/M336/P2_PARAMS.env.md5
+39076ad9ede9fad4d537e7d9544f9c0f  cluster/t1_m2_p2_inject.sbatch
+rc=0
+$ sha256sum results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md
+6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e  results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md
+rc=0
+$ /home/ops/Repositories/darksiren-emri/.venv/bin/python scripts/sealed_mock/rule_block_hashes.py results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md > /tmp/m337-TpHz60/h0.txt; cat /tmp/m337-TpHz60/h0.txt; for h in $(grep '^  ' /tmp/m337-TpHz60/h0.txt | awk '{print $2}'); do grep -q $h .planning/research/THREAD.md && echo in-THREAD || echo MISSING; done | sort | uniq -c
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md  file-sha256 46ef3846086b7b0ca9c0b3ac761aa73ab8d9e057f88aa2b293768e2da87edb1b
+  E1-pool-identity         120dc00242710bacc651018df05195356e3826c3af113b82d228e60089241f68
+  E2-precedence            5f6688ed0046d6c87bb7358cbfdef05a96c31600d967a981dfd5790adb04cdc9
+  E3-sigma-treatment       fe8822b9341fffc3611ce9504fab139712fb3301f0f8380f10bb1769ada28f6c
+  E4-code-freeze           a974f3352abe956239f34f819bf0039b258b56331d50d6edc27e99607722b4c9
+  E5-pool-option           5b65b897eb0afd2544396756de558ccdf498202df0c8fd39986eec99367dcbd3
+  E6-read-rule-gates       20d2f4b91814be242dc297e7c0c454a042ffc591426eca2ba95e630736169813
+  E7-dated-default         75c8e307e64e8ba0e01cc2a3617346cac6d50d60e5332e0c130d7f78a944faf1
+  E8-disposition           944a8ec2a0296598aedaaaf69c76bc2640c7e7503b49d822d23b12fc46c69283
+  T1-SEAL-PARAMS           0df280258bc1523f1c5c91cb1fd11745e595843e438dd3175293908c23200715
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md  file-sha256 6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e
+  X1-criterion-3           bba4efbab5aa02219f1d721fd2ad83f34c844537297ca4c55e239234589ac024
+  X2-deadline              29a4db6cd742971487f5ad56c39bddd249655a5910b99364e4977684280e9989
+  X3-cluster-route         a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41
+  X4-workspace             619eb0792962b70814e1da5da2673396f131da656e6ce16ec938465fd6e2fc26
+  X5-instrument-table      8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1
+  X6-launch-row-order      73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4
+  X7-p2-pilot-and-place    5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b
+     16 in-THREAD
+rc=0
+$ (cd .planning/missions/M336 && md5sum -c P2_PARAMS.env.md5)
+P2_PARAMS.env: OK
+rc=0
+$ ls results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_*_pairing.md
+ls: cannot access 'results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_*_pairing.md': No such file or directory
+rc=2
+$ grep -c 'analysis/rank1/a4_best_fit_width.py' docs/gates/PHYSICS-GATE-LEDGER.md
+1
+rc=0
+$ grep -c 'a4_best_fit_width.*APPROVED\|APPROVED.*a4_best_fit_width' docs/gates/PHYSICS-GATE-LEDGER.md
+0
+rc=1
+$ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M336-darksiren-blind-test-launch.md | grep -n -A1 -F '19:42 — **ruling**'
+277:- 2026-12-15 19:42 — **ruling** on card `darksiren-pairing-check-rule-2026-12-15` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261215T184241Z-3b336g):
+278-  - **Q:** The pairing check you ratified (E-5) cannot pass as worded: old pool files carry another code stamp and lack two columns that new files have. Rule it to compare every column both sides have, except the three named ones and the code stamp? — **A:** Compare the shared columns
+rc=0
+$ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M329-darksiren-cluster-chain-a4.md | grep -n -A1 -F '19:40 — **ruling**'
+208:- 2026-12-15 19:40 — **ruling** on card `m329-r1` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261215T184023Z-5d1013):
+209-  - **Q:** This run divided the chain's spread by a new width taken at the table's best fit: a new definition of the factor. Its number stays provisional until you approve that definition (the write-up, linked). Skipping approves nothing. Approve the definition? — **A:** Approve the definition
+rc=0
+## 2026-12-15 21:41:03 CET | host | MemAvailable 3291 MB | landing: none
+$ capped /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest scripts/sealed_mock/test_p2_pairing_gate.py scripts/sealed_mock/test_draw_sealed_h.py -o addopts='' -q -p no:cacheprovider 2>&1 | tail -8
+...............                                                          [100%]
+15 passed in 2.42s
+rc=0
