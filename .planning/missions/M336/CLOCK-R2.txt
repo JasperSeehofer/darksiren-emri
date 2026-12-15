@@ -126,3 +126,23 @@ landings:
 15 passed in 2.47s
 2026-12-15 16:26:51 CET | before item 6 | M336-darksiren-blind-test-launch	cc	tokens 1.86M	cap 4.3M	wall 2h46m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:26:50+01:00 
 ten rules word for word: same
+2026-12-15 16:27:02 CET | before item 7 | M336-darksiren-blind-test-launch	cc	tokens 1.86M	cap 4.3M	wall 2h46m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:26:50+01:00 
+merge main (470023db): Already up to date.
+MemAvailable MB 3325
+landings: []
+== fast suite at ce7765d7, done 2026-12-15 16:31:34 CET: === 2061 passed, 31 skipped, 30 deselected, 12 warnings in 256.43s (0:04:16) ===
+15 passed in 1.97s
+freeze: 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0
+ERRATUM_m2_R27_R28.md: 9 block hashes equal
+ERRATUM_m2_20261215.md: 7 block hashes equal
+numstat:
+45	0	.planning/research/THREAD.md
+166	0	results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md
+non-added files against main:
+M	.planning/research/THREAD.md
+== status log read again 16:31:37, garden main bdc88bb4
+no pairing ruling line
+2026-12-15 16:32:29 CET | before report | M336-darksiren-blind-test-launch	cc	tokens 1.94M	cap 4.3M	wall 2h51m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:32:09+01:00 
+== REFUSED 2026-12-15 16:34:56 CET: a Bash call that closed the round and, in it, removed the temp root through a command substitution. Text: 'Dangerous rm operation detected: the target is the output of a command substitution and cannot be checked before the command runs.' Nothing of that call ran. The removal is not retried; /tmp/m336-ADeSuH (44 MB, test logs and caches of this round) is left for the overseer.
+== last look at the status log 16:34:56: no pairing ruling line
+card checks repeated with the final report, all rc 0; 2026-12-15 16:35:03 CET
