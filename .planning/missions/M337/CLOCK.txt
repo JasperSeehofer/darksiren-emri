@@ -194,3 +194,29 @@ $ diff <(git show a8612689:.planning/missions/M336/handover/P2_SHEET.md | sed -n
 ten rules byte-equal
 10
 rc=0
+## 2026-12-15 21:43:30 CET | S4 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 302k	cap 1.5M	wall 0h02m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:42:46+01:00 
+$ git show --stat --format=%h%n%s 8b870cba
+8b870cba
+M329 R1: 2 D4 (derivation addendum A4, variant A) and its PENDING-AUTHOR ledger row
+
+ ...ank1_information_budget_ADDENDUM_A4_20261213.md | 67 ++++++++++++++++++++++
+ docs/gates/PHYSICS-GATE-LEDGER.md                  |  1 +
+ 2 files changed, 68 insertions(+)
+rc=0
+$ git show --format=%h%n%s --stat 945ec985 | head -8
+945ec985
+M320 R3: D3 derivation addendum A3 presented, ledger row PENDING-AUTHOR
+
+ ...ank1_information_budget_ADDENDUM_A3_20261210.md | 110 +++++++++++++++++++++
+ docs/gates/PHYSICS-GATE-LEDGER.md                  |   1 +
+ 2 files changed, 111 insertions(+)
+rc=0
+$ grep -n '^| 2026-12-13 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/a4_best_fit_width.py' docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-120
+134:| 2026-12-13 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/a4_best_fit_width.py (new; imports analysis/
+rc=0
+$ git diff --numstat a8612689 -- docs/gates/PHYSICS-GATE-LEDGER.md
+1	0	docs/gates/PHYSICS-GATE-LEDGER.md
+rc=0
+$ git show a8612689:docs/gates/PHYSICS-GATE-LEDGER.md | cmp - <(head -n -1 docs/gates/PHYSICS-GATE-LEDGER.md) && echo 'all earlier rows byte-equal'
+all earlier rows byte-equal
+rc=0
