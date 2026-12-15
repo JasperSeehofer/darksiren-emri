@@ -46,3 +46,23 @@ Mon Dec 14 08:01:39 AM CET 2026
 2026-12-15 17:03:43 CET  readout: start, HEAD 25cf9476, dirty(analysis,tests) 0, mem 3167 MB
 2026-12-15 17:03:44 CET  readout: end rc 0, wall 0:00.83, peak RSS 90004 kB
 2026-12-15 17:04:02 CET  width.time copied to factor/time-v.txt after the run (fiducial check bit-identical 0.03838280800741192; sigma_A4 0.016957848610471282); read-out word: DIFFERS (A4), below (row 7)
+2026-12-15 17:04:02 CET  meter after step 7: M329-darksiren-cluster-chain-a4	cc	tokens 1.50M	cap 3.8M	wall 41h56m/8.0h	cost: known	warned -	capped -	at 2026-12-15T17:03:14+01:00 
+2026-12-15 17:04:02 CET  step 8 hand check run (scratch script, reads only)
+2026-12-15 17:06:15 CET  step 8 self-check (one top-tier subagent) back: word stands, all checked numbers reproduce; two display/wiring defects, none changes the word
+2026-12-15 17:06:15 CET  Law-10 merge: main 470023db, merge-base 470023db, HEAD b74d30ff
+2026-12-15 17:06:16 CET  fast suite: start, HEAD b74d30ff, mem 3134 MB
+2026-12-15 17:10:49 CET  fast suite: end rc 0, wall 4:32.99, peak RSS 1385452 kB
+2026-12-15 17:10:59 CET  step 9 checks at HEAD b74d30ff: A4 tests rerun with INVOCATION_ID/JOURNAL_STREAM set (19 expected); ruff, format check, mypy clean on 6 new files
+  removed lines main...HEAD: 0
+  modified files: M .planning/research/THREAD.md;M DATA_INVENTORY.md;M docs/gates/PHYSICS-GATE-LEDGER.md;
+  tree 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0
+  round 3 folder identical: yes
+  90dc4200f95f82c8a64b26f302f739c6  .planning/missions/M192/PREREGISTRATION_RANK1.md
+  d39098095ebd01544264b78eda6b8680  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md
+  e5dc9728fe5c4808d2cc743b95354d79  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md
+  7062868143080e5aa99fc1b998f02bdd  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md
+  1d84224a5a52ad8393bfedacce247e5d  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md
+  meter after step 9: M329-darksiren-cluster-chain-a4 cc tokens 1.75M cap 3.8M wall 42h03m/8.0h cost: known warned - capped - at 2026-12-15T17:10:44+01:00 
+2026-12-15 17:11:45 CET  meter before 10.3: M329-darksiren-cluster-chain-a4 cc tokens 1.75M cap 3.8M wall 42h03m/8.0h cost: known warned - capped - at 2026-12-15T17:10:44+01:00 
+2026-12-15 17:11:54 CET  card checks: size rc 0 (2026-12-15 17:11:53), publish pre-flight+lint on temp copy rc 0 (2026-12-15 17:11:54), size after final REPORT copy rc 0
+2026-12-15 17:11:58 CET  REPORT-R1 written, card staged; round 2 ends with this commit
