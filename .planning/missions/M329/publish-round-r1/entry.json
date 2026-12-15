@@ -1,0 +1,69 @@
+{
+ "id": "m329-r1",
+ "title": "Dark siren: the long cluster chain, read out",
+ "date": "2026-12-15",
+ "mission": "M329",
+ "status": "open",
+ "summary": "Differs from the model band, just below it: the widening factor is 2.48 ± 0.06 (one table, provisional), against the band 2.54 to 4.46. The run's start matched round 3 bit for bit. This time the chain settled, after about 4 of its 10 hours. The factor misses the band's lower edge by about one error bar, so chance alone could have put it on either side; the rule, fixed before the run, reads the number itself. Why the fit sits at a low expansion rate stays unexplained. Land is offered on the mission page once an independent check has passed; nothing to tap before that. Next, on your earlier answer: the golden-events round, with its own start card. Nothing starts from this card.",
+ "questions": [
+  {
+   "text": "This run divided the chain's spread by a new width taken at the table's best fit: a new definition of the factor. Its number stays provisional until you approve that definition (the write-up, linked). Skipping approves nothing. Approve the definition?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing is approved; you are asked again on the next programme card; the number stays provisional."
+    },
+    {
+     "label": "Approve the definition",
+     "consequence": "Your approval is booked in the next dark-siren round; this number then stops being provisional."
+    },
+    {
+     "label": "Do not approve",
+     "consequence": "The number stays a draft and enters neither the paper nor the vault."
+    },
+    {
+     "label": "Approve with changes — I'll write them",
+     "consequence": "Write them; a dated amendment re-derives the factor; this run stays on record.",
+     "free": true
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Approve the definition",
+   "Do not approve",
+   "Approve with changes — I'll write them"
+  ]
+ ],
+ "kind": [
+  "ruling"
+ ],
+ "yes": [
+  ""
+ ],
+ "links": [
+  {
+   "label": "The read-out (react)",
+   "href": "/app/previews/m329-r1/A4_READOUT.md",
+   "role": "react"
+  },
+  {
+   "label": "The registered plan for this run (context)",
+   "href": "/app/previews/m329-r1/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md",
+   "role": "context"
+  },
+  {
+   "label": "How the new factor is defined (context)",
+   "href": "/app/previews/m329-r1/rank1_information_budget_ADDENDUM_A4_20261213.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m329-r1/REPORT-R1.md",
+   "role": "context"
+  }
+ ]
+}

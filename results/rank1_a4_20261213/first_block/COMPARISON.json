@@ -1,0 +1,62 @@
+{
+  "stage": "S",
+  "new_dir": "results/rank1_a4_20261213/first_block/headline_seed61000",
+  "r3_md5": {
+    "pre_chain.json": "604cc8c97d4e9f004357e3cb671c9077",
+    "chain_log.jsonl": "5d5916aef407854ddbb669d3df652110",
+    "chain.npz": "709fd682ecd01232ad9dde66f28dddcf",
+    "headline.json": "55a6337d34544e1e39e2574af13aecd3"
+  },
+  "new_md5": {
+    "chain.npz": "1596f86e106ba426aebba061f4da41cb",
+    "chain_log.jsonl": "3c7ef836f0661441ce6537a9779a182e",
+    "headline.json": "128c10530cb43236c563c505a7f65ad8",
+    "pre_chain.json": "604cc8c97d4e9f004357e3cb671c9077"
+  },
+  "a_pre_chain": {
+    "present": true,
+    "byte_identical": true,
+    "fields_equal": {
+      "table": true,
+      "map": true,
+      "H": true,
+      "laplace": true,
+      "n_eval_map_plus_hessian": true
+    },
+    "h_map": {
+      "new": 0.36592073310268197,
+      "r3": 0.36592073310268197,
+      "diff": 0.0
+    },
+    "R_Lap": {
+      "new": 2.1562451190337844,
+      "r3": 2.1562451190337844,
+      "rel_diff": 0.0
+    },
+    "within_tolerance": true
+  },
+  "b_chain_log": {
+    "rows": [
+      {
+        "steps": 250,
+        "present": true,
+        "equal": true,
+        "diff": {}
+      }
+    ],
+    "all_equal": true
+  },
+  "c_samples": {
+    "from_step": 88,
+    "to_step": 249,
+    "new_burn": 43,
+    "ref_burn": 88,
+    "overlap": true,
+    "n_steps": 162,
+    "equal": true
+  },
+  "files_complete": true,
+  "bit_identical": true,
+  "within_tolerance": true,
+  "rule": "PASS: bit-identical to round 3 (A4 \u00a76 (a)-(c))"
+}

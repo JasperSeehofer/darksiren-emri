@@ -1,0 +1,21 @@
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 5;
+tau: [21.47584377 18.37328017 20.07520886 18.45703443 13.10888143]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 10;
+tau: [30.06619693 28.77539723 26.73701218 25.50672038 24.5988563 ]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 15;
+tau: [36.75779133 38.6418742  33.02666134 28.74648075 30.47767386]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 20;
+tau: [42.39411532 43.76160098 35.70392914 32.99971148 36.99256212]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 25;
+tau: [50.11946572 46.75720927 39.74325281 35.77888328 42.05373914]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 30;
+tau: [51.67813301 50.80402658 38.84515494 37.6307406  46.47080152]
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 35;
+tau: [53.11028301 52.8732988  40.94499275 44.39615409 45.14795657]
