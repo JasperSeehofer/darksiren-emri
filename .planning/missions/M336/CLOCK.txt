@@ -1,0 +1,37 @@
+2026-12-15 13:41:01 CET start | the meter call printed nothing at that moment; called again at 13:41:39 M336-darksiren-blind-test-launch cc tokens 66k cap 4.3M wall 0h00m/8.0h cost: known warned - capped - at 2026-12-15T13:41:00+01:00 
+== tree
+470023db03d660e9be536c658fa123ed6fa0ec76
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+== dirty
+0
+== ancestor 387cf33f
+yes
+== block hashes
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md  file-sha256 46ef3846086b7b0ca9c0b3ac761aa73ab8d9e057f88aa2b293768e2da87edb1b
+  E1-pool-identity         120dc00242710bacc651018df05195356e3826c3af113b82d228e60089241f68
+  E2-precedence            5f6688ed0046d6c87bb7358cbfdef05a96c31600d967a981dfd5790adb04cdc9
+  E3-sigma-treatment       fe8822b9341fffc3611ce9504fab139712fb3301f0f8380f10bb1769ada28f6c
+  E4-code-freeze           a974f3352abe956239f34f819bf0039b258b56331d50d6edc27e99607722b4c9
+  E5-pool-option           5b65b897eb0afd2544396756de558ccdf498202df0c8fd39986eec99367dcbd3
+  E6-read-rule-gates       20d2f4b91814be242dc297e7c0c454a042ffc591426eca2ba95e630736169813
+  E7-dated-default         75c8e307e64e8ba0e01cc2a3617346cac6d50d60e5332e0c130d7f78a944faf1
+  E8-disposition           944a8ec2a0296598aedaaaf69c76bc2640c7e7503b49d822d23b12fc46c69283
+  T1-SEAL-PARAMS           0df280258bc1523f1c5c91cb1fd11745e595843e438dd3175293908c23200715
+      9 match
+== files vs THREAD
+match ERRATUM_m2_R27_R28.md
+match POOL_OPTION_MEMO_m2.md
+match UNSEAL_CEREMONY_m2.md
+match PREREG_EXP-MTC-T1.md
+match draw_sealed_h.py
+match rule_block_hashes.py
+== handover
+/home/ops/handover/M336/from-laptop:
+
+/home/ops/handover/M336/to-laptop:
+== mem
+3477
+== landing
+== M162 tests
+........                                                                 [100%]
+8 passed in 0.23s
