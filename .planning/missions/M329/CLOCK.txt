@@ -37,3 +37,7 @@ Mon Dec 14 08:01:39 AM CET 2026
 2026-12-15 16:51:49 CET  hand-over check passed: 11/11 md5s OK (from-laptop/joint/MD5_cluster.txt), job md5 list 5/5 OK, no unlisted file, no STOP.txt; job 9424493 COMPLETED 0:0 cpu_il uc2n610, submit 12-14 09:02:03 start 09:02:47 end 13:25:34; record: git_head a6160929, both trees as pinned, dirty analysis/tests 0; step_l_time-v absent (expected absence)
 2026-12-15 16:52:06 CET  item 8: from-laptop/joint copied to results/rank1_a4_20261213/joint, 11/11 md5s OK on the worktree copy, 12 files staged (run_metadata.json forced)
 2026-12-15 16:52:06 CET  item 9 (RESTORED.DONE, 12-15 12:05:44): cluster HEAD d9e50179 on fix/p32d-classg-venue-repair; cluster/graph1_s0b_truth_hbounds060.sbatch md5 9d38c63638a840456ef8d27f448648db = expected; 706 dirty entries as found (705 untracked, 1 modified); queue empty at the restore. Nothing left different in the checkout; ~/M329_restore and the run folder left on the cluster.
+2026-12-15 16:52:06 CET  meter after step 4: M329-darksiren-cluster-chain-a4	cc	tokens 1.41M	cap 3.8M	wall 41h44m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:51:49+01:00 
+2026-12-15 16:52:15 CET  compareL: start, HEAD 7b118cdc, dirty(analysis,tests) 0, mem 3600 MB
+2026-12-15 16:52:15 CET  compareL: end rc 0, wall 0:00.26, peak RSS 37108 kB
+2026-12-15 16:52:21 CET  step 5 decision: rule "PASS: bit-identical to round 3 (A4 §6 (a)-(c))" (4 chain-log lines equal, samples steps 107-999 equal, 893 steps); no cause needed; read-out runs WITHOUT --not_bit_identical
