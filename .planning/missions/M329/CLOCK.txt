@@ -24,3 +24,16 @@ Mon Dec 14 08:01:39 AM CET 2026
 2026-12-14 08:12:27 — wait 1/3 for STEP_L_SUBMITTED.DONE: not yet
 2026-12-14 08:22:00 — wait 2/3 for STEP_L_SUBMITTED.DONE: not yet
 2026-12-14 08:31:54 — wait 3/3 for STEP_L_SUBMITTED.DONE: not arrived; limit reached; writing CHECKPOINT-2
+2026-12-15 16:51:38 CET  round 2 start (fresh session)
+2026-12-15 16:51:38 CET  R2 step 1 git state:
+  branch mission/M329-darksiren-cluster-chain-a4 tip 57b2d373edacdabbf8d36a397f8251d2ce2a9050
+  descends from 57b2d373: yes
+  status excl CLOCK: []
+  CLOCK removed lines: 5	0	.planning/missions/M329/CLOCK.txt
+  no merge/rebase in progress
+  tree darksiren_emri 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0
+  round 3 folder identical to a6160929: yes
+  main 470023db03d660e9be536c658fa123ed6fa0ec76
+2026-12-15 16:51:49 CET  hand-over check passed: 11/11 md5s OK (from-laptop/joint/MD5_cluster.txt), job md5 list 5/5 OK, no unlisted file, no STOP.txt; job 9424493 COMPLETED 0:0 cpu_il uc2n610, submit 12-14 09:02:03 start 09:02:47 end 13:25:34; record: git_head a6160929, both trees as pinned, dirty analysis/tests 0; step_l_time-v absent (expected absence)
+2026-12-15 16:52:06 CET  item 8: from-laptop/joint copied to results/rank1_a4_20261213/joint, 11/11 md5s OK on the worktree copy, 12 files staged (run_metadata.json forced)
+2026-12-15 16:52:06 CET  item 9 (RESTORED.DONE, 12-15 12:05:44): cluster HEAD d9e50179 on fix/p32d-classg-venue-repair; cluster/graph1_s0b_truth_hbounds060.sbatch md5 9d38c63638a840456ef8d27f448648db = expected; 706 dirty entries as found (705 untracked, 1 modified); queue empty at the restore. Nothing left different in the checkout; ~/M329_restore and the run folder left on the cluster.

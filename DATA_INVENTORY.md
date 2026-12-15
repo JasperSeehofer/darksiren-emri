@@ -554,3 +554,5 @@ unrecoverable):
 `run_20260620_seed500_phase50` (2.3 GB, retired era) · `run_20260817_fusion_counterfactual`
 (13 GB, thread closed at row #119) · stray `.json.*` partial-write temp files across
 `posteriors_with_bh_mass/` dirs.
+
+**2026-12-15, added by M329 (appended line).** Cluster folder `/pfs/work9/workspace/scratch/st_ac147838-emri2/rank1_a4_20261213/` (`first_block/` and `joint/`; mission M329, amendment A4; jobs 9415023 and 9424493), copied with md5s to `results/rank1_a4_20261213/` in this repo. Workspace `emri2` now expires **2027-02-11 21:03:35** (extended by the owner 2026-12-13 21:03, 2 extensions left; sources: M329 page status log 2026-12-13 21:05, the cluster pre-flight record of 2026-12-13). The 2026-11-22 dates at DATA_INVENTORY.md:29 and :409 are superseded by this line.
