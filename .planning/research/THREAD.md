@@ -347,3 +347,26 @@ Recompute with `python scripts/sealed_mock/rule_block_hashes.py <file>`.
 **Kill criterion 3:** its dated default falls at the end of 2026-12-15; the author wrote that day that the research goes on (X1); he chose "Verdict by 31 January" (X2: 2027-01-31, launch by 2027-01-15); whether the criterion fired is his to say, by ratifying or rejecting X1.
 
 Gate 1 (route): pending the author's ratification of X3.
+
+## T-1, erratum 2 RATIFIED (mission M336), 2026-12-15
+
+The author ratified `ERRATUM_m2_20261215.md` on card `m336-r1`, 2026-12-15 15:37 CET, with the answer
+"Ratify the note". Question and answer verbatim: `.planning/missions/M336/RATIFICATION.md`. From then on the
+file is append-only: a change is a new dated erratum, never an edit. This block supersedes the state
+"PENDING-AUTHOR" of the block presented on 2026-12-15; that block is left as it was written.
+
+File sha256 `6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e`, unchanged since it was presented.
+
+| block | sha256 |
+|---|---|
+| X1-criterion-3 | `bba4efbab5aa02219f1d721fd2ad83f34c844537297ca4c55e239234589ac024` |
+| X2-deadline | `29a4db6cd742971487f5ad56c39bddd249655a5910b99364e4977684280e9989` |
+| X3-cluster-route | `a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41` |
+| X4-workspace | `619eb0792962b70814e1da5da2673396f131da656e6ce16ec938465fd6e2fc26` |
+| X5-instrument-table | `8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1` |
+| X6-launch-row-order | `73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4` |
+| X7-p2-pilot-and-place | `5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b` |
+
+**Kill criterion 3:** X1, "these words together with that answer are the new author ruling that E-7 asks for a third extension, and criterion 3's date becomes X2's"; X2, "Verdict deadline: 2027-01-31, end of day Europe/Berlin", "Launch by: 2027-01-15".
+
+Gate 1 (route): X3 ratified on card `m336-r1`, 2026-12-15 15:37 CET.

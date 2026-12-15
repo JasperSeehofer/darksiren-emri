@@ -98,3 +98,15 @@ recorded, not in sheet:
 19 100 {'a': 57, 'b': 20, 'c': 23} {'a9f29e82dee4d52668297459a11a2de85a1fbd22'} {'0.73'} {'1.5'} 10
 rows 2000 ['z', 'M', 'phiS', 'qS', 'SNR', 'h_inj', 'luminosity_distance', 'z_cut', 'code_rev', 'stratum']
 2026-12-15 16:25:28 CET | before item 2 | M336-darksiren-blind-test-launch	cc	tokens 1.70M	cap 4.3M	wall 2h43m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:24:48+01:00 
+2026-12-15 16:25:49 CET | before item 3 | M336-darksiren-blind-test-launch	cc	tokens 1.70M	cap 4.3M	wall 2h43m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:24:48+01:00 
+== item 3 checks
+ERRATUM_m2_R27_R28.md: 10 hashes (file + blocks) stand in THREAD.md
+ERRATUM_m2_20261215.md: 8 hashes (file + blocks) stand in THREAD.md
+6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e THREAD 2 RATIFICATION 1
+bba4efbab5aa02219f1d721fd2ad83f34c844537297ca4c55e239234589ac024 THREAD 2 RATIFICATION 1
+29a4db6cd742971487f5ad56c39bddd249655a5910b99364e4977684280e9989 THREAD 2 RATIFICATION 1
+a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41 THREAD 2 RATIFICATION 1
+619eb0792962b70814e1da5da2673396f131da656e6ce16ec938465fd6e2fc26 THREAD 2 RATIFICATION 1
+8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1 THREAD 2 RATIFICATION 1
+73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4 THREAD 2 RATIFICATION 1
+5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b THREAD 2 RATIFICATION 1
