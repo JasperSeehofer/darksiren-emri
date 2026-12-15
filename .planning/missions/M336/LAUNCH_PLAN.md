@@ -1,9 +1,10 @@
 # The blind test (T-1, stage (m2)): launch plan, from the Land tap to the verdict
 
-Mission M336, round 1, 2026-12-15; brought up to date in round 2 the same day. A plan, not a rule: the
-rules are `ERRATUM_m2_R27_R28.md`, `UNSEAL_CEREMONY_m2.md`, `PREREG_EXP-MTC-T1.md` (ratified 2026-10-20)
-and `ERRATUM_m2_20261215.md` (ratified 2026-12-15). Where this plan and a rule differ, the rule binds.
-Only step 0, the cluster reads, has run. **"Round 2" below** means the round that builds the reader and the
+Mission M336, round 1, 2026-12-15; brought up to date in round 2 the same day, and by mission M337 on 2026-12-15.
+A plan, not a rule: the rules are `ERRATUM_m2_R27_R28.md`, `UNSEAL_CEREMONY_m2.md`, `PREREG_EXP-MTC-T1.md`
+(ratified 2026-10-20), `ERRATUM_m2_20261215.md` (ratified 2026-12-15) and `ERRATUM_m2_20261215_pairing.md`
+(ruled 2026-12-15 19:42). Where this plan and a rule differ, the rule binds.
+Steps 0, 2 and 3 are done and the package is landed (step 1); no step from 4 on has run. **"Round 2" below** means the round that builds the reader and the
 sealed submit. The mission's own round 2 only booked the reads and the ratification, so that work comes after it.
 
 **Deadline: verdict by 2027-01-31, end of day Europe/Berlin; launch by 2027-01-15.** This is the
@@ -11,12 +12,12 @@ author's answer of 2026-12-15, "Verdict by 31 January" (block X2 of the new note
 2026-12-15 15:37). From 15 December that leaves 31 days for steps 0 to 14, and 16 days for steps 15 to 25.
 The run crosses about 2027-01-28, so **the owner extends the workspace before the launch** (X4).
 
-**Of the three things between the Land tap and the first GPU job, one is open:**
+**Of the three things between the Land tap and the first GPU job, none is open:**
 1. the author's ratification of the note: done, 2026-12-15 15:37 (`RATIFICATION.md`);
 2. the seeds of the pool's tasks 0–19: read on the cluster (`P2_PARAMS.env`; the link of task 0 was read,
    tasks 1–18 are inferred, see `reads/READS_RECORD.md`);
-3. **open:** his ruling on the pairing check. As E-5 is worded it cannot pass: it compares the generating
-   commit, and two columns that tasks 0–19 do not have (REPORT-R1, first [RULE] item).
+3. his ruling on the pairing check: given 2026-12-15 19:42, "Compare the shared columns"; written as
+   `ERRATUM_m2_20261215_pairing.md` and applied by `p2_pairing_gate.py` (mission M337).
 
 ## 1. The steps in order
 
@@ -27,8 +28,8 @@ mission executor on the brain host); **reader** (a fresh session that sees the w
 | # | step | who | preconditions | queue and wall time (source) | if it fails |
 |---|---|---|---|---|---|
 | 0 | Cluster reads R-0 to R-5 (`READS_SHEET.md`) | owner gives the line; runner | the overseer's check of the sheet; the card that names the additions | **done** 2026-12-15, 15:39 to 15:41, no red line (`reads/READS_RECORD.md`) | a red R-2 line stops T-1; never a re-pin |
-| 1 | Ratify the note (**done** 2026-12-15 15:37); Land the package; main is on `origin` | owner | fresh PASS of this round | — | not landed: no P2, no sealed scripts |
-| 2 | Ruling on the pairing check | owner | the card with the two facts and the options (published 2026-12-15 15:56; not answered when round 2 read the page) | — | no ruling: no pilot |
+| 1 | Ratify the note (**done** 2026-12-15 15:37); Land the package (**done**, `ca18c2d0`); main is on `origin` | owner | fresh PASS of this round | — | not landed: no P2, no sealed scripts |
+| 2 | Ruling on the pairing check (**done** 2026-12-15 19:42, "Compare the shared columns"; applied by mission M337) | owner | the card with the two facts and the options (published 2026-12-15 15:56) | — | no ruling: no pilot |
 | 3 | `P2_PARAMS.env` on main | brain: written 2026-12-15 (seed 54000, 100 steps, mixture on); on main with step 1 | R-3/R-3b read plainly | — | ambiguous seeds go back to the author |
 | 4 | P2: checkout to the landed commit, pre-flight, **pilot** task 0 | owner gives the line; runner (`P2_SHEET.md`) | 1, 2, 3; empty queue | queue not on record; ≤ 30 min (`cluster/inject.sbatch:19`); tasks of 100 events took ≤ 8:06 min (`PILOT3_READOUT.md`) | not READY, or git refuses the move: stop, owner |
 | 5 | Pilot check: `p2_pairing_gate.py --pilot` | brain, never the overseer | `P2_PILOT.DONE` | minutes, CPU | below 95 %: pool stops, author rules |
@@ -79,7 +80,7 @@ A verdict exists at step 25, when the unseal row holds a banked cell (E-7).
 | M65 landing (`387cf33f` in main) | done |
 | H_code on main with the frozen tree | after round 2 lands |
 | R-1 to R-3 green | run 2026-12-15; R-2 4 of 4 equal; R-1 and R-3 had no expected value |
-| P2 run and gated, or P1 chosen | waits on steps 1–6 |
+| P2 run and gated, or P1 chosen | waits on steps 4–6 |
 | pre-flight `VERDICT: READY ✓` | at step 10 |
 | reader, sealed submit and job scripts committed, blob hashes noted | round 2 |
 | workspace `emri2` long enough (ends 2027-02-11 21:03:35) | the owner extends before about 2027-01-28 |
@@ -173,6 +174,14 @@ two centres does not show in the verdict: in the fresh check of round 1, one row
 gave PASS at 5.6e-16, and the diagnostic showed 0.4. How closely the GPU repeats an SNR is not on
 record, so no normal value can be named yet. The diagnostic does
 not change the verdict; a large value beside a PASS is reported to the author.
+
+Since mission M337 (2026-12-15): P2-0 compares the columns both files of a task have, except `h_inj`,
+`luminosity_distance`, `SNR` and `code_rev` (`ERRATUM_m2_20261215_pairing.md`, block X8). The JSON names them
+under `compared_columns` and lists the columns only one side has; E-5's literal fraction is printed as
+`match_fraction_e5_literal`, a diagnostic. If the compared columns lack `z` or `M`, or differ between tasks,
+the gate refuses (exit 2): a refusal produces no verdict; what follows is the author's decision. The refusal,
+the row matching and the literal diagnostic are choices of mission M337, not his words (the note's
+implementation notes).
 
 ## 9. What read R-1 shows (added 2026-12-15, round 2)
 

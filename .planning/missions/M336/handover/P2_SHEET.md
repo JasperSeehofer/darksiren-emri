@@ -6,10 +6,10 @@ started and tasked by the owner. Written for option (a) of block X7 in `ERRATUM_
 is used **only** if the author ruled (b).
 
 **Do not start unless all of these are true** (the overseer puts this sheet into `to-laptop/` only
-then): the author ratified the dated note (done, 2026-12-15 15:37); the package is landed on main and main
-is on `origin`; `P2_PARAMS.env` is on main (it lands with the package); **still open on 2026-12-15:** the
-author has ruled which columns the pairing check compares (REPORT-R1,
-first [RULE] item: as worded, the check cannot pass).
+then): the author ratified the dated note (done, 2026-12-15 15:37); the author ruled which columns the
+pairing check compares (done, 2026-12-15 19:42: "Compare the shared columns"; the brain side applies it,
+nothing in this sheet changes for it); the package and the round that applied the ruling are landed on
+main and main is on `origin`; `P2_PARAMS.env` is on main. `P2_SHEET.DONE` names the landed commit.
 
 h = 0.67 is public. Nothing here is sealed. You decide nothing about the numbers; you commit and push
 nothing, on the laptop or on the cluster. You submit exactly two jobs: one task, then nineteen.

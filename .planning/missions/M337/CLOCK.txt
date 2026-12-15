@@ -173,3 +173,24 @@ $ git hash-object scripts/sealed_mock/p2_pairing_gate.py scripts/sealed_mock/tes
 54a02d156e89d8b2dd707d679219214db23dad3c
 70fbeca8fb83cef385a1681871b643cb1795be59
 rc=0
+## 2026-12-15 21:42:41 CET | S3 | meter: M337-darksiren-pairing-rule-and-handover	cc	tokens 249k	cap 1.5M	wall 0h01m/4.0h	cost: known	warned -	capped -	at 2026-12-15T21:41:46+01:00 
+$ git log -1 --format=%s ca18c2d0
+merge(M336-darksiren-blind-test-launch): land mission/M336-darksiren-blind-test-launch — fresh-context PASS (VERIFY-R3.md)
+rc=0
+$ md5sum .planning/missions/M336/P2_PARAMS.env
+34d498d01cc51184a246fb0ee534c721  .planning/missions/M336/P2_PARAMS.env
+rc=0
+$ git diff a8612689 --stat -- .planning/missions/M336
+ .planning/missions/M336/DATED_NOTE_20261215.md | 16 ++++++++++++++
+ .planning/missions/M336/LAUNCH_PLAN.md         | 29 +++++++++++++++++---------
+ .planning/missions/M336/handover/P2_LINE.txt   |  2 +-
+ .planning/missions/M336/handover/P2_SHEET.md   |  8 +++----
+ 4 files changed, 40 insertions(+), 15 deletions(-)
+rc=0
+$ wc -l .planning/missions/M336/handover/P2_LINE.txt
+1 .planning/missions/M336/handover/P2_LINE.txt
+rc=0
+$ diff <(git show a8612689:.planning/missions/M336/handover/P2_SHEET.md | sed -n '/^## Rules/,/^10\./p') <(sed -n '/^## Rules/,/^10\./p' .planning/missions/M336/handover/P2_SHEET.md) && echo 'ten rules byte-equal' && grep -cE '^[0-9]+\. ' <(sed -n '/^## Rules/,/^10\./p' .planning/missions/M336/handover/P2_SHEET.md)
+ten rules byte-equal
+10
+rc=0
