@@ -326,6 +326,8 @@ draw from the Rank-1 model (round 1's misfit, now as a candidate in the joint fi
 `results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md`; item 1 `results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md`;
 gate note `docs/RANK1_GATE_NOTE_20261215.md`. Next: the full-stack fit after T-1 (held page).
 
+**Rank 1 amendment A4 (M329, registered 2026-12-13):** `.planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md` — md5 `1d84224a5a52ad8393bfedacce247e5d` — committed verbatim as approved on card `darksiren-a4-cluster-chain-2026-12-11` (2026-12-13 21:27 CET, "Approve A4"), before any job of the run it registers was submitted. Width variant A (a new grid width at the table's best fit, §4-A); open ruling (i): "Read within a stated tolerance — and only if we can explain why it mismatches."; §9 default (settled only at a check made by 600 minutes). Round 3's seed61000 headline chain, same seed, exact C, on bwUniCluster, `--wall_min 600`, fresh folder `results/rank1_a4_<YYYYMMDD>/`. Parent, A1, A2, A3 unchanged. Every number provisional (C-10).
+
 ## T-1, erratum 2 (mission M336, PENDING-AUTHOR), 2026-12-15
 
 `results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md` — file sha256

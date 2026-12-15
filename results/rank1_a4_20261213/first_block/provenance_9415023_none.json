@@ -1,0 +1,13 @@
+{
+  "git_commit": "a6160929619b4f229926794f5b5d6103d3ec5132",
+  "git_branch": "HEAD-detached",
+  "tree_dirty_file_count": "705",
+  "slurm_job_id": "9415023",
+  "slurm_array_job_id": "none",
+  "slurm_array_task_id": "none",
+  "seed": "none",
+  "hostname": "uc2n624.localdomain",
+  "start_timestamp_utc": "2026-12-14T05:50:46Z",
+  "command": "/var/spool/slurmd/job9415023/slurm_script m329-step-s",
+  "note": "M329 A4 step_s wall_min=1 out=/pfs/work9/workspace/scratch/st_ac147838-emri2/rank1_a4_20261213/first_block/headline_seed61000"
+}

@@ -1,0 +1,68 @@
+Sun Dec 13 11:07:08 PM CET 2026 — M329 R1 brain executor session start (host clock)
+2026-12-13 23:09:26 CET — item 1 committed 2ef2e028 (A4 md5 1d84224a5a52ad8393bfedacce247e5d; parent/A1/A2/A3 md5s unchanged).
+2026-12-13 23:09:26 CET — to-laptop/: step_s.sbatch (e651bb04c2d4105d0e12d3adba348cfe), step_l.sbatch (2e5403a86c45f30110f93c9ccb2cdb7f), .md5 files, then A4-REGISTERED.DONE (22:09:19Z). Date token fixed: 20261213 (UTC; host clock 22:09Z on 2026-12-13). Partition fixed in both scripts: cpu_il. shellcheck -S warning clean, bash -n clean.
+2026-12-13 23:12:59 — fast tests of new files (systemd-run scope MemoryMax=1536M, nice 19, 1 thread); available 3271 MB
+2026-12-13 23:13:40 — 19 new tests pass; ruff check, ruff format --check (format diff applied by patch to the 4 new files only), mypy --explicit-package-bases clean on the 6 new files; a4_compare self-check on round 3's folder (stage L): PASS
+2026-12-13 23:23:39 — wait 1/12 for STEP_S.DONE: 
+2026-12-13 23:27:43 — wait 2/12 for STEP_S.DONE: PREFLIGHT.txt STOP.txt 
+2026-12-13 23:27 — from-laptop/: PREFLIGHT.txt + STOP.txt (runner, 23:27:37). R0 ok; R1: cluster HEAD d9e50179 on fix/p32d-classg-venue-repair, 706 dirty (1 tracked: cluster/graph1_s0b_truth_hbounds060.sbatch, PIN_COMMIT -> d9e50179 in two lines, md5 9d38c636…), queue empty, emri2 59 d 21 h left (exp 2027-02-11 21:03:35, 2 extensions), venv python 3.13.3 / numpy 2.4.3 / scipy 1.17.1 / emcee 3.1.6; git fetch origin ok, a6160929 present on origin/main with both trees as A4 §3 pins. R2: `git checkout --detach a6160929` REFUSED by git (local change to that file would be overwritten; the file differs between d9e50179 and a6160929). Runner stop (§ Path step 3). Cluster checkout unchanged; no job submitted. Needs the owner's decision on his uncommitted edit.
+2026-12-13 23:31:59 — wait 3/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-13 23:31 — STOP resolved by the owner (STOP_R2_resolved.txt: "owner had the runner clear the edit"); PREFLIGHT.DONE 23:31:42 (PREFLIGHT.txt md5 037a610bf41e706318a0524ed8055e2a). Cluster HEAD a6160929 detached, trees 62866ada…/71acb98b…, analysis/ + darksiren_emri_test/ clean, 705 untracked left in place; repo preflight at new HEAD VERDICT: READY ✓ (WARN: 72 unregistered dataset dirs, pre-existing); workspace_check VERDICT: OK ✓. Restore target d9e50179 on fix/p32d-classg-venue-repair. NOTE for item 9: the owner's uncommitted edit to cluster/graph1_s0b_truth_hbounds060.sbatch (md5 9d38c636…, diff recorded in PREFLIGHT.txt) was cleared at his instruction, so "the modified file as it was found" cannot hold literally at the restore; the diff is on record for re-application.
+2026-12-13 23:42:00 — wait 4/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-13 23:52:00 — wait 5/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:01:54 — wait 6/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:11:49 — wait 7/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:21:42 — wait 8/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:31:35 — wait 9/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:41:28 — wait 10/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 00:51:21 — wait 11/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 01:01:15 — wait 12/12: PREFLIGHT.DONE PREFLIGHT.txt STOP_R2_resolved.txt 
+2026-12-14 01:01:51 — Step S wait limit (12 calls) reached without STEP_S.DONE; CHECKPOINT-1.md written; session ends (overseer spawns the resume round).
+Mon Dec 14 08:01:39 AM CET 2026
+2026-12-14 08:01:58 — resume: first_block copied to results/rank1_a4_20261213/first_block, 11 md5s OK vs MD5_cluster.txt; round 3 pins OK; running a4_compare stage S (scope MemoryMax=1536M, nice 19, 1 thread)
+2026-12-14 08:02:13 — a4_compare: PASS bit-identical (a)-(c); to-laptop/STEP_S_VERDICT.txt written: GO (atomic rename). time-v absent: not required (A4 §6).
+2026-12-14 08:12:27 — wait 1/3 for STEP_L_SUBMITTED.DONE: not yet
+2026-12-14 08:22:00 — wait 2/3 for STEP_L_SUBMITTED.DONE: not yet
+2026-12-14 08:31:54 — wait 3/3 for STEP_L_SUBMITTED.DONE: not arrived; limit reached; writing CHECKPOINT-2
+2026-12-15 16:51:38 CET  round 2 start (fresh session)
+2026-12-15 16:51:38 CET  R2 step 1 git state:
+  branch mission/M329-darksiren-cluster-chain-a4 tip 57b2d373edacdabbf8d36a397f8251d2ce2a9050
+  descends from 57b2d373: yes
+  status excl CLOCK: []
+  CLOCK removed lines: 5	0	.planning/missions/M329/CLOCK.txt
+  no merge/rebase in progress
+  tree darksiren_emri 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0
+  round 3 folder identical to a6160929: yes
+  main 470023db03d660e9be536c658fa123ed6fa0ec76
+2026-12-15 16:51:49 CET  hand-over check passed: 11/11 md5s OK (from-laptop/joint/MD5_cluster.txt), job md5 list 5/5 OK, no unlisted file, no STOP.txt; job 9424493 COMPLETED 0:0 cpu_il uc2n610, submit 12-14 09:02:03 start 09:02:47 end 13:25:34; record: git_head a6160929, both trees as pinned, dirty analysis/tests 0; step_l_time-v absent (expected absence)
+2026-12-15 16:52:06 CET  item 8: from-laptop/joint copied to results/rank1_a4_20261213/joint, 11/11 md5s OK on the worktree copy, 12 files staged (run_metadata.json forced)
+2026-12-15 16:52:06 CET  item 9 (RESTORED.DONE, 12-15 12:05:44): cluster HEAD d9e50179 on fix/p32d-classg-venue-repair; cluster/graph1_s0b_truth_hbounds060.sbatch md5 9d38c63638a840456ef8d27f448648db = expected; 706 dirty entries as found (705 untracked, 1 modified); queue empty at the restore. Nothing left different in the checkout; ~/M329_restore and the run folder left on the cluster.
+2026-12-15 16:52:06 CET  meter after step 4: M329-darksiren-cluster-chain-a4	cc	tokens 1.41M	cap 3.8M	wall 41h44m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:51:49+01:00 
+2026-12-15 16:52:15 CET  compareL: start, HEAD 7b118cdc, dirty(analysis,tests) 0, mem 3600 MB
+2026-12-15 16:52:15 CET  compareL: end rc 0, wall 0:00.26, peak RSS 37108 kB
+2026-12-15 16:52:21 CET  step 5 decision: rule "PASS: bit-identical to round 3 (A4 §6 (a)-(c))" (4 chain-log lines equal, samples steps 107-999 equal, 893 steps); no cause needed; read-out runs WITHOUT --not_bit_identical
+2026-12-15 16:52:21 CET  width: start, HEAD 25cf9476, dirty(analysis,tests) 0, mem 3655 MB
+2026-12-15 17:03:30 CET  width: end rc 0, wall 11:09.13, peak RSS 240740 kB
+2026-12-15 17:03:43 CET  readout: start, HEAD 25cf9476, dirty(analysis,tests) 0, mem 3167 MB
+2026-12-15 17:03:44 CET  readout: end rc 0, wall 0:00.83, peak RSS 90004 kB
+2026-12-15 17:04:02 CET  width.time copied to factor/time-v.txt after the run (fiducial check bit-identical 0.03838280800741192; sigma_A4 0.016957848610471282); read-out word: DIFFERS (A4), below (row 7)
+2026-12-15 17:04:02 CET  meter after step 7: M329-darksiren-cluster-chain-a4	cc	tokens 1.50M	cap 3.8M	wall 41h56m/8.0h	cost: known	warned -	capped -	at 2026-12-15T17:03:14+01:00 
+2026-12-15 17:04:02 CET  step 8 hand check run (scratch script, reads only)
+2026-12-15 17:06:15 CET  step 8 self-check (one top-tier subagent) back: word stands, all checked numbers reproduce; two display/wiring defects, none changes the word
+2026-12-15 17:06:15 CET  Law-10 merge: main 470023db, merge-base 470023db, HEAD b74d30ff
+2026-12-15 17:06:16 CET  fast suite: start, HEAD b74d30ff, mem 3134 MB
+2026-12-15 17:10:49 CET  fast suite: end rc 0, wall 4:32.99, peak RSS 1385452 kB
+2026-12-15 17:10:59 CET  step 9 checks at HEAD b74d30ff: A4 tests rerun with INVOCATION_ID/JOURNAL_STREAM set (19 expected); ruff, format check, mypy clean on 6 new files
+  removed lines main...HEAD: 0
+  modified files: M .planning/research/THREAD.md;M DATA_INVENTORY.md;M docs/gates/PHYSICS-GATE-LEDGER.md;
+  tree 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0
+  round 3 folder identical: yes
+  90dc4200f95f82c8a64b26f302f739c6  .planning/missions/M192/PREREGISTRATION_RANK1.md
+  d39098095ebd01544264b78eda6b8680  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md
+  e5dc9728fe5c4808d2cc743b95354d79  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md
+  7062868143080e5aa99fc1b998f02bdd  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md
+  1d84224a5a52ad8393bfedacce247e5d  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md
+  meter after step 9: M329-darksiren-cluster-chain-a4 cc tokens 1.75M cap 3.8M wall 42h03m/8.0h cost: known warned - capped - at 2026-12-15T17:10:44+01:00 
+2026-12-15 17:11:45 CET  meter before 10.3: M329-darksiren-cluster-chain-a4 cc tokens 1.75M cap 3.8M wall 42h03m/8.0h cost: known warned - capped - at 2026-12-15T17:10:44+01:00 
+2026-12-15 17:11:54 CET  card checks: size rc 0 (2026-12-15 17:11:53), publish pre-flight+lint on temp copy rc 0 (2026-12-15 17:11:54), size after final REPORT copy rc 0
+2026-12-15 17:11:58 CET  REPORT-R1 written, card staged; round 2 ends with this commit

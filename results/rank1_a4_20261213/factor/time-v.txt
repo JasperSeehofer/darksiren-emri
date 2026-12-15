@@ -1,0 +1,23 @@
+	Command being timed: "/home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.a4_best_fit_width --pre_chain results/rank1_a4_20261213/joint/headline_seed61000/pre_chain.json --out results/rank1_a4_20261213/factor"
+	User time (seconds): 611.28
+	System time (seconds): 50.23
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:09.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 240740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 341
+	Minor (reclaiming a frame) page faults: 25047001
+	Voluntary context switches: 1164
+	Involuntary context switches: 58552
+	Swaps: 0
+	File system inputs: 120816
+	File system outputs: 2008
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
