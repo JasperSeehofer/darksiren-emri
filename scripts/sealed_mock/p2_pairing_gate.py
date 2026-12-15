@@ -14,7 +14,7 @@ Invariance
     separately, from the same matched rows of the pool of record. Passes if
     max |delta p_det| <= 1e-3.
 
-Where E-5 leaves a choice open, the strictest reading is taken:
+Where E-5 leaves a choice open, the stricter reading is taken, except in the last point:
 
 * "exact equality" is equality of the text in the CSV files, column by column. A column that
   exists on one side only counts as unequal, so no row matches.
@@ -26,6 +26,10 @@ Where E-5 leaves a choice open, the strictest reading is taken:
 * The two sides are compared at the same physical points, the d_L centres of BOTH grids. (The
   grids size themselves from their own rows; comparing cell number with cell number would hide a
   common rescaling of all distances.)
+* Not the strictest possible: the surfaces are compared at those d_L bin centres only, as E-5's
+  "60 d_L bins" names them. A row whose horizon (SNR x d_L) moves but stays between two centres
+  changes no compared point, so the verdict can be PASS. Read the diagnostic
+  ``max_rel_diff_SNR_times_dL`` beside the verdict: it shows such a shift.
 
 Every file of the pool of record is first checked against ``POOL_MANIFEST.md5``; a difference is a
 refusal, not a verdict. The script reads only the two folders and the manifest, all at public h.

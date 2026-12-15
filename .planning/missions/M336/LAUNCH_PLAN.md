@@ -30,7 +30,7 @@ mission executor on the brain host); **reader** (a fresh session that sees the w
 | 4 | P2: checkout to the landed commit, pre-flight, **pilot** task 0 | owner gives the line; runner (`P2_SHEET.md`) | 1, 2, 3; empty queue | queue not on record; ≤ 30 min (`cluster/inject.sbatch:19`); tasks of 100 events took ≤ 8:06 min (`PILOT3_READOUT.md`) | not READY, or git refuses the move: stop, owner |
 | 5 | Pilot check: `p2_pairing_gate.py --pilot` | brain, never the overseer | `P2_PILOT.DONE` | minutes, CPU | below 95 %: pool stops, author rules |
 | 6 | P2 tasks 1–19; fetch; checkout restored | runner | verdict file says `GO` | queue not on record; ≤ 30 min per task; ≤ 10 GPU-h in all (`POOL_OPTION_MEMO_m2.md:70`) | a task not COMPLETED: stop, new sheet |
-| 7 | **Round 2**: the gate on all 20 tasks, once; the reader with its instrument check; the resolved-flag check; the sealed submit and its job scripts, with tests | brain | `P2.DONE`; the note ratified; the reads green | hours of one session; not on record | gate FAIL or unpaired: P1 (§ 6) |
+| 7 | **Round 2**: the gate on all 20 tasks, once, with its diagnostic read beside the verdict (§ 8); the reader with its instrument check; the resolved-flag check; the sealed submit and its job scripts, with tests | brain | `P2.DONE`; the note ratified; the reads green | hours of one session; not on record | gate FAIL or unpaired: P1 (§ 6) |
 | 8 | Round 2 lands; main is on `origin` | owner | fresh PASS | — | — |
 | 9 | H_code chosen (§ 2); checkout moved to it | owner chooses; runner moves | 8; all L-0 items (§ 3); empty queue | — | git refuses the move: stop, owner |
 | 10 | Pre-flight at H_code (§ 4) | runner | 9 | minutes | not `READY ✓`: no submission (C-19) |
@@ -160,3 +160,13 @@ short jobs; several partitions only after one short test job on each.
 Queue times on record for this account (CPU only): 7 h 18 min for a 1.5-hour one-core job
 (2026-12-13/14), 44 s for a 12-hour job (2026-12-14). **No GPU queue time is on record;** the pilot
 gives the first one.
+
+## 8. Reading the gate's result (added 2026-12-15, round 2)
+
+Whoever runs `p2_pairing_gate.py` on the full pool reads
+`diagnostics_not_verdict_bearing.max_rel_diff_SNR_times_dL` in its JSON **beside** the verdict, and reports
+both. The gate compares the two surfaces at d_L bin centres only. A row whose horizon moves but stays between
+two centres does not show in the verdict: in the fresh check of round 1, one row with its SNR raised by 40 %
+gave PASS at 5.6e-16, and the diagnostic showed 0.4. How closely the GPU repeats an SNR is not on
+record, so no normal value can be named yet. The diagnostic does
+not change the verdict; a large value beside a PASS is reported to the author.

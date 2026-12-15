@@ -113,3 +113,14 @@ a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41 THREAD 2 RATIFI
 2026-12-15 16:25:56 CET | before item 4 | M336-darksiren-blind-test-launch	cc	tokens 1.79M	cap 4.3M	wall 2h45m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:25:50+01:00 
 == page status log, rail ruling lines for the pairing card (garden main ee3127ce):
 none
+2026-12-15 16:26:09 CET | before item 5 | M336-darksiren-blind-test-launch	cc	tokens 1.79M	cap 4.3M	wall 2h45m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:25:50+01:00 
+== item 5: gate script in the page's frozen list? Frozen: darksiren_emri/, RSM files, draw_sealed_h.py, rule_block_hashes.py and its test, M162 folder, existing cluster files, ledgers, inventory, CONVENTIONS. The gate is not in it; on main: absent
+All checks passed!
+1 file already formatted
+Success: no issues found in 1 source file
+logic unchanged (AST without the module docstring equal to 54069ff1):
+True
+MemAvailable MB 3186
+landings: 
+...............                                                          [100%]
+15 passed in 2.47s
