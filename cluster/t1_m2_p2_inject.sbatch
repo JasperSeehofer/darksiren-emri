@@ -37,9 +37,10 @@ set -euo pipefail
 # BASH_SOURCE[0] points to the spool copy. Use PROJECT_ROOT (exported by
 # submit_injection.sh via --export=ALL) or fall back to ~/darksiren-emri.
 PROJECT_ROOT="${PROJECT_ROOT:-$HOME/darksiren-emri}"
-# (4) emri2, independent of the checkout's cluster.env
-export CLUSTER_WORKSPACE_NAME=emri2
 source "$PROJECT_ROOT/cluster/modules.sh"
+# (4) emri2, resolved here: modules.sh of older commits hard-codes the expired workspace `emri`.
+WORKSPACE="$(ws_find emri2 2>/dev/null || true)"
+export WORKSPACE
 source "$VENV_PATH/bin/activate"
 
 # ---------------------------------------------------------------------------
