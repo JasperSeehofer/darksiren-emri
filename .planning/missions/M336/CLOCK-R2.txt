@@ -1,0 +1,57 @@
+2026-12-15 16:24:03 CET | M336-darksiren-blind-test-launch	cc	tokens 1.47M	cap 4.3M	wall 2h42m/8.0h	cost: known	warned -	capped -	at 2026-12-15T16:23:47+01:00 
+== item 0: 2026-12-15 16:24:23 CET
+HEAD c35e082c29c378f4a10306c302feb638e99b6535
+porcelain lines: 0
+tree 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+dirty darksiren_emri: 0
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_R27_R28.md  file-sha256 46ef3846086b7b0ca9c0b3ac761aa73ab8d9e057f88aa2b293768e2da87edb1b
+  E1-pool-identity         120dc00242710bacc651018df05195356e3826c3af113b82d228e60089241f68
+  E2-precedence            5f6688ed0046d6c87bb7358cbfdef05a96c31600d967a981dfd5790adb04cdc9
+  E3-sigma-treatment       fe8822b9341fffc3611ce9504fab139712fb3301f0f8380f10bb1769ada28f6c
+  E4-code-freeze           a974f3352abe956239f34f819bf0039b258b56331d50d6edc27e99607722b4c9
+  E5-pool-option           5b65b897eb0afd2544396756de558ccdf498202df0c8fd39986eec99367dcbd3
+  E6-read-rule-gates       20d2f4b91814be242dc297e7c0c454a042ffc591426eca2ba95e630736169813
+  E7-dated-default         75c8e307e64e8ba0e01cc2a3617346cac6d50d60e5332e0c130d7f78a944faf1
+  E8-disposition           944a8ec2a0296598aedaaaf69c76bc2640c7e7503b49d822d23b12fc46c69283
+  T1-SEAL-PARAMS           0df280258bc1523f1c5c91cb1fd11745e595843e438dd3175293908c23200715
+results/campaign51_20260728/realistic_20260729/graph1_20260901/exec/r-sealed-mock/ERRATUM_m2_20261215.md  file-sha256 6f0386d9a4bf376db61c1ebac7c0abf756cdd83793bee5d2e53a8edf83bbb79e
+  X1-criterion-3           bba4efbab5aa02219f1d721fd2ad83f34c844537297ca4c55e239234589ac024
+  X2-deadline              29a4db6cd742971487f5ad56c39bddd249655a5910b99364e4977684280e9989
+  X3-cluster-route         a511d78a956559e650e023e144a47eaa85e6bcd402b738289a7d87181be32b41
+  X4-workspace             619eb0792962b70814e1da5da2673396f131da656e6ce16ec938465fd6e2fc26
+  X5-instrument-table      8e94c258b07a9d7305d8b11ce16c91339f34b8d94a1f07a1fa7f5376852ac9f1
+  X6-launch-row-order      73d8842853a502fcedd9b27c29cc832bb29e2595e8d41786480e5113a26000d4
+  X7-p2-pilot-and-place    5b64aec4cdb8bca1f69ad85221b9e7331133a1f61cf2ff5c36c882b7d971260b
+nine hashes found in THREAD.md:215-223: 9
+seven hashes found in the erratum-2 block: 7
+erratum-2 file sha in block: 1
+card copy: byte-identical
+to-laptop:
+READS_SHEET.DONE 99
+READS_SHEET.md.md5 49
+READS_SHEET.md 10803
+from-laptop:
+reads/anchor_iiib_event_likelihoods.csv 18380390
+READS.DONE 586
+reads/pool_of_record_t0-19/injection_h_0p73_task_0.csv 16145
+reads/pool_of_record_t0-19/injection_h_0p73_task_10.csv 16163
+reads/pool_of_record_t0-19/injection_h_0p73_task_11.csv 16204
+reads/pool_of_record_t0-19/injection_h_0p73_task_12.csv 16203
+reads/pool_of_record_t0-19/injection_h_0p73_task_13.csv 16259
+reads/pool_of_record_t0-19/injection_h_0p73_task_14.csv 16207
+reads/pool_of_record_t0-19/injection_h_0p73_task_15.csv 16237
+reads/pool_of_record_t0-19/injection_h_0p73_task_16.csv 16179
+reads/pool_of_record_t0-19/injection_h_0p73_task_17.csv 16232
+reads/pool_of_record_t0-19/injection_h_0p73_task_18.csv 16212
+reads/pool_of_record_t0-19/injection_h_0p73_task_19.csv 16257
+reads/pool_of_record_t0-19/injection_h_0p73_task_1.csv 16234
+reads/pool_of_record_t0-19/injection_h_0p73_task_2.csv 16172
+reads/pool_of_record_t0-19/injection_h_0p73_task_3.csv 16246
+reads/pool_of_record_t0-19/injection_h_0p73_task_4.csv 16220
+reads/pool_of_record_t0-19/injection_h_0p73_task_5.csv 16218
+reads/pool_of_record_t0-19/injection_h_0p73_task_6.csv 16180
+reads/pool_of_record_t0-19/injection_h_0p73_task_7.csv 16180
+reads/pool_of_record_t0-19/injection_h_0p73_task_8.csv 16144
+reads/pool_of_record_t0-19/injection_h_0p73_task_9.csv 16185
+reads/pool_of_record_t0-19/MD5_cluster.txt 1250
+READS.txt 47604
