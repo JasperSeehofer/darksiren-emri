@@ -4,8 +4,10 @@ Mission M336, round 1, 2026-12-15. A plan, not a rule: the rules are `ERRATUM_m2
 `UNSEAL_CEREMONY_m2.md`, `PREREG_EXP-MTC-T1.md` (ratified 2026-10-20) and, once the author ratifies
 it, `ERRATUM_m2_20261215.md`. Where this plan and a rule differ, the rule binds. Nothing here has run.
 
-**Deadline and launch-by date: no date on record** (block X2 of the new note). The plan has steps and
-durations, but no calendar dates except the workspace's.
+**Deadline: verdict by 2027-01-31, end of day Europe/Berlin; launch by 2027-01-15.** This is the
+author's answer of 2026-12-15, "Verdict by 31 January" (block X2 of the new note, pending his
+ratification). From 15 December that leaves 31 days for steps 0 to 14, and 16 days for steps 15 to 25.
+The run crosses about 2027-01-28, so **the owner extends the workspace before the launch** (X4).
 
 **Three things stand between the Land tap and the first GPU job:**
 1. the author's ratification of the note;
@@ -73,7 +75,7 @@ A verdict exists at step 25, when the unseal row holds a banked cell (E-7).
 | erratum 2 (`ERRATUM_m2_20261215.md`) ratified | pending, card `m336-r1` |
 | M65 landing (`387cf33f` in main) | done |
 | H_code on main with the frozen tree | after round 2 lands |
-| R-1 to R-3 green | handed over; see § 7 |
+| R-1 to R-3 green | handed over; not run when this was written |
 | P2 run and gated, or P1 chosen | waits on steps 1–6 |
 | pre-flight `VERDICT: READY ✓` | at step 10 |
 | reader, sealed submit and job scripts committed, blob hashes noted | round 2 |

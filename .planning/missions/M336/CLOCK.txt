@@ -41,3 +41,5 @@ match rule_block_hashes.py
 2026-12-15 13:46:45 CET | M336-darksiren-blind-test-launch cc tokens 476k cap 4.3M wall 0h05m/8.0h cost: known warned - capped - at 2026-12-15T13:46:08+01:00  | item 3 start
 2026-12-15 13:47:49 CET | M336-darksiren-blind-test-launch cc tokens 583k cap 4.3M wall 0h06m/8.0h cost: known warned - capped - at 2026-12-15T13:47:13+01:00  | item 4 start
 2026-12-15 13:50:41 CET | M336-darksiren-blind-test-launch cc tokens 752k cap 4.3M wall 0h09m/8.0h cost: known warned - capped - at 2026-12-15T13:50:19+01:00  | item 5 start
+2026-12-15 13:51:33 CET | M336-darksiren-blind-test-launch cc tokens 787k cap 4.3M wall 0h10m/8.0h cost: known warned - capped - at 2026-12-15T13:51:24+01:00  | item 6 start; from-laptop: 
+2026-12-15 14:01:13 CET | M336-darksiren-blind-test-launch cc tokens 868k cap 4.3M wall 0h19m/8.0h cost: known warned - capped - at 2026-12-15T14:00:44+01:00  | item 6 wait 1 of 3 ended; READS.DONE absent
