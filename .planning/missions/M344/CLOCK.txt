@@ -94,3 +94,7 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 ============================= 64 passed in 11.42s ==============================
 2026-12-16 18:40:48 CET end [rank1-tests] rc=0 wall 13s peak 173728 kB MemAvailable 3917 MB
 2026-12-16 18:40:55 CET item 0 complete: every start check passed; D5 APPROVED row appended (ledger line 138)
+
+## item 1 amendment
+2026-12-16 18:41:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 344k cap 2.6M wall 0h02m/8.0h cost: known warned - capped - at 2026-12-16T18:40:20+01:00 
+2026-12-16 18:41:21 CET amendment A1 md5 270524de9baa33cc6ec753e86a7fa51c
