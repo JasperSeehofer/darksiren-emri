@@ -317,3 +317,35 @@ rc=0
 2026-12-16 13:20:39 chunk results/rank3_r1_20261216/laplace_seed62000 end rc=0 wall 19 s peak 186692 kB
 2026-12-16 13:21:12 chunk results/rank3_r1_20261216/local_grid end rc=0 wall 58 s peak 418456 kB
 2026-12-16 13:21:19 runs done; read-out. M342-darksiren-golden-events cc tokens 1.05M cap 4.3M wall 2h21m/10.0h cost: known warned - capped - at 2026-12-16T13:20:34+01:00
+2026-12-16 13:21:42 fast suite start (limit 45m)
+2026-12-16 13:28:55 fast suite: === 2089 passed, 31 skipped, 30 deselected, 12 warnings in 200.27s (0:03:20) ===
+2026-12-16 13:28:55 WAIT start (mem 2747 MB, land '')
+2026-12-16 13:28:55 WAIT start (mem 2747 MB, land '')
+2026-12-16 13:29:05 WAIT end (mem 3349 MB)
+2026-12-16 13:29:05 WAIT end (mem 3349 MB)
+2026-12-16 13:29:05 rank1 tests with INVOCATION_ID=precheck JOURNAL_STREAM=precheck: ============================== 9 passed in 3.73s ===============================
+ruff: All checks passed!; format: 5 files already formatted; mypy: Success: no issues found in 5 source files
+freeze: 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0; main a2cdfd8a, in branch: yes
+non-added files against main:
+M	.planning/research/THREAD.md
+M	docs/gates/PHYSICS-GATE-LEDGER.md
+12	0	.planning/research/THREAD.md
+1	0	docs/gates/PHYSICS-GATE-LEDGER.md
+chunks: 77 ended, KILLED 0
+2026-12-16 13:29:12 before REPORT: M342-darksiren-golden-events cc tokens 1.08M cap 4.3M wall 2h30m/10.0h cost: known warned - capped - at 2026-12-16T13:28:49+01:00
+## 2026-12-16 13:29:53 card checks
+m342-r1.0	232
+m342-r1.1	232
+size rc=0
+pre-flight rc=0
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+lint rc=0; lines naming m342-r1: 0
+entry.json
+GOLDEN_READOUT.md
+PREREGISTRATION_RANK3_20261216.md
+rank1_information_budget_ADDENDUM_A5_20261216.md
+REPORT-R1.md
+ M .planning/missions/M342/CLOCK.txt
+2026-12-16 13:30:03 temp root removed (left: 0); REPORT-R1 commit next. M342-darksiren-golden-events cc tokens 1.15M cap 4.3M wall 2h31m/10.0h cost: known warned - capped - at 2026-12-16T13:29:54+01:00

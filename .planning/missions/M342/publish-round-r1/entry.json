@@ -1,0 +1,89 @@
+{
+ "id": "m342-r1",
+ "title": "Dark siren: what 20 golden events buy",
+ "date": "2026-12-16",
+ "mission": "M342",
+ "status": "open",
+ "summary": "Precision: yes. Calibration: undefined. 20 hosts pin the Hubble constant to 0.3 %, even with the population left free (one simulated catalogue, provisional), and the fit lands at 0.726 ± 0.004, one error bar below the true 0.73. Your three rules are met, but a numerical check fixed beforehand failed, so the calibration result counts as undefined. That check compares the calculation at two values very far from the answer, where the code runs out of range; near the answer it agrees. Without the hosts, the same catalogue gave about 0.37. The population still does not look like the model; the hosts only get around that. Telescope hours are not in this round. Land is offered once an independent check has passed.",
+ "questions": [
+  {
+   "text": "This round added two things to the approved method: hosts identified by spectroscopy, and a second way to measure how far the fit lands from the truth (the write-up, linked). Its numbers stay provisional until you approve it. Skipping approves nothing. Approve the method?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing is approved; you are asked again on the next programme card; the numbers stay provisional."
+    },
+    {
+     "label": "Approve the method",
+     "consequence": "Your approval is booked in the next dark-siren round; these numbers then stop being provisional. The calibration result stays undefined."
+    },
+    {
+     "label": "Approve with changes — I'll write them",
+     "consequence": "Write them; a dated amendment follows; this run stays on record.",
+     "free": true
+    },
+    {
+     "label": "Do not approve",
+     "consequence": "The numbers stay a draft and enter neither the paper nor the vault."
+    }
+   ]
+  },
+  {
+   "text": "Land this round's files on the dark-siren main? Landing records the numbers as provisional either way; it approves nothing.",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing lands; this card stays open."
+    },
+    {
+     "label": "Land",
+     "consequence": "The files land once the independent check says PASS. No new round starts from this."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Approve the method",
+   "Approve with changes — I'll write them",
+   "Do not approve"
+  ],
+  [
+   "Not yet",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "ruling",
+  "merge"
+ ],
+ "yes": [
+  "",
+  "Land"
+ ],
+ "links": [
+  {
+   "label": "The read-out (react)",
+   "href": "/app/previews/m342-r1/GOLDEN_READOUT.md",
+   "role": "react"
+  },
+  {
+   "label": "The rules, fixed before any number (context)",
+   "href": "/app/previews/m342-r1/PREREGISTRATION_RANK3_20261216.md",
+   "role": "context"
+  },
+  {
+   "label": "The method write-up (context)",
+   "href": "/app/previews/m342-r1/rank1_information_budget_ADDENDUM_A5_20261216.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m342-r1/REPORT-R1.md",
+   "role": "context"
+  }
+ ]
+}
