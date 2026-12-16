@@ -1,0 +1,47 @@
+{
+  "git_commit": "beaf0923c9248b70fcaceab028ca9a2bade7cf6c",
+  "timestamp": "2026-12-16T18:06:51.703005+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/misfit.py",
+    "h4ks",
+    "--out",
+    "results/misfit_r1_20261216/h4"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "registration_M344": ".planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md",
+  "derivation_D6": "docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md",
+  "module_files_misfit": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/misfit.py",
+  "steps": {
+    "h": 0.002,
+    "kappa": 0.02,
+    "s": 0.02,
+    "a": 0.02,
+    "sig_rel": 0.02,
+    "Om": 0.005
+  },
+  "args": {
+    "cmd": "h4ks",
+    "out": "results/misfit_r1_20261216/h4",
+    "repo": ".",
+    "table": "seed61000",
+    "steps": "repro,c0",
+    "variant": "B1",
+    "sets": "0,1,2,3,4,5,6,7",
+    "seeds": "193000-193015"
+  },
+  "seeds_ref": [
+    193100,
+    193131
+  ],
+  "ru_maxrss_kb": 405640,
+  "wall_s": 19.185701847076416
+}

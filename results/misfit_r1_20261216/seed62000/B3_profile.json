@@ -1,0 +1,13 @@
+{
+  "theta": [
+    0.73,
+    1.0699999999940597
+  ],
+  "lnpost": -4959.667576595434,
+  "n_eval": 175,
+  "success": true,
+  "at_bound": true,
+  "P_LR": 12.357510859503147,
+  "profile_above_map": false,
+  "wall_s": 6.8896894454956055
+}

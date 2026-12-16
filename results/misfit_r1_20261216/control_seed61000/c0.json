@@ -1,0 +1,11 @@
+{
+  "lnL": -4954.656990433301,
+  "d_lnL_event_grid": 2.0160223357379436e-07,
+  "d_lnL_alpha_grid": 5.1451983899927276e-05,
+  "d_lnL_alpha_grid_z_only": 3.3791954803623254e-06,
+  "new_code_lnL_minus_landed": 0.0,
+  "new_code_alpha_rel": 0.0,
+  "distance_max_rel": 2.1924086068825233e-07,
+  "ok": true,
+  "wall_s": 0.6524624824523926
+}

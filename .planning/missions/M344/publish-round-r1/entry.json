@@ -1,0 +1,100 @@
+{
+ "id": "m344-r1",
+ "title": "Dark siren: why the fit misses",
+ "date": "2026-12-16",
+ "mission": "M344",
+ "status": "open",
+ "summary": "The cause is still open. The plan assumed the simulated catalogue was drawn from one population law; it was drawn from another. This came out before any number existed, and the round ran as fixed. By its rule the result reads \"population law in part; the rest: the draw\", but that describes a law that did not make this catalogue. Each tested law pushes the Hubble value past the true 0.73 to the end of the allowed range. A side check with the law that did make the catalogue misses in the same way, and the model expects lighter sources than the catalogue holds. That points to how we model detection: a lead, not a finding. One simulated catalogue, provisional; a second one behaves the same. Land is offered once an independent check has passed.",
+ "questions": [
+  {
+   "text": "This round added one thing to the approved method: putting a different population law into the fit, and three checks of the model against the catalogue (the write-up, linked). Its numbers stay provisional until you approve it. Skipping approves nothing. Approve the method?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet — I will read it first",
+     "consequence": "Nothing is approved; you are asked again on the next programme card; the numbers stay provisional."
+    },
+    {
+     "label": "Approve the method",
+     "consequence": "Your approval is booked in the next dark-siren round; these numbers then stop being provisional. The cause stays open."
+    },
+    {
+     "label": "Approve with changes — I'll write them",
+     "consequence": "Write them; a dated amendment follows; this run stays on record.",
+     "free": true
+    },
+    {
+     "label": "Do not approve",
+     "consequence": "The numbers stay a draft and enter neither the paper nor the vault."
+    }
+   ]
+  },
+  {
+   "text": "Land this round's files on the dark-siren main? Landing records the numbers as provisional either way; it approves nothing.",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing lands; this card stays open."
+    },
+    {
+     "label": "Land",
+     "consequence": "The files land once the independent check says PASS. No new round starts from this."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet — I will read it first",
+   "Approve the method",
+   "Approve with changes — I'll write them",
+   "Do not approve"
+  ],
+  [
+   "Not yet",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "ruling",
+  "merge"
+ ],
+ "yes": [
+  "",
+  "Land"
+ ],
+ "figures": "figures.json",
+ "links": [
+  {
+   "label": "The read-out (react)",
+   "href": "/app/previews/m344-r1/MISFIT_READOUT.md",
+   "role": "react"
+  },
+  {
+   "label": "The rules, fixed before any number (context)",
+   "href": "/app/previews/m344-r1/PREREGISTRATION_MISFIT_20261216.md",
+   "role": "context"
+  },
+  {
+   "label": "The grid-check rule in your words (context)",
+   "href": "/app/previews/m344-r1/PREREGISTRATION_RANK3_AMENDMENT_A1_20261216.md",
+   "role": "context"
+  },
+  {
+   "label": "The fresh read of that rule (context)",
+   "href": "/app/previews/m344-r1/READ-AMENDMENT-A1.md",
+   "role": "context"
+  },
+  {
+   "label": "The method write-up (context)",
+   "href": "/app/previews/m344-r1/rank1_information_budget_ADDENDUM_A6_20261216.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m344-r1/REPORT-R1.md",
+   "role": "context"
+  }
+ ]
+}

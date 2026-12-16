@@ -1,0 +1,231 @@
+Wed Dec 16 06:38:09 PM CET 2026 | 
+
+## item 0 start checks
+2026-12-16 18:39:35 CET meter: M344-darksiren-misfit-diagnosis cc tokens 275k cap 2.6M wall 0h01m/8.0h cost: known warned - capped - at 2026-12-16T18:39:20+01:00 
+2026-12-16 18:39:35 CET $ git merge-base --is-ancestor 1e446e08 main && git merge-base --is-ancestor 1e446e08 HEAD && echo ancestor-ok; git rev-parse main HEAD
+ancestor-ok
+1e446e083f84fc01771bd90bef03f09db7b47eff
+1e446e083f84fc01771bd90bef03f09db7b47eff
+rc=0
+2026-12-16 18:39:35 CET $ for f in MERGE_HEAD rebase-merge rebase-apply; do test -e $(git rev-parse --git-dir)/$f && echo "$f PRESENT"; done; echo checked
+checked
+rc=0
+2026-12-16 18:39:35 CET $ git rev-parse HEAD:darksiren_emri; git status --porcelain darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+2026-12-16 18:39:35 CET $ md5sum analysis/rank1/{budget,expected_fisher,joint_likelihood,golden,profile_pull}.py docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md results/rank3_r1_20261216/GOLDEN_READOUT.md results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md results/campaign51_20260728/realistic_20260729/seed6[12]000/prepared_cramer_rao_bounds.csv; sed -n 45,54p analysis/rank1/budget.py
+481e38aed81fff4bccfdbd6c0ea557a7  analysis/rank1/budget.py
+4ede6376c0fccfaf884556b072ca2a4d  analysis/rank1/expected_fisher.py
+9bdc63450d1b41d8da3967ad74ad334b  analysis/rank1/joint_likelihood.py
+efcea5cd944f7d86f64b4f65ca05b69d  analysis/rank1/golden.py
+ca0f5aa1e1698e4d6e40269a280e8a51  analysis/rank1/profile_pull.py
+61d66d819033805ba5a2ff94845ec838  docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md
+e27fe6e19fa898806fbc3ca052d141a7  .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md
+2f438959e741483ad595da204bf89bdf  results/rank3_r1_20261216/GOLDEN_READOUT.md
+a8df8ecafff284f3973b025ce055d5cf  results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md
+9a1f2a14384a9281c97ca3be312ddaab  results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv
+0dc925a59a5983afa797e1024fdec42e  results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv
+TABLES = {
+    "seed61000": (
+        "results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv",
+        "9a1f2a14384a9281c97ca3be312ddaab",
+    ),
+    "seed62000": (
+        "results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv",
+        "0dc925a59a5983afa797e1024fdec42e",
+    ),
+}
+rc=0
+2026-12-16 18:39:35 CET $ wc -l < docs/gates/PHYSICS-GATE-LEDGER.md; sed -n 137p docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-260
+137
+| 2026-12-16 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/golden.py; analysis/rank1/profile_pull.py (both new; import budget.py, expected_fisher.py and joint_likelihood.py unchanged; no physics-trigger file, nothing under darksiren_emri/ changes 
+rc=0
+2026-12-16 18:39:35 CET $ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M344-darksiren-misfit-diagnosis.md | grep -A2 "ruling.*misfit-start-2026-12-16"
+- 2026-12-16 18:20 — **ruling** on card `misfit-start-2026-12-16` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261216T172044Z-3r1p2i):
+  - **Q:** Start the misfit diagnosis? The blind-test work keeps first call on the server and on your time; this round fills the gaps. Expected about 2.0 M tokens; it stops at 2.6 M. The smaller limit leaves out the second catalogue and the draw test and runs fewer self-checks. Skipping starts nothing. — **A:** Start, limit 2.6 M
+- 2026-12-16 18:38 CET (host clock) — overseer. Started by hand at 18:37:57 on his answer of 18:20:50, "Start, limit 2.6 M" (session `5c4d8b01`). That is the full variant: no cuts from the start, the stop lines of 1.4 M, 1.6 M and 2.6 M apply. Host gap checked before the start: no blind-test round in flight (the pilot's done file is not there), no landing unit running, two other workers, weekly meter 77 %. The dry start showed no placeholder ids. First meter look within ten minutes.
+rc=0
+2026-12-16 18:39:35 CET $ sed -n 156p cluster/datasets.yaml; git diff 03cfe80:master_thesis_code/cosmological_model.py HEAD:darksiren_emri/cosmological_model.py | grep -E "^[-+]" | grep -vE "master_thesis_code|darksiren_emri" | grep -vE "^[-+] *#" ; for r in "03cfe80 master_thesis_code" "HEAD darksiren_emri"; do set -- $r; git show $1:$2/cosmological_model.py | sed -n "/^merger_distribution_coefficients/,/^def MBH_spin/p;/def emri_distribution/,/def setup_emri_events_sampler/p" | md5sum; git show $1:$2/dark_siren_injection.py | sed -n "/^def draw_mixture_hosts/,\$p" | sed "s/$2/PKG/g" | md5sum; git show $1:$2/emri_rate.py | sed "s/$2/PKG/g" | md5sum; done; grep -nE "sample_emri_events|draw_mixture_hosts" darksiren_emri/main.py; git show 03cfe80:master_thesis_code/main.py | grep -nE "sample_emri_events|draw_mixture_hosts|^def "| head -20
+    git_commit: "03cfe80 (seed61000/62000/63000) / 7b30d1f (seed64000_h0p67); seed65000_h0p77 has no run_metadata"
++    h_grid_admissibility_max: float
++        self.h_grid_admissibility_max = 1.00
+23471bf7cd36e86ec9dcdf3388ce9873  -
+07a82193d0d03ebd7baa810ac622b8c0  -
+c41364916b0162a02c65c239c00cb76d  -
+23471bf7cd36e86ec9dcdf3388ce9873  -
+07a82193d0d03ebd7baa810ac622b8c0  -
+c41364916b0162a02c65c239c00cb76d  -
+508:        draw_mixture_hosts,
+586:                draw_mixture_hosts(
+1140:                samples_list = cosmological_model.sample_emri_events(_EMCEE_BATCH)
+32:def main() -> None:
+186:def _save_baseline(working_directory: str) -> None:
+215:def _compare_baseline(working_directory: str, baseline_path: str, label: str = "current") -> None:
+270:def _get_git_commit() -> str:
+288:def _run_metadata_filename(arguments: Arguments) -> str:
+296:def _write_run_metadata(
+328:def _configure_logger(working_directory: str, log_level: int, h_value: float) -> None:
+353:def snr_analysis(*, use_gpu: bool = False) -> None:
+374:def data_simulation(
+439:        draw_mixture_hosts,
+517:                draw_mixture_hosts(
+838:def _flush_injection_results(results: list[dict[str, float | str]], csv_path: str) -> None:
+845:def injection_campaign(
+1071:                samples_list = cosmological_model.sample_emri_events(_EMCEE_BATCH)
+1303:def evaluate(
+1355:def _check_file_size(path: str, name: str) -> None:
+1377:def generate_figures(output_dir: str) -> None:
+2153:def generate_interactive_figures(data_dir: str) -> None:
+rc=0
+2026-12-16 18:39:41 CET which code made the tables: commit 03cfe80 (cluster/datasets.yaml:156, run_metadata of run_20260729_seed61000/62000). The density lines of Model1CrossCheck.emri_distribution are equal there and in the frozen tree. DIFFERENCE NAMED: these tables were not drawn from that density. data_simulation draws hosts with dark_siren_injection.draw_mixture_hosts (main.py:374-520 at 03cfe80; main.py:586 now), same lines in both trees; sample_emri_events is called only in injection_campaign (main.py:1140), which is what main.py:1133-1155 of the page belongs to. Columns in_catalog: 76 of 1590 (seed61000) and 88 of 1545 (seed62000) from the catalogue, the rest dark.
+2026-12-16 18:39:41 CET wait: MemAvailable 2734 MB, land: 
+2026-12-16 18:40:32 CET wait over: MemAvailable 3141 MB
+2026-12-16 18:40:32 CET start [imports] limit 120s MemAvailable 3138 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -c import numpy, scipy, emcee, darksiren_emri.cosmological_model as c; print(numpy.__version__, scipy.__version__, emcee.__version__, c.__file__)
+2026-12-16 18:40:34 CET end [imports] rc=0 wall 2s peak 190700 kB MemAvailable 3486 MB
+2026-12-16 18:40:34 CET start [rank1-tests] limit 600s MemAvailable 3519 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1 -q -p no:cacheprovider --no-cov
+2026-12-16 18:40:48 CET end [rank1-tests] rc=0 wall 13s peak 173728 kB MemAvailable 3917 MB
+darksiren_emri_test/rank1/test_budget.py ........                        [ 51%]
+darksiren_emri_test/rank1/test_expected_fisher.py ..........             [ 67%]
+darksiren_emri_test/rank1/test_gap_cause.py ....                         [ 73%]
+darksiren_emri_test/rank1/test_golden.py .........                       [ 87%]
+darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
+
+============================= 64 passed in 11.42s ==============================
+2026-12-16 18:40:48 CET end [rank1-tests] rc=0 wall 13s peak 173728 kB MemAvailable 3917 MB
+2026-12-16 18:40:55 CET item 0 complete: every start check passed; D5 APPROVED row appended (ledger line 138)
+
+## item 1 amendment
+2026-12-16 18:41:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 344k cap 2.6M wall 0h02m/8.0h cost: known warned - capped - at 2026-12-16T18:40:20+01:00 
+2026-12-16 18:41:21 CET amendment A1 md5 270524de9baa33cc6ec753e86a7fa51c
+
+## item R registration
+2026-12-16 18:42:48 CET meter: M344-darksiren-misfit-diagnosis cc tokens 464k cap 2.6M wall 0h04m/8.0h cost: known warned - capped - at 2026-12-16T18:42:23+01:00 
+2026-12-16 18:42:55 CET registration committed ded4ea44 md5 8014d37f02bc98e2e2088800a49d9697
+
+## item D6
+2026-12-16 18:43:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 464k cap 2.6M wall 0h04m/8.0h cost: known warned - capped - at 2026-12-16T18:42:23+01:00 
+2026-12-16 18:45:35 CET wait: MemAvailable 2582 MB, land: 
+2026-12-16 18:48:15 CET wait over: MemAvailable 3224 MB
+2026-12-16 18:48:15 CET start [test_misfit] limit 300s MemAvailable 3224 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov --durations=3
+2026-12-16 18:48:23 CET end [test_misfit] rc=1 wall 8s peak 626212 kB MemAvailable 3158 MB
+2026-12-16 18:48:55 CET wait: MemAvailable 2599 MB, land: 
+2026-12-16 18:50:35 CET wait over: MemAvailable 3075 MB
+2026-12-16 18:50:35 CET start [test_misfit] limit 300s MemAvailable 3074 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov
+2026-12-16 18:50:43 CET end [test_misfit] rc=1 wall 8s peak 441200 kB MemAvailable 2974 MB
+2026-12-16 18:51:04 CET wait: MemAvailable 2671 MB, land: 
+2026-12-16 18:53:54 CET wait over: MemAvailable 3451 MB
+2026-12-16 18:53:54 CET start [test_misfit] limit 300s MemAvailable 3451 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov
+2026-12-16 18:54:05 CET end [test_misfit] rc=0 wall 11s peak 439564 kB MemAvailable 3226 MB
+
+## items 2-3 code
+2026-12-16 18:54:11 CET meter: M344-darksiren-misfit-diagnosis cc tokens 700k cap 2.6M wall 0h15m/8.0h cost: known warned - capped - at 2026-12-16T18:53:54+01:00 
+
+## item 2 control and reproduction
+2026-12-16 18:54:11 CET start [control seed61000 noise 192000] limit 600s MemAvailable 3376 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed61000 --steps repro,c0,tab --out results/misfit_r1_20261216/control_seed61000
+2026-12-16 18:55:17 CET end [control seed61000 noise 192000] rc=0 wall 66s peak 259792 kB MemAvailable 2878 MB
+
+## item 3 variants
+2026-12-16 18:55:22 CET wait: MemAvailable 2628 MB, land: 
+2026-12-16 18:55:42 CET wait over: MemAvailable 3484 MB
+2026-12-16 18:55:42 CET start [selfcheck B1 seeds 194100-194107] limit 540s MemAvailable 3484 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B1 --out results/misfit_r1_20261216/selfcheck_B1
+2026-12-16 18:57:54 CET end [selfcheck B1 seeds 194100-194107] rc=0 wall 132s peak 407080 kB MemAvailable 3151 MB
+2026-12-16 18:57:54 CET start [B1 seed61000] limit 300s MemAvailable 3151 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B1 --out results/misfit_r1_20261216/B1_seed61000
+2026-12-16 18:59:00 CET end [B1 seed61000] rc=0 wall 66s peak 250396 kB MemAvailable 3735 MB
+2026-12-16 18:59:07 CET start [selfcheck B2 a seeds 194200-194203] limit 1200s MemAvailable 3705 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B2 --sets 0,1,2,3 --out results/misfit_r1_20261216/selfcheck_B2a
+2026-12-16 18:59:15 CET start [selfcheck B2 b seeds 194204-194207] limit 1200s MemAvailable 3535 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B2 --sets 4,5,6,7 --out results/misfit_r1_20261216/selfcheck_B2b
+2026-12-16 19:00:46 CET end [selfcheck B2 a seeds 194200-194203] rc=0 wall 99s peak 248712 kB MemAvailable 3738 MB
+2026-12-16 19:00:49 CET end [selfcheck B2 b seeds 194204-194207] rc=0 wall 94s peak 248768 kB MemAvailable 3745 MB
+2026-12-16 19:00:53 CET start [B2 seed61000] limit 600s MemAvailable 3468 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B2 --out results/misfit_r1_20261216/B2_seed61000
+2026-12-16 19:01:01 CET start [selfcheck B3 seeds 194300-194307] limit 1200s MemAvailable 3352 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B3 --out results/misfit_r1_20261216/selfcheck_B3
+2026-12-16 19:01:37 CET end [B2 seed61000] rc=0 wall 44s peak 221788 kB MemAvailable 2582 MB
+2026-12-16 19:01:54 CET end [selfcheck B3 seeds 194300-194307] rc=0 wall 53s peak 239244 kB MemAvailable 2851 MB
+2026-12-16 19:01:54 CET wait: MemAvailable 2859 MB, land: 
+2026-12-16 19:02:02 CET start [predictive seed61000 sets 192200-192231] limit 600s MemAvailable 3123 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit predictive --out results/misfit_r1_20261216/predictive_seed61000
+2026-12-16 19:02:04 CET wait over: MemAvailable 3083 MB
+2026-12-16 19:02:04 CET start [B3 seed61000] limit 600s MemAvailable 3083 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B3 --out results/misfit_r1_20261216/B3_seed61000
+2026-12-16 19:02:10 CET end [predictive seed61000 sets 192200-192231] rc=0 wall 8s peak 169500 kB MemAvailable 2958 MB
+2026-12-16 19:02:42 CET end [B3 seed61000] rc=0 wall 38s peak 221740 kB MemAvailable 2992 MB
+
+## H4 test (B1 is PART: the rule calls it)
+2026-12-16 19:02:51 CET start [H4 probe seed 193000] limit 120s MemAvailable 3117 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193000-193000 --out results/misfit_r1_20261216/h4
+2026-12-16 19:02:57 CET end [H4 probe seed 193000] rc=0 wall 6s peak 198184 kB MemAvailable 3167 MB
+2026-12-16 19:03:09 CET start [H4 sampler seeds 193000-193015] limit 260s MemAvailable 3156 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193000-193015 --out results/misfit_r1_20261216/h4
+2026-12-16 19:03:17 CET start [H4 sampler seeds 193016-193031] limit 260s MemAvailable 3048 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193016-193031 --out results/misfit_r1_20261216/h4
+2026-12-16 19:04:22 CET end [H4 sampler seeds 193000-193015] rc=0 wall 73s peak 198304 kB MemAvailable 3212 MB
+2026-12-16 19:04:36 CET end [H4 sampler seeds 193016-193031] rc=0 wall 79s peak 199976 kB MemAvailable 3247 MB
+2026-12-16 19:04:36 CET start [H4 sampler seeds 193032-193047] limit 260s MemAvailable 3247 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193032-193047 --out results/misfit_r1_20261216/h4
+2026-12-16 19:04:44 CET start [H4 sampler seeds 193048-193063] limit 260s MemAvailable 3324 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193048-193063 --out results/misfit_r1_20261216/h4
+2026-12-16 19:06:13 CET end [H4 sampler seeds 193032-193047] rc=0 wall 97s peak 200296 kB MemAvailable 2841 MB
+2026-12-16 19:06:21 CET end [H4 sampler seeds 193048-193063] rc=0 wall 97s peak 198888 kB MemAvailable 2918 MB
+2026-12-16 19:06:22 CET wait: MemAvailable 2918 MB, land: 
+2026-12-16 19:06:32 CET wait over: MemAvailable 3084 MB
+2026-12-16 19:06:32 CET start [H4 KS seeds 193100-193131] limit 300s MemAvailable 3084 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4ks --out results/misfit_r1_20261216/h4
+2026-12-16 19:06:51 CET end [H4 KS seeds 193100-193131] rc=0 wall 19s peak 405640 kB MemAvailable 3114 MB
+
+## seed62000 replication
+2026-12-16 19:06:52 CET meter: M344-darksiren-misfit-diagnosis cc tokens 883k cap 2.6M wall 0h28m/8.0h cost: known warned - capped - at 2026-12-16T19:06:39+01:00 
+2026-12-16 19:06:52 CET start [seed62000 control, B1, B2, B3] limit 1200s MemAvailable 3112 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps repro,c0,B1,B2,B3 --out results/misfit_r1_20261216/seed62000
+2026-12-16 19:07:00 CET wait: MemAvailable 2980 MB, land: 
+2026-12-16 19:11:45 CET end [seed62000 control, B1, B2, B3] rc=0 wall 293s peak 259848 kB MemAvailable 2726 MB
+2026-12-16 19:13:20 CET wait over: MemAvailable 3197 MB
+2026-12-16 19:13:20 CET start [beside rows seed61000: B1refit, T] limit 600s MemAvailable 3197 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B1refit,T --out results/misfit_r1_20261216/beside_seed61000
+2026-12-16 19:15:02 CET end [beside rows seed61000: B1refit, T] rc=0 wall 102s peak 250012 kB MemAvailable 3703 MB
+2026-12-16 19:15:02 CET start [predictive seed62000] limit 600s MemAvailable 3711 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit predictive --table seed62000 --out results/misfit_r1_20261216/predictive_seed62000
+2026-12-16 19:15:10 CET start [beside rows seed62000: B1refit, T] limit 600s MemAvailable 3218 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps B1refit,T --out results/misfit_r1_20261216/beside_seed62000
+2026-12-16 19:15:11 CET end [predictive seed62000] rc=0 wall 9s peak 168492 kB MemAvailable 3145 MB
+2026-12-16 19:16:50 CET end [beside rows seed62000: B1refit, T] rc=0 wall 100s peak 249652 kB MemAvailable 2908 MB
+2026-12-16 19:17:27 CET seed61000 read: B1 PART (h at the upper bound 1.23, P +14.2); H4 logM KS 0.03357 > largest of 32 references 0.03235, z not; registered word path: POPULATION LAW IN PART; the rest: THE DRAW
+2026-12-16 19:17:29 CET start [Tdark seed61000 (not registered)] limit 600s MemAvailable 3180 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed61000 --steps Tdark --out results/misfit_r1_20261216/beside_Tdark_seed61000
+2026-12-16 19:17:58 CET end [Tdark seed61000 (not registered)] rc=0 wall 29s peak 262472 kB MemAvailable 3450 MB
+2026-12-16 19:17:58 CET start [Tdark seed62000 (not registered)] limit 600s MemAvailable 3450 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps Tdark --out results/misfit_r1_20261216/beside_Tdark_seed62000
+2026-12-16 19:18:27 CET end [Tdark seed62000 (not registered)] rc=0 wall 29s peak 262060 kB MemAvailable 3425 MB
+2026-12-16 19:18:37 CET meter: M344-darksiren-misfit-diagnosis cc tokens 920k cap 2.6M wall 0h40m/8.0h cost: known warned - capped - at 2026-12-16T19:18:14+01:00 
+
+## item 4 read-out
+2026-12-16 19:19:32 CET start [read-out] limit 120s MemAvailable 3226 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
+2026-12-16 19:19:33 CET end [read-out] rc=0 wall 1s peak 74644 kB MemAvailable 3289 MB
+2026-12-16 19:20:05 CET start [read-out] limit 120s MemAvailable 3126 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
+2026-12-16 19:20:31 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.12M cap 2.6M wall 0h42m/8.0h cost: known warned - capped - at 2026-12-16T19:20:19+01:00 
+
+## item N close
+2026-12-16 19:20:38 CET main is 1e446e08, already an ancestor: yes; nothing to merge
+2026-12-16 19:20:38 CET fast suite start, MemAvailable 3016 MB
+2026-12-16 19:22:43 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.41M cap 2.6M wall 0h44m/8.0h cost: known warned - capped - at 2026-12-16T19:22:29+01:00 
+2026-12-16 19:25:20 CET fast suite: 2100 passed, 31 skipped, 0 failed, 3:36 (no merge was needed, main unchanged)
+2026-12-16 19:25:20 CET $ INVOCATION_ID=precheck JOURNAL_STREAM=precheck nice -n 19 /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov 2>&1 | tail -1
+============================== 11 passed in 4.35s ==============================
+rc=0
+2026-12-16 19:25:26 CET $ V=/home/ops/Repositories/darksiren-emri/.venv/bin; F="analysis/rank1/misfit.py analysis/rank1/misfit_readout.py darksiren_emri_test/rank1/test_misfit.py"; $V/ruff check $F; $V/ruff format --check $F; $V/mypy --explicit-package-bases $F; git rev-parse HEAD:darksiren_emri; git status --porcelain darksiren_emri | wc -l; git diff --name-status main...HEAD | grep -v "^A"; git diff --numstat main...HEAD | awk "\$2>0"; md5sum .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md .planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md; git merge-base --is-ancestor main HEAD && echo main-in-branch
+All checks passed!
+3 files already formatted
+Success: no issues found in 3 source files
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+M	.planning/research/THREAD.md
+M	docs/gates/PHYSICS-GATE-LEDGER.md
+e27fe6e19fa898806fbc3ca052d141a7  .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md
+8014d37f02bc98e2e2088800a49d9697  .planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md
+main-in-branch
+rc=0
+2026-12-16 19:25:34 CET ## card checks
+m344-r1.0	232
+m344-r1.1	232
+size rc=0
+pre-flight rc=0
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+> node app/test/previews-lint.mjs /home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.planning/missions/M344/.card-check/app/public/previews/index.json
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+entry.json
+figures.json
+misfit_figure.png
+MISFIT_READOUT.md
+PREREGISTRATION_MISFIT_20261216.md
+PREREGISTRATION_RANK3_AMENDMENT_A1_20261216.md
+rank1_information_budget_ADDENDUM_A6_20261216.md
+READ-AMENDMENT-A1.md
+REPORT-R1.md
+2026-12-16 19:25:42 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.54M cap 2.6M wall 0h47m/8.0h cost: known warned - capped - at 2026-12-16T19:25:38+01:00 
+2026-12-16 19:25:44 CET before the REPORT commit: card checks repeated, temporary trees removed; REPORT-R1 commit next
