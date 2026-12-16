@@ -66,6 +66,11 @@
  ],
  "links": [
   {
+   "label": "The result in one figure (react)",
+   "href": "/app/previews/m342-r1/golden.html",
+   "role": "react"
+  },
+  {
    "label": "The read-out (react)",
    "href": "/app/previews/m342-r1/GOLDEN_READOUT.md",
    "role": "react"
