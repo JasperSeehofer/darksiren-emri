@@ -1,0 +1,351 @@
+2026-12-16 10:58:54 CET | 
+
+## item 0 start checks
+2026-12-16 11:00:35 CET meter status output is empty (rc 0): 'M342-darksiren-golden-events	cc	tokens 137k	cap 4.3M	wall 0h01m/10.0h	cost: known	warned -	capped -	at 2026-12-16T11:00:24+01:00'
+2026-12-16 11:00:35 CET $ git merge-base --is-ancestor a2cdfd8a main && git merge-base --is-ancestor a2cdfd8a HEAD && echo ancestor-ok; git rev-parse main HEAD
+ancestor-ok
+a2cdfd8a7fcd185c48e000e1ef630a93857e00e3
+a2cdfd8a7fcd185c48e000e1ef630a93857e00e3
+rc=0
+2026-12-16 11:00:35 CET $ ls $(git rev-parse --git-dir)/MERGE_HEAD $(git rev-parse --git-dir)/rebase-merge $(git rev-parse --git-dir)/rebase-apply
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/MERGE_HEAD': No such file or directory
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/rebase-merge': No such file or directory
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/rebase-apply': No such file or directory
+rc=2
+2026-12-16 11:00:35 CET $ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+2026-12-16 11:00:35 CET $ md5sum .planning/missions/M192/PREREG*.md docs/derivations/rank1*A3* docs/derivations/rank1*A4* analysis/rank1/{budget,expected_fisher,joint_likelihood}.py results/campaign51_20260728/realistic_20260729/seed6[12]000/prepared_cramer_rao_bounds.csv
+d39098095ebd01544264b78eda6b8680  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md
+e5dc9728fe5c4808d2cc743b95354d79  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md
+7062868143080e5aa99fc1b998f02bdd  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md
+1d84224a5a52ad8393bfedacce247e5d  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md
+90dc4200f95f82c8a64b26f302f739c6  .planning/missions/M192/PREREGISTRATION_RANK1.md
+f31971a74cc66db77e3968fea2072c33  docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md
+d697ec7ca767ba588686e5b15afabc5e  docs/derivations/rank1_information_budget_ADDENDUM_A4_20261213.md
+481e38aed81fff4bccfdbd6c0ea557a7  analysis/rank1/budget.py
+4ede6376c0fccfaf884556b072ca2a4d  analysis/rank1/expected_fisher.py
+9bdc63450d1b41d8da3967ad74ad334b  analysis/rank1/joint_likelihood.py
+9a1f2a14384a9281c97ca3be312ddaab  results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv
+0dc925a59a5983afa797e1024fdec42e  results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv
+rc=0
+2026-12-16 11:00:35 CET $ grep -n 'prepared_cramer\|"[0-9a-f]\{32\}"' analysis/rank1/budget.py
+47:        "results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv",
+48:        "9a1f2a14384a9281c97ca3be312ddaab",
+51:        "results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv",
+52:        "0dc925a59a5983afa797e1024fdec42e",
+rc=0
+2026-12-16 11:00:35 CET $ grep -c '' docs/gates/PHYSICS-GATE-LEDGER.md; grep -n 'APPROVED (author, card m320-r3\|APPROVED (author, card m329-r1' docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-140
+136
+135:| 2026-12-13 | 945ec985 | presented | APPROVED (author, card m320-r3 Q1, 21:21: "Approve the method") | analysis/rank1/joint_likelihood.
+136:| 2026-12-15 | 8b870cba | presented | APPROVED (author, card m329-r1 Q1, 19:40: "Approve the definition") | analysis/rank1/a4_best_fit_w
+rc=0
+2026-12-16 11:00:35 CET $ ls -a .planning/missions/M342; grep -rn M342 docs .planning/research CHANGELOG.md | head
+.
+..
+CLOCK.txt
+rc=0
+2026-12-16 11:00:35 CET $ /home/ops/Repositories/darksiren-emri/.venv/bin/python -c 'import numpy, scipy, emcee; print(numpy.__version__, scipy.__version__)'
+2.4.3 1.17.1
+rc=0
+2026-12-16 11:00:37 CET $ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M342-darksiren-golden-events.md | grep -A4 '2026-12-16 10:51'
+- 2026-12-16 10:51 — **ruling** on card `golden-events-start-2026-12-16` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261216T095144Z-266r4i):
+  - **Q:** Three rules, fixed before any number: 1. 20 hosts pin the Hubble constant to 3 % or better. 2. A floating population model widens that by under 30 %. 3. The fit lands within 3 error bars of the true value. Earlier estimates (LSST catalogue) met rules 1 and 2; rule 3 is open. Use these? — **A:** Use these three
+  - **Q:** Should this round also price the telescope time those 20 host galaxies would need, or only measure what they buy in precision? Pricing the time makes the round bigger. — **A:** Information half only
+  - **Q:** Start the golden-events round? The blind-test work keeps first call on the server and on your time; this round fills the gaps. Expected about 3.4 M tokens; it stops at 4.3 M. Skipping starts nothing. — **A:** Start, limit 4.3 M
+- 2026-12-16 10:58 CET (host clock) — overseer. Released for a start by hand on the owner's three answers of 10:51 on the start card, his words: "Use these three", "Information half only", "Start, limit 4.3 M". On start 2: the three thresholds stand as written in scope item R (3 %, R 1.30, within 3 error bars); the 1 % variant was not chosen; the telescope-time costing stays a non-goal. His limit of 4.3 M equals the page cap; going past it needs his word on a card. On start 3 (host gap): no blind-test round is in flight; the pilot check waits on the laptop's test task (the owner answered "Give it the line" at 10:49 and pastes it himself), so it may have to start mid-round; the executor then gets "pause" and, after it, "resume", as this page says. Pre-flight on record: the route check is fine (class research to Opus, verifier Opus, effort medium); the class calibration reads 0.93 of declared; the weekly meter reads 59 %; dark-siren main is `a2cdfd8a`. Running beside it: Friction fixes 2, the finish of M293 and the fresh read of the answer form (three; this is the fourth, the host maximum). First meter look within ten minutes of the start.
+rc=0
+2026-12-16 11:00:37 CET $ free -m; uptime; systemctl --user list-units --no-legend --plain 'mission-land-*'
+               total        used        free      shared  buff/cache   available
+Mem:            7745        5318         291          39        2593        2427
+Swap:           8191        3135        5056
+ 11:00:37 up 68 days,  1:03,  0 user,  load average: 7.98, 8.79, 7.67
+rc=0
+2026-12-16 11:00:46 WAIT start (mem 2530 MB, land '')
+2026-12-16 11:06:26 WAIT end (mem 3057 MB)
+2026-12-16 11:06:26 rank1 suite start (limit 600 s), mem 3062
+2026-12-16 11:06:39 rank1 suite end rc=0 ============================= 55 passed in 10.46s ============================== 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.61 	Maximum resident set size (kbytes): 173560 
+2026-12-16 11:06:51 item 0 verdict: all checks pass; thresholds answered 'Use these three' = item R's (0.022, 1.30, 3); telescope 'Information half only'; start 'Start, limit 4.3 M'. The first meter read (10:58:54) came back empty; later ones read.
+2026-12-16 11:06:51 before R: M342-darksiren-golden-events cc tokens 215k cap 4.3M wall 0h07m/10.0h cost: known warned - capped - at 2026-12-16T11:06:26+01:00
+2026-12-16 11:07:17 registration written
+2026-12-16 11:07:40 R committed 3d8a4b7c; before D5: M342-darksiren-golden-events cc tokens 259k cap 4.3M wall 0h08m/10.0h cost: known warned - capped - at 2026-12-16T11:07:27+01:00
+2026-12-16 11:09:38 D5 committed e38d8bfb; code starts
+2026-12-16 11:10:41 WAIT start (mem 2134 MB, land '')
+2026-12-16 11:11:21 WAIT end (mem 3078 MB)
+2026-12-16 11:11:27 WAIT start (mem 2942 MB, land '')
+2026-12-16 11:11:57 WAIT end (mem 3267 MB)
+2026-12-16 11:12:20 before item 1: M342-darksiren-golden-events cc tokens 396k cap 4.3M wall 0h12m/10.0h cost: known warned - capped - at 2026-12-16T11:11:33+01:00
+2026-12-16 11:12:20 WAIT start (results/rank3_r1_20261216/reproduce; mem 2790 MB; land '')
+2026-12-16 11:14:30 WAIT end (results/rank3_r1_20261216/reproduce; mem 4192 MB)
+2026-12-16 11:14:30 chunk results/rank3_r1_20261216/reproduce start (attempt 1, seed 192000-192007, limit 1200 s, mem 4192 MB, HEAD ccfa5082): analysis.rank1.golden reproduce
+2026-12-16 11:14:36 chunk results/rank3_r1_20261216/fisher_lsst_N20 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3695 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base lsst --N 20
+2026-12-16 11:15:41 chunk results/rank3_r1_20261216/reproduce end rc=0 wall 71 s peak 149424 kB
+2026-12-16 11:17:07 chunk results/rank3_r1_20261216/fisher_lsst_N20 end rc=0 wall 151 s peak 152016 kB
+2026-12-16 11:19:26 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N20 start (attempt 1, seed 192000-192007, limit 900 s, mem 3034 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base glade --N 20
+2026-12-16 11:19:32 WAIT start (results/rank3_r1_20261216/overlap; mem 2624 MB; land '')
+2026-12-16 11:19:42 WAIT end (results/rank3_r1_20261216/overlap; mem 3125 MB)
+2026-12-16 11:19:42 chunk results/rank3_r1_20261216/overlap start (attempt 1, seed 192000, limit 120 s, mem 3125 MB, HEAD ccfa5082): analysis.rank1.golden overlap
+2026-12-16 11:19:48 chunk results/rank3_r1_20261216/overlap end rc=0 wall 6 s peak 111380 kB
+2026-12-16 11:19:49 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N0 start (attempt 1, seed 192000-192007, limit 900 s, mem 3076 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base glade --N 0
+2026-12-16 11:20:21 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N20 end rc=0 wall 55 s peak 149080 kB
+2026-12-16 11:20:21 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N5 start (attempt 1, seed 192000-192007, limit 900 s, mem 3195 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base glade --N 5
+2026-12-16 11:20:36 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N0 end rc=0 wall 47 s peak 149620 kB
+2026-12-16 11:20:36 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N10 start (attempt 1, seed 192000-192007, limit 900 s, mem 3357 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base glade --N 10
+2026-12-16 11:21:03 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N5 end rc=0 wall 42 s peak 149424 kB
+2026-12-16 11:21:03 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N40 start (attempt 1, seed 192000-192007, limit 900 s, mem 3158 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base glade --N 40
+2026-12-16 11:21:20 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N10 end rc=0 wall 44 s peak 149612 kB
+2026-12-16 11:21:20 WAIT start (results/rank3_r1_20261216/fisher_glade_N20; mem 2771 MB; land '')
+2026-12-16 11:21:54 chunk results/rank3_r1_20261216/frozen_seed61000_glade_N40 end rc=0 wall 51 s peak 147200 kB
+2026-12-16 11:22:30 WAIT end (results/rank3_r1_20261216/fisher_glade_N20; mem 3030 MB)
+2026-12-16 11:22:31 chunk results/rank3_r1_20261216/fisher_glade_N20 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3030 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base glade --N 20
+2026-12-16 11:22:37 WAIT start (results/rank3_r1_20261216/fisher_glade_N0; mem 2916 MB; land '')
+2026-12-16 11:23:37 WAIT end (results/rank3_r1_20261216/fisher_glade_N0; mem 3590 MB)
+2026-12-16 11:23:37 chunk results/rank3_r1_20261216/fisher_glade_N0 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3583 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base glade --N 0
+2026-12-16 11:25:45 chunk results/rank3_r1_20261216/fisher_glade_N20 end rc=0 wall 194 s peak 145616 kB
+2026-12-16 11:25:45 WAIT start (results/rank3_r1_20261216/fisher_glade_N5; mem 2870 MB; land '')
+2026-12-16 11:25:56 WAIT end (results/rank3_r1_20261216/fisher_glade_N5; mem 3039 MB)
+2026-12-16 11:25:56 chunk results/rank3_r1_20261216/fisher_glade_N5 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3039 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base glade --N 5
+2026-12-16 11:26:45 chunk results/rank3_r1_20261216/fisher_glade_N0 end rc=0 wall 188 s peak 148444 kB
+2026-12-16 11:26:45 WAIT start (results/rank3_r1_20261216/fisher_glade_N10; mem 2962 MB; land '')
+2026-12-16 11:26:55 WAIT end (results/rank3_r1_20261216/fisher_glade_N10; mem 3055 MB)
+2026-12-16 11:26:55 chunk results/rank3_r1_20261216/fisher_glade_N10 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3055 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base glade --N 10
+2026-12-16 11:29:08 chunk results/rank3_r1_20261216/fisher_glade_N5 end rc=0 wall 192 s peak 150756 kB
+2026-12-16 11:29:08 WAIT start (results/rank3_r1_20261216/fisher_glade_N40; mem 2680 MB; land '')
+2026-12-16 11:29:58 WAIT end (results/rank3_r1_20261216/fisher_glade_N40; mem 3162 MB)
+2026-12-16 11:29:58 chunk results/rank3_r1_20261216/fisher_glade_N40 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3157 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base glade --N 40
+2026-12-16 11:30:22 chunk results/rank3_r1_20261216/fisher_glade_N10 end rc=0 wall 207 s peak 147392 kB
+2026-12-16 11:30:23 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N20 start (attempt 1, seed 192000-192007, limit 900 s, mem 3208 MB, HEAD ccfa5082): analysis.rank1.golden frozen --table seed62000 --base glade --N 20
+2026-12-16 11:31:33 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N20 end rc=0 wall 70 s peak 145896 kB
+2026-12-16 11:31:33 WAIT start (results/rank3_r1_20261216/frozen_seed62000_glade_N0; mem 2879 MB; land '')
+2026-12-16 11:33:10 chunk results/rank3_r1_20261216/fisher_glade_N40 end rc=0 wall 192 s peak 147904 kB
+2026-12-16 11:33:13 WAIT end (results/rank3_r1_20261216/frozen_seed62000_glade_N0; mem 3121 MB)
+2026-12-16 11:33:13 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N0 start (attempt 1, seed 192000-192007, limit 900 s, mem 3121 MB, HEAD ccfa5082): analysis.rank1.golden frozen --table seed62000 --base glade --N 0
+2026-12-16 11:33:19 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N5 start (attempt 1, seed 192000-192007, limit 900 s, mem 3056 MB, HEAD ccfa5082): analysis.rank1.golden frozen --table seed62000 --base glade --N 5
+2026-12-16 11:34:01 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N0 end rc=0 wall 48 s peak 145812 kB
+2026-12-16 11:34:01 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N10 start (attempt 1, seed 192000-192007, limit 900 s, mem 3066 MB, HEAD ccfa5082): analysis.rank1.golden frozen --table seed62000 --base glade --N 10
+2026-12-16 11:34:06 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N5 end rc=0 wall 47 s peak 145872 kB
+2026-12-16 11:34:07 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N40 start (attempt 1, seed 192000-192007, limit 900 s, mem 3048 MB, HEAD ccfa5082): analysis.rank1.golden frozen --table seed62000 --base glade --N 40
+2026-12-16 11:34:52 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N10 end rc=0 wall 51 s peak 146040 kB
+2026-12-16 11:34:52 WAIT start (results/rank3_r1_20261216/fisher_lsst_N0; mem 2274 MB; land '')
+2026-12-16 11:34:56 chunk results/rank3_r1_20261216/frozen_seed62000_glade_N40 end rc=0 wall 49 s peak 145844 kB
+2026-12-16 11:35:22 before item 2: M342-darksiren-golden-events cc tokens 491k cap 4.3M wall 0h36m/10.0h cost: known warned - capped - at 2026-12-16T11:34:58+01:00
+2026-12-16 11:36:02 WAIT end (results/rank3_r1_20261216/fisher_lsst_N0; mem 3356 MB)
+2026-12-16 11:36:02 chunk results/rank3_r1_20261216/fisher_lsst_N0 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3356 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base lsst --N 0
+2026-12-16 11:36:08 chunk results/rank3_r1_20261216/fisher_lsst_N5 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3216 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base lsst --N 5
+2026-12-16 11:38:57 chunk results/rank3_r1_20261216/fisher_lsst_N0 end rc=0 wall 175 s peak 149976 kB
+2026-12-16 11:38:57 chunk results/rank3_r1_20261216/fisher_lsst_N10 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3164 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base lsst --N 10
+2026-12-16 11:39:07 chunk results/rank3_r1_20261216/fisher_lsst_N5 end rc=0 wall 179 s peak 145944 kB
+2026-12-16 11:39:07 chunk results/rank3_r1_20261216/fisher_lsst_N40 start (attempt 1, seed 192200-192263, limit 1800 s, mem 3343 MB, HEAD ccfa5082): analysis.rank1.golden fisher --base lsst --N 40
+2026-12-16 11:42:00 chunk results/rank3_r1_20261216/fisher_lsst_N40 end rc=0 wall 173 s peak 147772 kB
+2026-12-16 11:42:00 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N20 start (attempt 1, seed 192000-192007, limit 900 s, mem 3253 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base lsst --N 20
+2026-12-16 11:42:03 chunk results/rank3_r1_20261216/fisher_lsst_N10 end rc=0 wall 186 s peak 147364 kB
+2026-12-16 11:42:06 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N0 start (attempt 1, seed 192000-192007, limit 900 s, mem 3248 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base lsst --N 0
+2026-12-16 11:42:51 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N20 end rc=0 wall 51 s peak 147892 kB
+2026-12-16 11:42:51 WAIT start (results/rank3_r1_20261216/frozen_seed61000_lsst_N5; mem 2984 MB; land '')
+2026-12-16 11:42:56 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N0 end rc=0 wall 50 s peak 147740 kB
+2026-12-16 11:43:01 WAIT end (results/rank3_r1_20261216/frozen_seed61000_lsst_N5; mem 3334 MB)
+2026-12-16 11:43:01 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N5 start (attempt 1, seed 192000-192007, limit 900 s, mem 3334 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base lsst --N 5
+2026-12-16 11:43:07 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N10 start (attempt 1, seed 192000-192007, limit 900 s, mem 3031 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base lsst --N 10
+2026-12-16 11:43:58 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N5 end rc=0 wall 57 s peak 148120 kB
+2026-12-16 11:43:58 WAIT start (results/rank3_r1_20261216/frozen_seed61000_lsst_N40; mem 2497 MB; land '')
+2026-12-16 11:44:04 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N10 end rc=0 wall 57 s peak 147688 kB
+2026-12-16 11:47:48 WAIT end (results/rank3_r1_20261216/frozen_seed61000_lsst_N40; mem 3486 MB)
+2026-12-16 11:47:48 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N40 start (attempt 1, seed 192000-192007, limit 900 s, mem 3486 MB, HEAD ccfa5082): analysis.rank1.golden frozen --base lsst --N 40
+2026-12-16 11:47:54 chunk results/rank3_r1_20261216/bitcheck start (attempt 1, seed 192000, limit 300 s, mem 3408 MB, HEAD ccfa5082): analysis.rank1.golden bitcheck
+2026-12-16 11:48:02 chunk results/rank3_r1_20261216/bitcheck end rc=0 wall 8 s peak 121520 kB
+2026-12-16 11:48:02 chunk results/rank3_r1_20261216/probe start (attempt 1, seed 192000, limit 300 s, mem 3357 MB, HEAD ccfa5082): analysis.rank1.golden probe
+2026-12-16 11:48:28 chunk results/rank3_r1_20261216/probe end rc=0 wall 26 s peak 150692 kB
+2026-12-16 11:48:28 WAIT start (results/rank3_r1_20261216/gridcheck; mem 2747 MB; land '')
+2026-12-16 11:48:42 chunk results/rank3_r1_20261216/frozen_seed61000_lsst_N40 end rc=0 wall 54 s peak 149616 kB
+2026-12-16 11:48:48 WAIT end (results/rank3_r1_20261216/gridcheck; mem 3798 MB)
+2026-12-16 11:48:48 chunk results/rank3_r1_20261216/gridcheck start (attempt 1, seed 192000, limit 600 s, mem 3795 MB, HEAD ccfa5082): analysis.rank1.golden gridcheck
+2026-12-16 11:49:13 chunk results/rank3_r1_20261216/gridcheck end rc=0 wall 25 s peak 299268 kB
+2026-12-16 11:49:36 gridcheck read: bit check true/true. |dlnL| standard vs doubled 416 / 7e-8 / 683 nat at h 0.5 / 0.73 / 1.0; doubled vs quadrupled 300 / 5e-6 / 288. FAILS on the doubled grid too: the calibration word is UNDEFINED by the registered rule, whatever follows. Cause: 12-16 of the 20 golden events sit at per_event_lnnum's 1e-300 floor at h 0.5 and 1.0 (more than 60 sigma_h from the peak). The doubled grid serves, as registered; the remaining rows still run.
+2026-12-16 11:49:36 WAIT start (results/rank3_r1_20261216/probe_doubled; mem 2867 MB; land '')
+2026-12-16 11:49:46 WAIT end (results/rank3_r1_20261216/probe_doubled; mem 3391 MB)
+2026-12-16 11:49:46 chunk results/rank3_r1_20261216/probe_doubled start (attempt 1, seed 192000, limit 600 s, mem 3391 MB, HEAD ccfa5082): analysis.rank1.golden probe --grid 2
+2026-12-16 11:50:09 chunk results/rank3_r1_20261216/probe_doubled end rc=0 wall 23 s peak 182208 kB
+2026-12-16 11:50:16 chunk results/rank3_r1_20261216/map_seed61000_s0 start (attempt 1, seed 192000, limit 4696 s, mem 3274 MB, HEAD 2f9e15c2): analysis.rank1.golden map --start 0 --grid 2
+2026-12-16 11:50:22 chunk results/rank3_r1_20261216/map_seed61000_s1 start (attempt 1, seed 192000, limit 4696 s, mem 3294 MB, HEAD 2f9e15c2): analysis.rank1.golden map --start 1 --grid 2
+2026-12-16 11:51:31 chunk results/rank3_r1_20261216/map_seed61000_s1 end rc=0 wall 69 s peak 306184 kB
+2026-12-16 11:51:31 chunk results/rank3_r1_20261216/map_seed61000_s2 start (attempt 1, seed 192000, limit 4696 s, mem 3344 MB, HEAD 2f9e15c2): analysis.rank1.golden map --start 2 --grid 2
+2026-12-16 11:52:26 chunk results/rank3_r1_20261216/map_seed61000_s0 end rc=0 wall 130 s peak 306316 kB
+2026-12-16 11:52:26 WAIT start (results/rank3_r1_20261216/map_golden_only_s0; mem 2873 MB; land '')
+2026-12-16 11:53:18 chunk results/rank3_r1_20261216/map_seed61000_s2 end rc=0 wall 107 s peak 308144 kB
+2026-12-16 11:58:16 WAIT end (results/rank3_r1_20261216/map_golden_only_s0; mem 3005 MB)
+2026-12-16 11:58:16 chunk results/rank3_r1_20261216/map_golden_only_s0 start (attempt 1, seed 192000, limit 600 s, mem 3005 MB, HEAD 2f9e15c2): analysis.rank1.golden map --only --start 0 --grid 2
+2026-12-16 11:58:22 WAIT start (results/rank3_r1_20261216/map_golden_only_s1; mem 2825 MB; land '')
+2026-12-16 11:58:31 chunk results/rank3_r1_20261216/map_golden_only_s0 end rc=0 wall 15 s peak 119796 kB
+2026-12-16 11:58:32 WAIT end (results/rank3_r1_20261216/map_golden_only_s1; mem 3059 MB)
+2026-12-16 11:58:32 chunk results/rank3_r1_20261216/map_golden_only_s1 start (attempt 1, seed 192000, limit 600 s, mem 3059 MB, HEAD 2f9e15c2): analysis.rank1.golden map --only --start 1 --grid 2
+2026-12-16 11:58:38 WAIT start (results/rank3_r1_20261216/map_golden_only_s2; mem 2827 MB; land '')
+2026-12-16 11:58:50 chunk results/rank3_r1_20261216/map_golden_only_s1 end rc=0 wall 18 s peak 119208 kB
+2026-12-16 11:58:58 WAIT end (results/rank3_r1_20261216/map_golden_only_s2; mem 3444 MB)
+2026-12-16 11:58:58 chunk results/rank3_r1_20261216/map_golden_only_s2 start (attempt 1, seed 192000, limit 600 s, mem 3443 MB, HEAD 2f9e15c2): analysis.rank1.golden map --only --start 2 --grid 2
+2026-12-16 11:59:09 chunk results/rank3_r1_20261216/map_golden_only_s2 end rc=0 wall 11 s peak 118932 kB
+2026-12-16 11:59:13 WAIT start (results/rank3_r1_20261216/laplace_seed61000; mem 2991 MB; land '')
+2026-12-16 11:59:23 WAIT end (results/rank3_r1_20261216/laplace_seed61000; mem 3148 MB)
+2026-12-16 11:59:23 chunk results/rank3_r1_20261216/laplace_seed61000 start (attempt 1, seed 192000, limit 900 s, mem 3148 MB, HEAD 2f9e15c2): analysis.rank1.golden laplace --grid 2 --maps results/rank3_r1_20261216/map_seed61000_s0,results/rank3_r1_20261216/map_seed61000_s1,results/rank3_r1_20261216/map_seed61000_s2 --sig_cond 0.0037184463866174067
+2026-12-16 11:59:29 chunk results/rank3_r1_20261216/laplace_golden_only start (attempt 1, seed 192000, limit 600 s, mem 3107 MB, HEAD 2f9e15c2): analysis.rank1.golden laplace --only --grid 2 --maps results/rank3_r1_20261216/map_golden_only_s0,results/rank3_r1_20261216/map_golden_only_s1,results/rank3_r1_20261216/map_golden_only_s2 --sig_cond 0.0037184463866174067
+2026-12-16 11:59:39 chunk results/rank3_r1_20261216/laplace_golden_only end rc=0 wall 10 s peak 119644 kB
+2026-12-16 11:59:42 chunk results/rank3_r1_20261216/laplace_seed61000 end rc=0 wall 19 s peak 192068 kB
+2026-12-16 11:59:42 chunk results/rank3_r1_20261216/profile start (attempt 1, seed 192000, limit 1800 s, mem 3237 MB, HEAD 2f9e15c2): analysis.rank1.profile_pull --laplace results/rank3_r1_20261216/laplace_seed61000 --grid 2
+2026-12-16 12:00:01 chunk results/rank3_r1_20261216/profile end rc=0 wall 19 s peak 185676 kB
+2026-12-16 12:00:22 band starts: M342-darksiren-golden-events cc tokens 618k cap 4.3M wall 1h01m/10.0h cost: known warned - capped - at 2026-12-16T11:59:44+01:00
+2026-12-16 12:00:23 WAIT start (results/rank3_r1_20261216/band_01; mem 2856 MB; land '')
+2026-12-16 12:00:33 WAIT end (results/rank3_r1_20261216/band_01; mem 3086 MB)
+2026-12-16 12:00:33 chunk results/rank3_r1_20261216/band_01 start (attempt 1, seed 192201, limit 1200 s, mem 3087 MB, HEAD a2e20108): analysis.rank1.golden band --k 1 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:00:39 WAIT start (results/rank3_r1_20261216/band_00; mem 2922 MB; land '')
+2026-12-16 12:00:49 WAIT end (results/rank3_r1_20261216/band_00; mem 3124 MB)
+2026-12-16 12:00:49 chunk results/rank3_r1_20261216/band_00 start (attempt 1, seed 192200, limit 1200 s, mem 3124 MB, HEAD a2e20108): analysis.rank1.golden band --k 0 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:03:05 chunk results/rank3_r1_20261216/band_01 end rc=0 wall 151 s peak 308116 kB
+2026-12-16 12:03:05 WAIT start (results/rank3_r1_20261216/band_02; mem 2955 MB; land '')
+2026-12-16 12:03:08 chunk results/rank3_r1_20261216/band_00 end rc=0 wall 139 s peak 307832 kB
+2026-12-16 12:03:15 WAIT end (results/rank3_r1_20261216/band_02; mem 3147 MB)
+2026-12-16 12:03:15 chunk results/rank3_r1_20261216/band_02 start (attempt 1, seed 192202, limit 1200 s, mem 3147 MB, HEAD a2e20108): analysis.rank1.golden band --k 2 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:03:21 chunk results/rank3_r1_20261216/band_03 start (attempt 1, seed 192203, limit 1200 s, mem 3151 MB, HEAD a2e20108): analysis.rank1.golden band --k 3 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:05:42 chunk results/rank3_r1_20261216/band_03 end rc=0 wall 141 s peak 307756 kB
+2026-12-16 12:05:42 chunk results/rank3_r1_20261216/band_04 start (attempt 1, seed 192204, limit 1200 s, mem 3558 MB, HEAD a2e20108): analysis.rank1.golden band --k 4 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:05:44 chunk results/rank3_r1_20261216/band_02 end rc=0 wall 149 s peak 308112 kB
+2026-12-16 12:05:48 chunk results/rank3_r1_20261216/band_05 start (attempt 1, seed 192205, limit 1200 s, mem 3420 MB, HEAD a2e20108): analysis.rank1.golden band --k 5 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:07:34 M342-darksiren-golden-events cc tokens 646k cap 4.3M wall 1h08m/10.0h cost: known warned - capped - at 2026-12-16T12:06:54+01:00
+2026-12-16 12:08:22 chunk results/rank3_r1_20261216/band_04 end rc=0 wall 160 s peak 307444 kB
+2026-12-16 12:08:22 chunk results/rank3_r1_20261216/band_06 start (attempt 1, seed 192206, limit 1200 s, mem 3045 MB, HEAD a2e20108): analysis.rank1.golden band --k 6 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:08:45 chunk results/rank3_r1_20261216/band_05 end rc=0 wall 177 s peak 307648 kB
+2026-12-16 12:08:45 WAIT start (results/rank3_r1_20261216/band_07; mem 2735 MB; land '')
+2026-12-16 12:08:56 WAIT end (results/rank3_r1_20261216/band_07; mem 3290 MB)
+2026-12-16 12:08:56 chunk results/rank3_r1_20261216/band_07 start (attempt 1, seed 192207, limit 1200 s, mem 3290 MB, HEAD a2e20108): analysis.rank1.golden band --k 7 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:10:54 chunk results/rank3_r1_20261216/band_06 end rc=0 wall 152 s peak 306768 kB
+2026-12-16 12:10:54 WAIT start (results/rank3_r1_20261216/band_08; mem 2015 MB; land '')
+2026-12-16 12:11:32 chunk results/rank3_r1_20261216/band_07 end rc=0 wall 156 s peak 288556 kB
+2026-12-16 12:11:44 WAIT end (results/rank3_r1_20261216/band_08; mem 3005 MB)
+2026-12-16 12:11:44 chunk results/rank3_r1_20261216/band_08 start (attempt 1, seed 192208, limit 1200 s, mem 3005 MB, HEAD a2e20108): analysis.rank1.golden band --k 8 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:11:50 chunk results/rank3_r1_20261216/band_09 start (attempt 1, seed 192209, limit 1200 s, mem 3033 MB, HEAD a2e20108): analysis.rank1.golden band --k 9 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:14:48 chunk results/rank3_r1_20261216/band_08 end rc=0 wall 184 s peak 306560 kB
+2026-12-16 12:14:48 WAIT start (results/rank3_r1_20261216/band_10; mem 2901 MB; land '')
+2026-12-16 12:14:58 WAIT end (results/rank3_r1_20261216/band_10; mem 3021 MB)
+2026-12-16 12:14:58 chunk results/rank3_r1_20261216/band_10 start (attempt 1, seed 192210, limit 1200 s, mem 3020 MB, HEAD a2e20108): analysis.rank1.golden band --k 10 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:15:48 chunk results/rank3_r1_20261216/band_09 end rc=0 wall 238 s peak 307176 kB
+2026-12-16 12:15:48 WAIT start (results/rank3_r1_20261216/band_11; mem 2703 MB; land '')
+2026-12-16 12:17:38 WAIT end (results/rank3_r1_20261216/band_11; mem 3064 MB)
+2026-12-16 12:17:38 chunk results/rank3_r1_20261216/band_11 start (attempt 1, seed 192211, limit 1200 s, mem 3063 MB, HEAD a2e20108): analysis.rank1.golden band --k 11 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:17:48 chunk results/rank3_r1_20261216/band_10 end rc=0 wall 170 s peak 281764 kB
+2026-12-16 12:17:48 WAIT start (results/rank3_r1_20261216/band_12; mem 2689 MB; land '')
+2026-12-16 12:21:10 chunk results/rank3_r1_20261216/band_11 end rc=0 wall 212 s peak 302352 kB
+2026-12-16 12:21:28 WAIT end (results/rank3_r1_20261216/band_12; mem 3493 MB)
+2026-12-16 12:21:28 chunk results/rank3_r1_20261216/band_12 start (attempt 1, seed 192212, limit 1200 s, mem 3493 MB, HEAD a2e20108): analysis.rank1.golden band --k 12 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:21:34 chunk results/rank3_r1_20261216/band_13 start (attempt 1, seed 192213, limit 1200 s, mem 3646 MB, HEAD a2e20108): analysis.rank1.golden band --k 13 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:23:38 chunk results/rank3_r1_20261216/band_13 end rc=0 wall 124 s peak 284096 kB
+2026-12-16 12:23:38 WAIT start (results/rank3_r1_20261216/band_14; mem 2750 MB; land '')
+2026-12-16 12:23:42 chunk results/rank3_r1_20261216/band_12 end rc=0 wall 134 s peak 280752 kB
+2026-12-16 12:24:08 WAIT end (results/rank3_r1_20261216/band_14; mem 3014 MB)
+2026-12-16 12:24:08 chunk results/rank3_r1_20261216/band_14 start (attempt 1, seed 192214, limit 1200 s, mem 3014 MB, HEAD a2e20108): analysis.rank1.golden band --k 14 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:24:14 WAIT start (results/rank3_r1_20261216/band_15; mem 2554 MB; land '')
+2026-12-16 12:26:12 chunk results/rank3_r1_20261216/band_14 end rc=0 wall 124 s peak 306904 kB
+2026-12-16 12:26:24 WAIT end (results/rank3_r1_20261216/band_15; mem 3119 MB)
+2026-12-16 12:26:24 chunk results/rank3_r1_20261216/band_15 start (attempt 1, seed 192215, limit 1200 s, mem 3119 MB, HEAD a2e20108): analysis.rank1.golden band --k 15 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:26:30 WAIT start (results/rank3_r1_20261216/band_16; mem 2658 MB; land '')
+2026-12-16 12:28:25 chunk results/rank3_r1_20261216/band_15 end rc=0 wall 121 s peak 306860 kB
+2026-12-16 12:28:30 WAIT end (results/rank3_r1_20261216/band_16; mem 3049 MB)
+2026-12-16 12:28:30 chunk results/rank3_r1_20261216/band_16 start (attempt 1, seed 192216, limit 1200 s, mem 3049 MB, HEAD a2e20108): analysis.rank1.golden band --k 16 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:28:36 WAIT start (results/rank3_r1_20261216/band_17; mem 2923 MB; land '')
+2026-12-16 12:28:56 WAIT end (results/rank3_r1_20261216/band_17; mem 3138 MB)
+2026-12-16 12:28:56 chunk results/rank3_r1_20261216/band_17 start (attempt 1, seed 192217, limit 1200 s, mem 3139 MB, HEAD a2e20108): analysis.rank1.golden band --k 17 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:30:56 chunk results/rank3_r1_20261216/band_17 end rc=0 wall 120 s peak 305768 kB
+2026-12-16 12:30:56 chunk results/rank3_r1_20261216/band_18 start (attempt 1, seed 192218, limit 1200 s, mem 3231 MB, HEAD a2e20108): analysis.rank1.golden band --k 18 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:31:34 chunk results/rank3_r1_20261216/band_16 end rc=0 wall 184 s peak 275448 kB
+2026-12-16 12:31:34 WAIT start (results/rank3_r1_20261216/band_19; mem 2778 MB; land '')
+2026-12-16 12:32:04 WAIT end (results/rank3_r1_20261216/band_19; mem 3025 MB)
+2026-12-16 12:32:04 chunk results/rank3_r1_20261216/band_19 start (attempt 1, seed 192219, limit 1200 s, mem 3025 MB, HEAD a2e20108): analysis.rank1.golden band --k 19 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:33:16 chunk results/rank3_r1_20261216/band_18 end rc=0 wall 140 s peak 307960 kB
+2026-12-16 12:33:16 chunk results/rank3_r1_20261216/band_20 start (attempt 1, seed 192220, limit 1200 s, mem 3499 MB, HEAD a2e20108): analysis.rank1.golden band --k 20 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:35:03 chunk results/rank3_r1_20261216/band_19 end rc=0 wall 179 s peak 278764 kB
+2026-12-16 12:35:03 WAIT start (results/rank3_r1_20261216/band_21; mem 2973 MB; land '')
+2026-12-16 12:36:23 WAIT end (results/rank3_r1_20261216/band_21; mem 3040 MB)
+2026-12-16 12:36:23 chunk results/rank3_r1_20261216/band_21 start (attempt 1, seed 192221, limit 1200 s, mem 3043 MB, HEAD a2e20108): analysis.rank1.golden band --k 21 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:36:24 chunk results/rank3_r1_20261216/band_20 end rc=0 wall 188 s peak 305212 kB
+2026-12-16 12:36:29 chunk results/rank3_r1_20261216/band_22 start (attempt 1, seed 192222, limit 1200 s, mem 3412 MB, HEAD a2e20108): analysis.rank1.golden band --k 22 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:40:02 chunk results/rank3_r1_20261216/band_22 end rc=0 wall 213 s peak 307176 kB
+2026-12-16 12:40:02 WAIT start (results/rank3_r1_20261216/band_23; mem 2944 MB; land '')
+2026-12-16 12:40:22 WAIT end (results/rank3_r1_20261216/band_23; mem 3010 MB)
+2026-12-16 12:40:22 chunk results/rank3_r1_20261216/band_23 start (attempt 1, seed 192223, limit 1200 s, mem 3026 MB, HEAD a2e20108): analysis.rank1.golden band --k 23 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:40:27 chunk results/rank3_r1_20261216/band_21 end rc=0 wall 244 s peak 306544 kB
+2026-12-16 12:40:28 chunk results/rank3_r1_20261216/band_24 start (attempt 1, seed 192224, limit 1200 s, mem 3342 MB, HEAD a2e20108): analysis.rank1.golden band --k 24 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:43:59 chunk results/rank3_r1_20261216/band_23 end rc=0 wall 217 s peak 305756 kB
+2026-12-16 12:43:59 WAIT start (results/rank3_r1_20261216/band_25; mem 2747 MB; land 'mission-land-M315-learn-from-y-answer-form-1797421259.service')
+2026-12-16 12:44:15 chunk results/rank3_r1_20261216/band_24 end rc=0 wall 227 s peak 284216 kB
+2026-12-16 12:47:19 WAIT end (results/rank3_r1_20261216/band_25; mem 3085 MB)
+2026-12-16 12:47:19 chunk results/rank3_r1_20261216/band_25 start (attempt 1, seed 192225, limit 1200 s, mem 3085 MB, HEAD a2e20108): analysis.rank1.golden band --k 25 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:47:25 WAIT start (results/rank3_r1_20261216/band_26; mem 2957 MB; land '')
+2026-12-16 12:47:35 WAIT end (results/rank3_r1_20261216/band_26; mem 3040 MB)
+2026-12-16 12:47:35 chunk results/rank3_r1_20261216/band_26 start (attempt 1, seed 192226, limit 1200 s, mem 3039 MB, HEAD a2e20108): analysis.rank1.golden band --k 26 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:50:40 chunk results/rank3_r1_20261216/band_25 end rc=0 wall 201 s peak 288328 kB
+2026-12-16 12:50:40 WAIT start (results/rank3_r1_20261216/band_27; mem 2508 MB; land 'mission-land-M293-every-action-is-on-the-outcome-table-1797421660.service')
+2026-12-16 12:52:20 chunk results/rank3_r1_20261216/band_26 end rc=0 wall 285 s peak 288912 kB
+2026-12-16 12:54:00 WAIT end (results/rank3_r1_20261216/band_27; mem 3135 MB)
+2026-12-16 12:54:00 chunk results/rank3_r1_20261216/band_27 start (attempt 1, seed 192227, limit 1200 s, mem 3135 MB, HEAD a2e20108): analysis.rank1.golden band --k 27 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:54:06 WAIT start (results/rank3_r1_20261216/band_28; mem 2919 MB; land '')
+2026-12-16 12:54:56 WAIT end (results/rank3_r1_20261216/band_28; mem 3231 MB)
+2026-12-16 12:54:56 chunk results/rank3_r1_20261216/band_28 start (attempt 1, seed 192228, limit 1200 s, mem 3230 MB, HEAD a2e20108): analysis.rank1.golden band --k 28 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 12:57:29 chunk results/rank3_r1_20261216/band_27 end rc=0 wall 209 s peak 284392 kB
+2026-12-16 12:57:29 WAIT start (results/rank3_r1_20261216/band_29; mem 2716 MB; land '')
+2026-12-16 12:57:54 PAUSE (overseer's message: no new chunk until 13:05 or 'resume'; a running chunk may finish). M342-darksiren-golden-events cc tokens 896k cap 4.3M wall 1h58m/10.0h cost: known warned - capped - at 2026-12-16T12:56:55+01:00
+2026-12-16 12:58:30 chunk results/rank3_r1_20261216/band_28 end rc=0 wall 214 s peak 306400 kB
+2026-12-16 13:05:03 PAUSE over (13:05 reached); load 7.32 8.98 10.29
+2026-12-16 13:05:10 WAIT end (results/rank3_r1_20261216/band_29; mem 3695 MB)
+2026-12-16 13:05:10 chunk results/rank3_r1_20261216/band_29 start (attempt 1, seed 192229, limit 1200 s, mem 3693 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 29 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:05:16 chunk results/rank3_r1_20261216/band_30 start (attempt 1, seed 192230, limit 1200 s, mem 3810 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 30 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:08:28 chunk results/rank3_r1_20261216/band_29 end rc=0 wall 198 s peak 307448 kB
+2026-12-16 13:08:28 chunk results/rank3_r1_20261216/band_31 start (attempt 1, seed 192231, limit 1200 s, mem 3808 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 31 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:08:38 chunk results/rank3_r1_20261216/band_30 end rc=0 wall 202 s peak 307484 kB
+2026-12-16 13:08:38 chunk results/rank3_r1_20261216/map_seed62000_s0 start (attempt 1, seed 192000, limit 4696 s, mem 3843 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 0 --grid 2
+2026-12-16 13:11:16 chunk results/rank3_r1_20261216/band_31 end rc=0 wall 168 s peak 308584 kB
+2026-12-16 13:11:16 WAIT start (results/rank3_r1_20261216/map_seed62000_s1; mem 2854 MB; land '')
+2026-12-16 13:12:20 chunk results/rank3_r1_20261216/map_seed62000_s0 end rc=0 wall 222 s peak 301668 kB
+2026-12-16 13:12:26 WAIT end (results/rank3_r1_20261216/map_seed62000_s1; mem 3295 MB)
+2026-12-16 13:12:26 chunk results/rank3_r1_20261216/map_seed62000_s1 start (attempt 1, seed 192000, limit 4696 s, mem 3295 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 1 --grid 2
+2026-12-16 13:12:33 chunk results/rank3_r1_20261216/map_seed62000_s2 start (attempt 1, seed 192000, limit 4696 s, mem 3024 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 2 --grid 2
+2026-12-16 13:14:48 PAUSE extended by the overseer to 13:20 or 'resume'; running chunks may finish
+2026-12-16 13:19:23 chunk results/rank3_r1_20261216/map_seed62000_s1 end rc=0 wall 417 s peak 300900 kB
+2026-12-16 13:19:24 WAIT start (results/rank3_r1_20261216/local_grid; mem 3274 MB; land '')
+2026-12-16 13:19:50 chunk results/rank3_r1_20261216/map_seed62000_s2 end rc=0 wall 437 s peak 296920 kB
+2026-12-16 13:20:04 PAUSE over (13:20 reached)
+2026-12-16 13:20:14 WAIT end (results/rank3_r1_20261216/local_grid; mem 3031 MB)
+2026-12-16 13:20:14 chunk results/rank3_r1_20261216/local_grid start (attempt 1, seed 192000, limit 900 s, mem 3031 MB, HEAD 6d5544bc): analysis.rank1.golden_local_grid --laplace results/rank3_r1_20261216/laplace_seed61000
+2026-12-16 13:20:20 chunk results/rank3_r1_20261216/laplace_seed62000 start (attempt 1, seed 192000, limit 900 s, mem 3158 MB, HEAD 6d5544bc): analysis.rank1.golden laplace --table seed62000 --grid 2 --maps results/rank3_r1_20261216/map_seed62000_s0,results/rank3_r1_20261216/map_seed62000_s1,results/rank3_r1_20261216/map_seed62000_s2 --sig_cond 0.0037184463866174067
+2026-12-16 13:20:39 chunk results/rank3_r1_20261216/laplace_seed62000 end rc=0 wall 19 s peak 186692 kB
+2026-12-16 13:21:12 chunk results/rank3_r1_20261216/local_grid end rc=0 wall 58 s peak 418456 kB
+2026-12-16 13:21:19 runs done; read-out. M342-darksiren-golden-events cc tokens 1.05M cap 4.3M wall 2h21m/10.0h cost: known warned - capped - at 2026-12-16T13:20:34+01:00
+2026-12-16 13:21:42 fast suite start (limit 45m)
+2026-12-16 13:28:55 fast suite: === 2089 passed, 31 skipped, 30 deselected, 12 warnings in 200.27s (0:03:20) ===
+2026-12-16 13:28:55 WAIT start (mem 2747 MB, land '')
+2026-12-16 13:28:55 WAIT start (mem 2747 MB, land '')
+2026-12-16 13:29:05 WAIT end (mem 3349 MB)
+2026-12-16 13:29:05 WAIT end (mem 3349 MB)
+2026-12-16 13:29:05 rank1 tests with INVOCATION_ID=precheck JOURNAL_STREAM=precheck: ============================== 9 passed in 3.73s ===============================
+ruff: All checks passed!; format: 5 files already formatted; mypy: Success: no issues found in 5 source files
+freeze: 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d dirty 0; main a2cdfd8a, in branch: yes
+non-added files against main:
+M	.planning/research/THREAD.md
+M	docs/gates/PHYSICS-GATE-LEDGER.md
+12	0	.planning/research/THREAD.md
+1	0	docs/gates/PHYSICS-GATE-LEDGER.md
+chunks: 77 ended, KILLED 0
+2026-12-16 13:29:12 before REPORT: M342-darksiren-golden-events cc tokens 1.08M cap 4.3M wall 2h30m/10.0h cost: known warned - capped - at 2026-12-16T13:28:49+01:00
+## 2026-12-16 13:29:53 card checks
+m342-r1.0	232
+m342-r1.1	232
+size rc=0
+pre-flight rc=0
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+lint rc=0; lines naming m342-r1: 0
+entry.json
+GOLDEN_READOUT.md
+PREREGISTRATION_RANK3_20261216.md
+rank1_information_budget_ADDENDUM_A5_20261216.md
+REPORT-R1.md
+ M .planning/missions/M342/CLOCK.txt
+2026-12-16 13:30:03 temp root removed (left: 0); REPORT-R1 commit next. M342-darksiren-golden-events cc tokens 1.15M cap 4.3M wall 2h31m/10.0h cost: known warned - capped - at 2026-12-16T13:29:54+01:00

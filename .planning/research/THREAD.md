@@ -387,3 +387,15 @@ hash above and the seven hashes of erratum 2 still recompute. Recompute with
 | X8-p2-pairing-columns | his question and answer; P2-0 compares every column both files of a task have, except `h_inj`, `luminosity_distance`, `SNR` and `code_rev`; a column on one side only is listed, not compared | `beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c` |
 
 The note's section "Implementation notes" (outside the block, not hashed) is ORCHESTRATOR-DERIVED, not rule text. The gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block from this mission's next commit.
+
+**Rank 3, round 1 (M342, registered 2026-12-16):** `.planning/missions/M342/PREREGISTRATION_RANK3_20261216.md` — md5 `e27fe6e19fa898806fbc3ca052d141a7` — commit `3d8a4b7c`, before any number of the round. Golden events: what 20 well-placed hosts buy in H₀ precision with the population free (expected Fisher), and whether they bring the seed61000 table's h back to 0.73 (the joint fit of D3). It cites the Rank-1 parent and A1–A4, all unchanged. Every number provisional until the derivation addendum D5 is approved (C-10).
+
+## Active experiment: Rank 3, round 1 — golden events (mission M342, 2026-12-16)
+
+Every number is provisional until the owner approves D5 (`docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md`, card `m342-r1`) and mock-internal. Registration: `.planning/missions/M342/PREREGISTRATION_RANK3_20261216.md`. Read-out: `results/rank3_r1_20261216/GOLDEN_READOUT.md`.
+
+- **Precision word: BUYS PRECISION.** 20 golden hosts on GLADE+ today: σ_h,cond 0.00231, σ_h,marg 0.00231 (0.32 % of H₀), R 1.0016 (expected Fisher, 64 sets). Frozen seed61000 table: σ_h,marg 0.0037 (0.51 %). Five hosts already give R 1.01.
+- **Calibration word: UNDEFINED**, by one registered rule: the grid check fails on the doubled grid too, at h = 0.5 and 1.0, where 12–16 of the 20 golden events sit at `per_event_lnnum`'s 1e-300 floor. At h = 0.73 the grids agree to 5e-6 nat.
+- **What the fit gave on seed61000, beside the word:** h_MAP 0.7264 ± 0.0037 (Laplace marginal s.d.), P −0.97 and P_LR −0.97 from the truth 0.73. Dark events alone gave 0.366 (round 3) and 0.376 ± 0.042 (M329). Band over 32 model sets: P −1.07 to +2.03, none beyond 3.
+- **The population misfit stays:** s is +0.77 on seed61000 (fiducial −0.43) and sits on its prior bound, +1.07, on seed62000. The golden hosts fix h; they do not make the table look like the model.
+- **Open:** whether the grid check should be asked where the posterior has weight (a [RULE] for the owner).

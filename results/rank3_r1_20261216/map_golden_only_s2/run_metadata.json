@@ -1,0 +1,51 @@
+{
+  "git_commit": "2f9e15c2c483909930d7929ae4caaa98ffd44e66",
+  "timestamp": "2026-12-16T10:59:09.646134+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M342-darksiren-golden-events/analysis/rank1/golden.py",
+    "map",
+    "--only",
+    "--start",
+    "2",
+    "--grid",
+    "2",
+    "--out",
+    "results/rank3_r1_20261216/map_golden_only_s2"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M342-darksiren-golden-events/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M342-darksiren-golden-events/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "registration_rank3": ".planning/missions/M342/PREREGISTRATION_RANK3_20261216.md",
+  "derivation_D5": "docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md",
+  "module_files_golden": "/home/ops/Repositories/darksiren-emri-wt/M342-darksiren-golden-events/analysis/rank1/golden.py",
+  "steps": {
+    "h": 0.002,
+    "kappa": 0.02,
+    "s": 0.02,
+    "a": 0.02,
+    "sig_rel": 0.02,
+    "Om": 0.005
+  },
+  "ru_maxrss_kb": 118932,
+  "args": {
+    "cmd": "map",
+    "out": "results/rank3_r1_20261216/map_golden_only_s2",
+    "repo": ".",
+    "table": "seed61000",
+    "base": "glade",
+    "N": "20",
+    "start": "2",
+    "grid": "2",
+    "k": "0",
+    "only": "True",
+    "maps": "",
+    "sig_cond": "nan"
+  }
+}
