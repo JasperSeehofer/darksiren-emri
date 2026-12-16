@@ -15,6 +15,16 @@ import numpy as np
 
 from analysis.rank1 import golden as g
 
+NAMES = [
+    "reproduce",
+    "overlap",
+    "bitcheck",
+    "gridcheck",
+    "probe",
+    "probe_doubled",
+    "profile",
+    "local_grid",
+]
 MARG_LINE, R_LINE, PULL_LINE, BAND_SHARE = 0.022, 1.30, 3.0, 0.05
 
 
@@ -82,9 +92,7 @@ def collect(d: Path) -> dict[str, Any]:
     def get(name: str) -> dict[str, Any] | None:
         return g.load(d / name) if (d / name / "result.json").exists() else None
 
-    res: dict[str, Any] = {
-        n: get(n) for n in ("reproduce", "overlap", "bitcheck", "gridcheck", "probe", "profile")
-    }
+    res: dict[str, Any] = {n: get(n) for n in NAMES}
     res["fisher"] = {
         base: {n: get(f"fisher_{base}_N{n}") for n in g.N_CURVE} for base in ("glade", "lsst")
     }
@@ -108,23 +116,151 @@ def judge(r: dict[str, Any]) -> dict[str, Any]:
         return out
     out["band"] = band_stats(r["band_sets"])
     mp = lap["map"]
-    out["calibration_word"], out["why"] = calibration_word(
-        {
-            "grid_ok": r["gridcheck"]["std_ok"] or r["gridcheck"]["doubled_ok"],
-            "bit_ok": r["bitcheck"]["ok"],
-            "map_success": mp["all_success"],
-            "map_at_bound": mp["any_at_bound"],
-            "map_agree": mp["agree"],
-            "posdef": lap["laplace"]["min_eig"] > 0 and np.isfinite(lap["laplace"]["R_Lap"]),
-            "P": lap["laplace"]["pull"],
-            "P_LR": r["profile"]["P_LR"],
-            "band_share": out["band"]["share_P_gt_3"],
-        }
-    )
+    cal = {
+        "grid_ok": r["gridcheck"]["std_ok"] or r["gridcheck"]["doubled_ok"],
+        "bit_ok": r["bitcheck"]["ok"],
+        "map_success": mp["all_success"],
+        "map_at_bound": mp["any_at_bound"],
+        "map_agree": mp["agree"],
+        "posdef": lap["laplace"]["min_eig"] > 0 and np.isfinite(lap["laplace"]["R_Lap"]),
+        "P": lap["laplace"]["pull"],
+        "P_LR": r["profile"]["P_LR"],
+        "band_share": out["band"]["share_P_gt_3"],
+    }
+    out["calibration_word"], out["why"] = calibration_word(cal)
+    out["other_rules_only"], _ = calibration_word({**cal, "grid_ok": True})
     h, s = mp["theta"][0], lap["laplace"]["sd_marg"]
     out["vs_round3_dark_only_MAP"] = combined_sd(h, s, 0.36592073310268197, 0.036)
     out["vs_M329_chain"] = combined_sd(h, s, 0.3759, 0.04211)
     return out
+
+
+def _pm(se: dict[str, float] | None, key: str, digits: int) -> str:
+    return f" ± {se[key]:.{digits}f}" if se else ""
+
+
+def _curve(cells: dict[int, Any], key: str) -> list[str]:
+    rows = ["| N | σ_h,cond | σ_h,marg | σ_h,marg in % of H₀ | R |", "|---|---|---|---|---|"]
+    for n, c in cells.items():
+        if c is None:
+            rows.append(f"| {n} | not run | | | |")
+            continue
+        x, se = c[key], c.get("boot_se")
+        if not np.isfinite(x["marg"]):
+            rows.append(f"| {n} | {x['cond']:.4f} | not defined | | not defined |")
+            continue
+        rows.append(
+            f"| {n} | {x['cond']:.5f}{_pm(se, 'cond', 5)} | {x['marg']:.5f}{_pm(se, 'marg', 5)} "
+            f"| {100 * x['marg'] / 0.73:.2f} | {x['R']:.4f}{_pm(se, 'R', 4)} |"
+        )
+    return rows
+
+
+def _fit_row(name: str, c: dict[str, Any] | None) -> str:
+    if c is None:
+        return f"| {name} | not run | | | | | | |"
+    t, x = c["map"]["theta"], c["laplace"]
+    return (
+        f"| {name} | {t[0]:.4f} | {x['sd_marg']:.4f} | {x['sd_cond']:.4f} | {x['R_Lap']:.4f} "
+        f"| {x['pull']:+.2f} | {t[1]:+.2f} | {t[2]:+.2f} |"
+    )
+
+
+def render(r: dict[str, Any], v: dict[str, Any]) -> str:
+    """GOLDEN_READOUT.md, every number taken from the chunk files."""
+    f20, rep = r["fisher"]["glade"][20]["K64"], r["reproduce"]
+    r2 = r["fisher"]["lsst"][20]
+    out = [
+        "# Golden events — read-out (Rank 3, round 1, M342)",
+        "",
+        f"**Precision word: {v['precision_word']}. Calibration word: {v['calibration_word']}.** "
+        f"σ_h,marg(20) = {f20['marg']:.5f} ({100 * f20['marg'] / 0.73:.2f} % of H₀), "
+        f"R(20) = {f20['R']:.4f}, from the expected Fisher on the GLADE+-today base. Every number is "
+        "provisional until the owner approves D5, and mock-internal.",
+        "",
+    ]
+    if v["why"]:
+        out += [f"Why UNDEFINED, by the registered rule: {'; '.join(v['why'])}.", ""]
+    out += [
+        "## Reproduction check (item 1)",
+        "",
+        f"- Round 1, frozen table, N = 20, LSST base: {rep['got']['cond']:.7f} against the stored "
+        f"{rep['stored']['cond']:.7f}; ratio {rep['ratio_cond']:.6f}.",
+        f"- Round 2, expected Fisher, K = 16: {r2['K16']['cond']:.7f} against the stored "
+        f"{r2['stored_round2']['cond']:.7f}; ratio {r2['ratio_cond_K16']:.6f}.",
+        "",
+        "## Expected Fisher, 64 model-drawn sets (± bootstrap s.e.); N = 20 decides",
+    ]
+    for base, name in (("glade", "GLADE+ today"), ("lsst", "LSST+Euclid photometry")):
+        out += ["", f"Base {name}:", "", *_curve(r["fisher"][base], "K64")]
+    out += ["", "## Frozen tables, observed information, mean over 8 noise seeds (beside)"]
+    for k, cells in r["frozen"].items():
+        out += ["", f"{k.replace('_', ', base ')}:", "", *_curve(cells, "sigmas")]
+    ov = r["overlap"]
+    z = ov["seed61000"]["z"]
+    out += [
+        "",
+        f"The 20 golden events of seed61000 lie at z {min(z):.3f} to {max(z):.3f}. Ranked from "
+        f"observed quantities only, {ov['seed61000']['n_common_with_observed_rank']} of 20 are the "
+        f"same (seed62000: {ov['seed62000']['n_common_with_observed_rank']} of 20).",
+        "",
+        "## Grid check (registered; fiducial population, seed61000)",
+        "",
+        "| h | Δ ln L, standard to doubled | Δ ln L, doubled to fourfold "
+        "| golden events at the 1e-300 floor (1×/2×/4×) |",
+        "|---|---|---|---|",
+    ]
+    for g_ in r["gridcheck"]["rows"]:
+        fl = "/".join(str(g_[f"golden_at_floor_{f}"]) for f in (1, 2, 4))
+        out.append(f"| {g_['h']} | {g_['d_std']:.2g} | {g_['d_doubled']:.2g} | {fl} |")
+    if r["local_grid"]:
+        out += [
+            "",
+            "Not registered, never decides: the same comparison at the MAP's population, "
+            "h = h_MAP + j Laplace s.d.",
+            "",
+            "| j | h | standard to doubled | doubled to fourfold | at the floor (1×/2×/4×) |",
+            "|---|---|---|---|---|",
+        ]
+        for g_ in r["local_grid"]["rows"]:
+            fl = "/".join(str(g_[f"at_floor_{f}"]) for f in (1, 2, 4))
+            out.append(
+                f"| {g_['j_sigma']:+d} | {g_['h']:.3f} | {g_['d_std']:.2g} "
+                f"| {g_['d_doubled']:.2g} | {fl} |"
+            )
+    out += [
+        "",
+        "## Joint fit, GLADE+ today + 20 golden hosts, doubled grid, exact C",
+        "",
+        "| data | h_MAP | s.d. marg | s.d. cond | R_Lap | P | κ | s |",
+        "|---|---|---|---|---|---|---|---|",
+        _fit_row("seed61000", r["laplace_seed61000"]),
+        _fit_row("seed61000, golden events alone", r["laplace_golden_only"]),
+        _fit_row("seed62000", r["laplace_seed62000"]),
+    ]
+    if "band" in v:
+        bd, pr = v["band"], r["profile"]
+        rb, pb = bd["R_band"], bd["P_band"]
+        out += [
+            "",
+            f"Profile pull on seed61000: P_LR = {pr['P_LR']:+.3f} (converged: {pr['success']}). "
+            "P and P_LR are measured from the truth 0.73, in Laplace marginal s.d. (C-21).",
+            "",
+            f"Band, {bd['n']} model-drawn sets: R_Lap {rb[0]:.4f} to {rb[2]:.4f} (2.5–97.5 %, "
+            f"median {rb[1]:.4f}); P {pb[0]:+.2f} to {pb[2]:+.2f} (median {pb[1]:+.2f}, mean "
+            f"{bd['P_mean']:+.2f}, s.d. {bd['P_sd']:.2f}, extremes {bd['P_min']:+.2f} and "
+            f"{bd['P_max']:+.2f}); h_MAP {bd['h_map_mean']:.4f} ± {bd['h_map_sd']:.4f}; share with "
+            f"|P| > 3: {bd['share_P_gt_3']:.3f}; starts disagree in {bd['n_starts_disagree']} sets, "
+            f"Powell not converged in {bd['n_success_false']}.",
+            "",
+            f"Beside: h_MAP minus round 3's dark-only MAP (0.366) is "
+            f"{v['vs_round3_dark_only_MAP']:+.1f} combined s.d.; minus M329's settled posterior "
+            f"(0.376 ± 0.042), {v['vs_M329_chain']:+.1f}.",
+            "",
+            f"Read without the grid rule, the other registered rules give: {v['other_rules_only']}. "
+            "This is not the registered word.",
+        ]
+    return "\n".join(out) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -140,6 +276,7 @@ def main(argv: list[str] | None = None) -> int:
                 c.pop("F_sets", None)
     out = args.dir / "GOLDEN_READOUT.json"
     out.write_text(json.dumps({"verdict": v, **slim}, indent=2, default=float))
+    (args.dir / "GOLDEN_READOUT.md").write_text(render(r, v))
     print(json.dumps(v, indent=2, default=float))
     return 0
 
