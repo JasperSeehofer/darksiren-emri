@@ -4,7 +4,8 @@
 
 **Do not read that word as the cause.** The round tested the law `Model1CrossCheck.emri_distribution`. The frozen
 tables were not drawn from it: `data_simulation` drew their hosts with `draw_mixture_hosts`
-(registration § 2.2, found and written down before any number). Neither half of the word says what its name suggests:
+(registration § 2.2, found and written down before any number). The commit that made them, `03cfe80`, is the one
+recorded in `cluster/datasets.yaml`, which rests on the run metadata alone. Neither half of the word says what its name suggests:
 
 - **"Population law in part"**: the whole law moves h from 0.366 past the truth to 1.23, the end of the allowed
   range. The rule counts that as "part" because it asks how far h moved (f = 2.4), not whether it stopped at 0.73.
@@ -46,7 +47,8 @@ h is at the upper prior bound, 1.23, in every variant fit, so its s.d. and P are
 - The three starts agree in every variant fit. On seed62000's dark model they do not (h 0.311, 0.317, 0.317), and
   round 3's FULL fit gave 0.290 there.
 
-Self-checks, 8 sets drawn from each variant's own law (all starts converge):
+Self-checks, 8 sets drawn from each variant's own law, with seed61000's calibration and number of events (all starts
+converge). They also stand for seed62000's readings:
 
 | variant | mean h | s.d. | offset from 0.73 | tolerance | holds |
 |---|---|---|---|---|---|
@@ -62,7 +64,8 @@ Self-checks, 8 sets drawn from each variant's own law (all starts converge):
 | A2 source mass | 0.309 | 0.463 | 0.037 / 0.036 | both tables |
 | A3 detection, loudness at given mass | 0.134 | 0.100 | 0.037 / 0.034 | both tables |
 
-A3 does not depend on the population law. Its ten equal bins hold 168, 217, 180, 201, 173, 198, 177, 111, 83 and 82
+A3's formula does not use the population law, but the fitted horizon does, through its weights. With the horizon refitted
+under the drawing law (row T below), the adversarial reader found 0.104 and 0.058, still above the sets. Its ten equal bins hold 168, 217, 180, 201, 173, 198, 177, 111, 83 and 82
 events (159 expected in each): the simulation has fewer very loud events than the fitted lognormal horizon allows.
 For seed62000 the 32 sets are redrawn with that table's own calibration.
 
@@ -87,17 +90,32 @@ z < 1.5. Row T puts that law in the likelihood, with the factor (1 − f_k(z)) n
 | T, detection refitted under T | 1.23 (bound), +13.4 | 1.23 (bound), +14.0 |
 | T, dark hosts only, landed detection | 1.23 (bound), +12.1 | 1.23 (bound), +12.9 |
 
-With the tables' own population law in place, the fit is still far off, so the population law is not what is left. The
-largest piece left in this likelihood is the detection model. The dark hosts against that law times the landed P_det, at
-h = 0.73 (10 %, 50 %, 90 % quantiles):
+Putting in the tables' own law, without its (1 − f_k) factor, does not repair the fit. The detection model is the leading
+candidate for what is left; it is not isolated. The dark hosts against that law times the landed P_det, at h = 0.73
+(10 %, 50 %, 90 % quantiles):
 
 | | log₁₀ source mass, table | predicted | z, table | predicted | KS mass / z |
 |---|---|---|---|---|---|
 | seed61000 | 5.38, 5.58, 5.79 | 5.22, 5.44, 5.73 | 0.28, 0.50, 0.74 | 0.23, 0.52, 0.93 | 0.33 / 0.13 |
 | seed62000 | 5.38, 5.58, 5.79 | 5.08, 5.34, 5.68 | 0.29, 0.51, 0.74 | 0.23, 0.52, 0.95 | 0.48 / 0.15 |
 
+Refitting the detection under T does not cure the mass mismatch (KS 0.34 and 0.50, from the adversarial reader).
+
 The fitted detection lets in too many light and too many distant sources. A free mass slope can absorb the first (s
 moves to +0.82) and a free κ the second, and h moves with them. That is a reading, not a tested chain.
+
+## Predictions against results
+
+| row | predicted | result |
+|---|---|---|
+| Reproduction, C0 | hold | held |
+| B1 | PART or NONE, \|P\| > 3 | PART, as predicted |
+| B2, B3 | neither REMOVES | **missed** for B2 on seed61000 (at the bound, P +2.0) |
+| Self-checks | all hold | held, B3 narrowly |
+| A1, A2, A3 | moderate; far outside; outside | as predicted |
+| H4 | no marginal outside the 32 references | **missed**: log M, by 4 % |
+| Word | DETECTION MODEL, with or without the prefix | **missed**: the prefix came, then THE DRAW |
+| seed62000 | same word | same word |
 
 ## What this round cannot show
 

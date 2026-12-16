@@ -189,3 +189,43 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 2026-12-16 19:20:31 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.12M cap 2.6M wall 0h42m/8.0h cost: known warned - capped - at 2026-12-16T19:20:19+01:00 
 
 ## item N close
+2026-12-16 19:20:38 CET main is 1e446e08, already an ancestor: yes; nothing to merge
+2026-12-16 19:20:38 CET fast suite start, MemAvailable 3016 MB
+2026-12-16 19:22:43 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.41M cap 2.6M wall 0h44m/8.0h cost: known warned - capped - at 2026-12-16T19:22:29+01:00 
+2026-12-16 19:25:20 CET fast suite: 2100 passed, 31 skipped, 0 failed, 3:36 (no merge was needed, main unchanged)
+2026-12-16 19:25:20 CET $ INVOCATION_ID=precheck JOURNAL_STREAM=precheck nice -n 19 /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov 2>&1 | tail -1
+============================== 11 passed in 4.35s ==============================
+rc=0
+2026-12-16 19:25:26 CET $ V=/home/ops/Repositories/darksiren-emri/.venv/bin; F="analysis/rank1/misfit.py analysis/rank1/misfit_readout.py darksiren_emri_test/rank1/test_misfit.py"; $V/ruff check $F; $V/ruff format --check $F; $V/mypy --explicit-package-bases $F; git rev-parse HEAD:darksiren_emri; git status --porcelain darksiren_emri | wc -l; git diff --name-status main...HEAD | grep -v "^A"; git diff --numstat main...HEAD | awk "\$2>0"; md5sum .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md .planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md; git merge-base --is-ancestor main HEAD && echo main-in-branch
+All checks passed!
+3 files already formatted
+Success: no issues found in 3 source files
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+M	.planning/research/THREAD.md
+M	docs/gates/PHYSICS-GATE-LEDGER.md
+e27fe6e19fa898806fbc3ca052d141a7  .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md
+8014d37f02bc98e2e2088800a49d9697  .planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md
+main-in-branch
+rc=0
+2026-12-16 19:25:34 CET ## card checks
+m344-r1.0	232
+m344-r1.1	232
+size rc=0
+pre-flight rc=0
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+> node app/test/previews-lint.mjs /home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/.planning/missions/M344/.card-check/app/public/previews/index.json
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+SKIPPED (--no-check): reachability not verified
+entry.json
+figures.json
+misfit_figure.png
+MISFIT_READOUT.md
+PREREGISTRATION_MISFIT_20261216.md
+PREREGISTRATION_RANK3_AMENDMENT_A1_20261216.md
+rank1_information_budget_ADDENDUM_A6_20261216.md
+READ-AMENDMENT-A1.md
+REPORT-R1.md
+2026-12-16 19:25:42 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.54M cap 2.6M wall 0h47m/8.0h cost: known warned - capped - at 2026-12-16T19:25:38+01:00 
+2026-12-16 19:25:44 CET before the REPORT commit: card checks repeated, temporary trees removed; REPORT-R1 commit next
