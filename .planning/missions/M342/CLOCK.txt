@@ -292,3 +292,28 @@ rc=0
 2026-12-16 12:57:29 WAIT start (results/rank3_r1_20261216/band_29; mem 2716 MB; land '')
 2026-12-16 12:57:54 PAUSE (overseer's message: no new chunk until 13:05 or 'resume'; a running chunk may finish). M342-darksiren-golden-events cc tokens 896k cap 4.3M wall 1h58m/10.0h cost: known warned - capped - at 2026-12-16T12:56:55+01:00
 2026-12-16 12:58:30 chunk results/rank3_r1_20261216/band_28 end rc=0 wall 214 s peak 306400 kB
+2026-12-16 13:05:03 PAUSE over (13:05 reached); load 7.32 8.98 10.29
+2026-12-16 13:05:10 WAIT end (results/rank3_r1_20261216/band_29; mem 3695 MB)
+2026-12-16 13:05:10 chunk results/rank3_r1_20261216/band_29 start (attempt 1, seed 192229, limit 1200 s, mem 3693 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 29 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:05:16 chunk results/rank3_r1_20261216/band_30 start (attempt 1, seed 192230, limit 1200 s, mem 3810 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 30 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:08:28 chunk results/rank3_r1_20261216/band_29 end rc=0 wall 198 s peak 307448 kB
+2026-12-16 13:08:28 chunk results/rank3_r1_20261216/band_31 start (attempt 1, seed 192231, limit 1200 s, mem 3808 MB, HEAD 6d5544bc): analysis.rank1.golden band --k 31 --grid 2 --sig_cond 0.0037184463866174067
+2026-12-16 13:08:38 chunk results/rank3_r1_20261216/band_30 end rc=0 wall 202 s peak 307484 kB
+2026-12-16 13:08:38 chunk results/rank3_r1_20261216/map_seed62000_s0 start (attempt 1, seed 192000, limit 4696 s, mem 3843 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 0 --grid 2
+2026-12-16 13:11:16 chunk results/rank3_r1_20261216/band_31 end rc=0 wall 168 s peak 308584 kB
+2026-12-16 13:11:16 WAIT start (results/rank3_r1_20261216/map_seed62000_s1; mem 2854 MB; land '')
+2026-12-16 13:12:20 chunk results/rank3_r1_20261216/map_seed62000_s0 end rc=0 wall 222 s peak 301668 kB
+2026-12-16 13:12:26 WAIT end (results/rank3_r1_20261216/map_seed62000_s1; mem 3295 MB)
+2026-12-16 13:12:26 chunk results/rank3_r1_20261216/map_seed62000_s1 start (attempt 1, seed 192000, limit 4696 s, mem 3295 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 1 --grid 2
+2026-12-16 13:12:33 chunk results/rank3_r1_20261216/map_seed62000_s2 start (attempt 1, seed 192000, limit 4696 s, mem 3024 MB, HEAD 6d5544bc): analysis.rank1.golden map --table seed62000 --start 2 --grid 2
+2026-12-16 13:14:48 PAUSE extended by the overseer to 13:20 or 'resume'; running chunks may finish
+2026-12-16 13:19:23 chunk results/rank3_r1_20261216/map_seed62000_s1 end rc=0 wall 417 s peak 300900 kB
+2026-12-16 13:19:24 WAIT start (results/rank3_r1_20261216/local_grid; mem 3274 MB; land '')
+2026-12-16 13:19:50 chunk results/rank3_r1_20261216/map_seed62000_s2 end rc=0 wall 437 s peak 296920 kB
+2026-12-16 13:20:04 PAUSE over (13:20 reached)
+2026-12-16 13:20:14 WAIT end (results/rank3_r1_20261216/local_grid; mem 3031 MB)
+2026-12-16 13:20:14 chunk results/rank3_r1_20261216/local_grid start (attempt 1, seed 192000, limit 900 s, mem 3031 MB, HEAD 6d5544bc): analysis.rank1.golden_local_grid --laplace results/rank3_r1_20261216/laplace_seed61000
+2026-12-16 13:20:20 chunk results/rank3_r1_20261216/laplace_seed62000 start (attempt 1, seed 192000, limit 900 s, mem 3158 MB, HEAD 6d5544bc): analysis.rank1.golden laplace --table seed62000 --grid 2 --maps results/rank3_r1_20261216/map_seed62000_s0,results/rank3_r1_20261216/map_seed62000_s1,results/rank3_r1_20261216/map_seed62000_s2 --sig_cond 0.0037184463866174067
+2026-12-16 13:20:39 chunk results/rank3_r1_20261216/laplace_seed62000 end rc=0 wall 19 s peak 186692 kB
+2026-12-16 13:21:12 chunk results/rank3_r1_20261216/local_grid end rc=0 wall 58 s peak 418456 kB
+2026-12-16 13:21:19 runs done; read-out. M342-darksiren-golden-events cc tokens 1.05M cap 4.3M wall 2h21m/10.0h cost: known warned - capped - at 2026-12-16T13:20:34+01:00

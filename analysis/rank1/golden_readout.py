@@ -156,13 +156,19 @@ def _curve(cells: dict[int, Any], key: str) -> list[str]:
     return rows
 
 
+def _flags(mp: dict[str, Any]) -> str:
+    """Starts' state: h spread against 0.1 sigma_h,cond(20) of the frozen seed61000 table."""
+    out = "agree" if mp["agree"] else f"disagree (h spread {mp['h_spread']:.1e})"
+    return out + (", one or more at a prior bound" if mp["any_at_bound"] else "")
+
+
 def _fit_row(name: str, c: dict[str, Any] | None) -> str:
     if c is None:
-        return f"| {name} | not run | | | | | | |"
+        return f"| {name} | not run | | | | | | | |"
     t, x = c["map"]["theta"], c["laplace"]
     return (
         f"| {name} | {t[0]:.4f} | {x['sd_marg']:.4f} | {x['sd_cond']:.4f} | {x['R_Lap']:.4f} "
-        f"| {x['pull']:+.2f} | {t[1]:+.2f} | {t[2]:+.2f} |"
+        f"| {x['pull']:+.2f} | {t[1]:+.2f} | {t[2]:+.2f} | {_flags(c['map'])} |"
     )
 
 
@@ -232,8 +238,8 @@ def render(r: dict[str, Any], v: dict[str, Any]) -> str:
         "",
         "## Joint fit, GLADE+ today + 20 golden hosts, doubled grid, exact C",
         "",
-        "| data | h_MAP | s.d. marg | s.d. cond | R_Lap | P | κ | s |",
-        "|---|---|---|---|---|---|---|---|",
+        "| data | h_MAP | s.d. marg | s.d. cond | R_Lap | P | κ | s | starts |",
+        "|---|---|---|---|---|---|---|---|---|",
         _fit_row("seed61000", r["laplace_seed61000"]),
         _fit_row("seed61000, golden events alone", r["laplace_golden_only"]),
         _fit_row("seed62000", r["laplace_seed62000"]),
