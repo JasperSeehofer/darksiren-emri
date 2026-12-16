@@ -1,0 +1,42 @@
+{
+  "free": [
+    "h"
+  ],
+  "runs": [
+    {
+      "theta": [
+        1.2299999999425082
+      ],
+      "lnpost": -5340.957815429029,
+      "n_eval": 158,
+      "success": true,
+      "at_bound": true
+    },
+    {
+      "theta": [
+        1.2299999999864282
+      ],
+      "lnpost": -5340.957815403069,
+      "n_eval": 164,
+      "success": true,
+      "at_bound": true
+    },
+    {
+      "theta": [
+        1.2299999999780402
+      ],
+      "lnpost": -5340.957815408028,
+      "n_eval": 161,
+      "success": true,
+      "at_bound": true
+    }
+  ],
+  "theta": [
+    1.2299999999864282
+  ],
+  "lnpost": -5340.957815403069,
+  "all_success": true,
+  "h_spread": 4.391997876496134e-11,
+  "at_bound": true,
+  "wall_s": 46.883156538009644
+}

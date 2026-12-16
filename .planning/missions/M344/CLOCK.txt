@@ -124,3 +124,55 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 ## item 2 control and reproduction
 2026-12-16 18:54:11 CET start [control seed61000 noise 192000] limit 600s MemAvailable 3376 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed61000 --steps repro,c0,tab --out results/misfit_r1_20261216/control_seed61000
 2026-12-16 18:55:17 CET end [control seed61000 noise 192000] rc=0 wall 66s peak 259792 kB MemAvailable 2878 MB
+
+## item 3 variants
+2026-12-16 18:55:22 CET wait: MemAvailable 2628 MB, land: 
+2026-12-16 18:55:42 CET wait over: MemAvailable 3484 MB
+2026-12-16 18:55:42 CET start [selfcheck B1 seeds 194100-194107] limit 540s MemAvailable 3484 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B1 --out results/misfit_r1_20261216/selfcheck_B1
+2026-12-16 18:57:54 CET end [selfcheck B1 seeds 194100-194107] rc=0 wall 132s peak 407080 kB MemAvailable 3151 MB
+2026-12-16 18:57:54 CET start [B1 seed61000] limit 300s MemAvailable 3151 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B1 --out results/misfit_r1_20261216/B1_seed61000
+2026-12-16 18:59:00 CET end [B1 seed61000] rc=0 wall 66s peak 250396 kB MemAvailable 3735 MB
+2026-12-16 18:59:07 CET start [selfcheck B2 a seeds 194200-194203] limit 1200s MemAvailable 3705 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B2 --sets 0,1,2,3 --out results/misfit_r1_20261216/selfcheck_B2a
+2026-12-16 18:59:15 CET start [selfcheck B2 b seeds 194204-194207] limit 1200s MemAvailable 3535 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B2 --sets 4,5,6,7 --out results/misfit_r1_20261216/selfcheck_B2b
+2026-12-16 19:00:46 CET end [selfcheck B2 a seeds 194200-194203] rc=0 wall 99s peak 248712 kB MemAvailable 3738 MB
+2026-12-16 19:00:49 CET end [selfcheck B2 b seeds 194204-194207] rc=0 wall 94s peak 248768 kB MemAvailable 3745 MB
+2026-12-16 19:00:53 CET start [B2 seed61000] limit 600s MemAvailable 3468 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B2 --out results/misfit_r1_20261216/B2_seed61000
+2026-12-16 19:01:01 CET start [selfcheck B3 seeds 194300-194307] limit 1200s MemAvailable 3352 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit selfcheck --variant B3 --out results/misfit_r1_20261216/selfcheck_B3
+2026-12-16 19:01:37 CET end [B2 seed61000] rc=0 wall 44s peak 221788 kB MemAvailable 2582 MB
+2026-12-16 19:01:54 CET end [selfcheck B3 seeds 194300-194307] rc=0 wall 53s peak 239244 kB MemAvailable 2851 MB
+2026-12-16 19:01:54 CET wait: MemAvailable 2859 MB, land: 
+2026-12-16 19:02:02 CET start [predictive seed61000 sets 192200-192231] limit 600s MemAvailable 3123 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit predictive --out results/misfit_r1_20261216/predictive_seed61000
+2026-12-16 19:02:04 CET wait over: MemAvailable 3083 MB
+2026-12-16 19:02:04 CET start [B3 seed61000] limit 600s MemAvailable 3083 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B3 --out results/misfit_r1_20261216/B3_seed61000
+2026-12-16 19:02:10 CET end [predictive seed61000 sets 192200-192231] rc=0 wall 8s peak 169500 kB MemAvailable 2958 MB
+2026-12-16 19:02:42 CET end [B3 seed61000] rc=0 wall 38s peak 221740 kB MemAvailable 2992 MB
+
+## H4 test (B1 is PART: the rule calls it)
+2026-12-16 19:02:51 CET start [H4 probe seed 193000] limit 120s MemAvailable 3117 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193000-193000 --out results/misfit_r1_20261216/h4
+2026-12-16 19:02:57 CET end [H4 probe seed 193000] rc=0 wall 6s peak 198184 kB MemAvailable 3167 MB
+2026-12-16 19:03:09 CET start [H4 sampler seeds 193000-193015] limit 260s MemAvailable 3156 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193000-193015 --out results/misfit_r1_20261216/h4
+2026-12-16 19:03:17 CET start [H4 sampler seeds 193016-193031] limit 260s MemAvailable 3048 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193016-193031 --out results/misfit_r1_20261216/h4
+2026-12-16 19:04:22 CET end [H4 sampler seeds 193000-193015] rc=0 wall 73s peak 198304 kB MemAvailable 3212 MB
+2026-12-16 19:04:36 CET end [H4 sampler seeds 193016-193031] rc=0 wall 79s peak 199976 kB MemAvailable 3247 MB
+2026-12-16 19:04:36 CET start [H4 sampler seeds 193032-193047] limit 260s MemAvailable 3247 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193032-193047 --out results/misfit_r1_20261216/h4
+2026-12-16 19:04:44 CET start [H4 sampler seeds 193048-193063] limit 260s MemAvailable 3324 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4draw --seeds 193048-193063 --out results/misfit_r1_20261216/h4
+2026-12-16 19:06:13 CET end [H4 sampler seeds 193032-193047] rc=0 wall 97s peak 200296 kB MemAvailable 2841 MB
+2026-12-16 19:06:21 CET end [H4 sampler seeds 193048-193063] rc=0 wall 97s peak 198888 kB MemAvailable 2918 MB
+2026-12-16 19:06:22 CET wait: MemAvailable 2918 MB, land: 
+2026-12-16 19:06:32 CET wait over: MemAvailable 3084 MB
+2026-12-16 19:06:32 CET start [H4 KS seeds 193100-193131] limit 300s MemAvailable 3084 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit h4ks --out results/misfit_r1_20261216/h4
+2026-12-16 19:06:51 CET end [H4 KS seeds 193100-193131] rc=0 wall 19s peak 405640 kB MemAvailable 3114 MB
+
+## seed62000 replication
+2026-12-16 19:06:52 CET meter: M344-darksiren-misfit-diagnosis cc tokens 883k cap 2.6M wall 0h28m/8.0h cost: known warned - capped - at 2026-12-16T19:06:39+01:00 
+2026-12-16 19:06:52 CET start [seed62000 control, B1, B2, B3] limit 1200s MemAvailable 3112 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps repro,c0,B1,B2,B3 --out results/misfit_r1_20261216/seed62000
+2026-12-16 19:07:00 CET wait: MemAvailable 2980 MB, land: 
+2026-12-16 19:11:45 CET end [seed62000 control, B1, B2, B3] rc=0 wall 293s peak 259848 kB MemAvailable 2726 MB
+2026-12-16 19:13:20 CET wait over: MemAvailable 3197 MB
+2026-12-16 19:13:20 CET start [beside rows seed61000: B1refit, T] limit 600s MemAvailable 3197 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --steps B1refit,T --out results/misfit_r1_20261216/beside_seed61000
+2026-12-16 19:15:02 CET end [beside rows seed61000: B1refit, T] rc=0 wall 102s peak 250012 kB MemAvailable 3703 MB
+2026-12-16 19:15:02 CET start [predictive seed62000] limit 600s MemAvailable 3711 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit predictive --table seed62000 --out results/misfit_r1_20261216/predictive_seed62000
+2026-12-16 19:15:10 CET start [beside rows seed62000: B1refit, T] limit 600s MemAvailable 3218 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps B1refit,T --out results/misfit_r1_20261216/beside_seed62000
+2026-12-16 19:15:11 CET end [predictive seed62000] rc=0 wall 9s peak 168492 kB MemAvailable 3145 MB
+2026-12-16 19:16:50 CET end [beside rows seed62000: B1refit, T] rc=0 wall 100s peak 249652 kB MemAvailable 2908 MB
+2026-12-16 19:17:27 CET seed61000 read: B1 PART (h at the upper bound 1.23, P +14.2); H4 logM KS 0.03357 > largest of 32 references 0.03235, z not; registered word path: POPULATION LAW IN PART; the rest: THE DRAW

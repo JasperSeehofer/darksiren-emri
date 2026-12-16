@@ -1,0 +1,44 @@
+{
+  "seed": 194103,
+  "z_max": 1.4969345446046238,
+  "free": [
+    "h"
+  ],
+  "runs": [
+    {
+      "theta": [
+        0.7321648400427364
+      ],
+      "lnpost": -4769.98700409743,
+      "n_eval": 56,
+      "success": true,
+      "at_bound": false
+    },
+    {
+      "theta": [
+        0.7321648433413618
+      ],
+      "lnpost": -4769.987004097429,
+      "n_eval": 54,
+      "success": true,
+      "at_bound": false
+    },
+    {
+      "theta": [
+        0.7321481827383715
+      ],
+      "lnpost": -4769.987004971738,
+      "n_eval": 28,
+      "success": true,
+      "at_bound": false
+    }
+  ],
+  "theta": [
+    0.7321648433413618
+  ],
+  "lnpost": -4769.987004097429,
+  "all_success": true,
+  "h_spread": 1.6660602990326012e-05,
+  "at_bound": false,
+  "wall_s": 15.06170129776001
+}
