@@ -1,0 +1,96 @@
+Wed Dec 16 06:38:09 PM CET 2026 | 
+
+## item 0 start checks
+2026-12-16 18:39:35 CET meter: M344-darksiren-misfit-diagnosis cc tokens 275k cap 2.6M wall 0h01m/8.0h cost: known warned - capped - at 2026-12-16T18:39:20+01:00 
+2026-12-16 18:39:35 CET $ git merge-base --is-ancestor 1e446e08 main && git merge-base --is-ancestor 1e446e08 HEAD && echo ancestor-ok; git rev-parse main HEAD
+ancestor-ok
+1e446e083f84fc01771bd90bef03f09db7b47eff
+1e446e083f84fc01771bd90bef03f09db7b47eff
+rc=0
+2026-12-16 18:39:35 CET $ for f in MERGE_HEAD rebase-merge rebase-apply; do test -e $(git rev-parse --git-dir)/$f && echo "$f PRESENT"; done; echo checked
+checked
+rc=0
+2026-12-16 18:39:35 CET $ git rev-parse HEAD:darksiren_emri; git status --porcelain darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+2026-12-16 18:39:35 CET $ md5sum analysis/rank1/{budget,expected_fisher,joint_likelihood,golden,profile_pull}.py docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md results/rank3_r1_20261216/GOLDEN_READOUT.md results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md results/campaign51_20260728/realistic_20260729/seed6[12]000/prepared_cramer_rao_bounds.csv; sed -n 45,54p analysis/rank1/budget.py
+481e38aed81fff4bccfdbd6c0ea557a7  analysis/rank1/budget.py
+4ede6376c0fccfaf884556b072ca2a4d  analysis/rank1/expected_fisher.py
+9bdc63450d1b41d8da3967ad74ad334b  analysis/rank1/joint_likelihood.py
+efcea5cd944f7d86f64b4f65ca05b69d  analysis/rank1/golden.py
+ca0f5aa1e1698e4d6e40269a280e8a51  analysis/rank1/profile_pull.py
+61d66d819033805ba5a2ff94845ec838  docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md
+e27fe6e19fa898806fbc3ca052d141a7  .planning/missions/M342/PREREGISTRATION_RANK3_20261216.md
+2f438959e741483ad595da204bf89bdf  results/rank3_r1_20261216/GOLDEN_READOUT.md
+a8df8ecafff284f3973b025ce055d5cf  results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md
+9a1f2a14384a9281c97ca3be312ddaab  results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv
+0dc925a59a5983afa797e1024fdec42e  results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv
+TABLES = {
+    "seed61000": (
+        "results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv",
+        "9a1f2a14384a9281c97ca3be312ddaab",
+    ),
+    "seed62000": (
+        "results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv",
+        "0dc925a59a5983afa797e1024fdec42e",
+    ),
+}
+rc=0
+2026-12-16 18:39:35 CET $ wc -l < docs/gates/PHYSICS-GATE-LEDGER.md; sed -n 137p docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-260
+137
+| 2026-12-16 | pre-commit | presented | PENDING-AUTHOR | analysis/rank1/golden.py; analysis/rank1/profile_pull.py (both new; import budget.py, expected_fisher.py and joint_likelihood.py unchanged; no physics-trigger file, nothing under darksiren_emri/ changes 
+rc=0
+2026-12-16 18:39:35 CET $ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M344-darksiren-misfit-diagnosis.md | grep -A2 "ruling.*misfit-start-2026-12-16"
+- 2026-12-16 18:20 — **ruling** on card `misfit-start-2026-12-16` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261216T172044Z-3r1p2i):
+  - **Q:** Start the misfit diagnosis? The blind-test work keeps first call on the server and on your time; this round fills the gaps. Expected about 2.0 M tokens; it stops at 2.6 M. The smaller limit leaves out the second catalogue and the draw test and runs fewer self-checks. Skipping starts nothing. — **A:** Start, limit 2.6 M
+- 2026-12-16 18:38 CET (host clock) — overseer. Started by hand at 18:37:57 on his answer of 18:20:50, "Start, limit 2.6 M" (session `5c4d8b01`). That is the full variant: no cuts from the start, the stop lines of 1.4 M, 1.6 M and 2.6 M apply. Host gap checked before the start: no blind-test round in flight (the pilot's done file is not there), no landing unit running, two other workers, weekly meter 77 %. The dry start showed no placeholder ids. First meter look within ten minutes.
+rc=0
+2026-12-16 18:39:35 CET $ sed -n 156p cluster/datasets.yaml; git diff 03cfe80:master_thesis_code/cosmological_model.py HEAD:darksiren_emri/cosmological_model.py | grep -E "^[-+]" | grep -vE "master_thesis_code|darksiren_emri" | grep -vE "^[-+] *#" ; for r in "03cfe80 master_thesis_code" "HEAD darksiren_emri"; do set -- $r; git show $1:$2/cosmological_model.py | sed -n "/^merger_distribution_coefficients/,/^def MBH_spin/p;/def emri_distribution/,/def setup_emri_events_sampler/p" | md5sum; git show $1:$2/dark_siren_injection.py | sed -n "/^def draw_mixture_hosts/,\$p" | sed "s/$2/PKG/g" | md5sum; git show $1:$2/emri_rate.py | sed "s/$2/PKG/g" | md5sum; done; grep -nE "sample_emri_events|draw_mixture_hosts" darksiren_emri/main.py; git show 03cfe80:master_thesis_code/main.py | grep -nE "sample_emri_events|draw_mixture_hosts|^def "| head -20
+    git_commit: "03cfe80 (seed61000/62000/63000) / 7b30d1f (seed64000_h0p67); seed65000_h0p77 has no run_metadata"
++    h_grid_admissibility_max: float
++        self.h_grid_admissibility_max = 1.00
+23471bf7cd36e86ec9dcdf3388ce9873  -
+07a82193d0d03ebd7baa810ac622b8c0  -
+c41364916b0162a02c65c239c00cb76d  -
+23471bf7cd36e86ec9dcdf3388ce9873  -
+07a82193d0d03ebd7baa810ac622b8c0  -
+c41364916b0162a02c65c239c00cb76d  -
+508:        draw_mixture_hosts,
+586:                draw_mixture_hosts(
+1140:                samples_list = cosmological_model.sample_emri_events(_EMCEE_BATCH)
+32:def main() -> None:
+186:def _save_baseline(working_directory: str) -> None:
+215:def _compare_baseline(working_directory: str, baseline_path: str, label: str = "current") -> None:
+270:def _get_git_commit() -> str:
+288:def _run_metadata_filename(arguments: Arguments) -> str:
+296:def _write_run_metadata(
+328:def _configure_logger(working_directory: str, log_level: int, h_value: float) -> None:
+353:def snr_analysis(*, use_gpu: bool = False) -> None:
+374:def data_simulation(
+439:        draw_mixture_hosts,
+517:                draw_mixture_hosts(
+838:def _flush_injection_results(results: list[dict[str, float | str]], csv_path: str) -> None:
+845:def injection_campaign(
+1071:                samples_list = cosmological_model.sample_emri_events(_EMCEE_BATCH)
+1303:def evaluate(
+1355:def _check_file_size(path: str, name: str) -> None:
+1377:def generate_figures(output_dir: str) -> None:
+2153:def generate_interactive_figures(data_dir: str) -> None:
+rc=0
+2026-12-16 18:39:41 CET which code made the tables: commit 03cfe80 (cluster/datasets.yaml:156, run_metadata of run_20260729_seed61000/62000). The density lines of Model1CrossCheck.emri_distribution are equal there and in the frozen tree. DIFFERENCE NAMED: these tables were not drawn from that density. data_simulation draws hosts with dark_siren_injection.draw_mixture_hosts (main.py:374-520 at 03cfe80; main.py:586 now), same lines in both trees; sample_emri_events is called only in injection_campaign (main.py:1140), which is what main.py:1133-1155 of the page belongs to. Columns in_catalog: 76 of 1590 (seed61000) and 88 of 1545 (seed62000) from the catalogue, the rest dark.
+2026-12-16 18:39:41 CET wait: MemAvailable 2734 MB, land: 
+2026-12-16 18:40:32 CET wait over: MemAvailable 3141 MB
+2026-12-16 18:40:32 CET start [imports] limit 120s MemAvailable 3138 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -c import numpy, scipy, emcee, darksiren_emri.cosmological_model as c; print(numpy.__version__, scipy.__version__, emcee.__version__, c.__file__)
+2026-12-16 18:40:34 CET end [imports] rc=0 wall 2s peak 190700 kB MemAvailable 3486 MB
+2026-12-16 18:40:34 CET start [rank1-tests] limit 600s MemAvailable 3519 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1 -q -p no:cacheprovider --no-cov
+2026-12-16 18:40:48 CET end [rank1-tests] rc=0 wall 13s peak 173728 kB MemAvailable 3917 MB
+darksiren_emri_test/rank1/test_budget.py ........                        [ 51%]
+darksiren_emri_test/rank1/test_expected_fisher.py ..........             [ 67%]
+darksiren_emri_test/rank1/test_gap_cause.py ....                         [ 73%]
+darksiren_emri_test/rank1/test_golden.py .........                       [ 87%]
+darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
+
+============================= 64 passed in 11.42s ==============================
+2026-12-16 18:40:48 CET end [rank1-tests] rc=0 wall 13s peak 173728 kB MemAvailable 3917 MB
+2026-12-16 18:40:55 CET item 0 complete: every start check passed; D5 APPROVED row appended (ledger line 138)
