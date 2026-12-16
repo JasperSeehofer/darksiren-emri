@@ -387,3 +387,5 @@ hash above and the seven hashes of erratum 2 still recompute. Recompute with
 | X8-p2-pairing-columns | his question and answer; P2-0 compares every column both files of a task have, except `h_inj`, `luminosity_distance`, `SNR` and `code_rev`; a column on one side only is listed, not compared | `beb55211847bb9809152aac273e0e25243d6125f44bc93fb003c699b8a155b4c` |
 
 The note's section "Implementation notes" (outside the block, not hashed) is ORCHESTRATOR-DERIVED, not rule text. The gate `scripts/sealed_mock/p2_pairing_gate.py` applies the block from this mission's next commit.
+
+**Rank 3, round 1 (M342, registered 2026-12-16):** `.planning/missions/M342/PREREGISTRATION_RANK3_20261216.md` — md5 `e27fe6e19fa898806fbc3ca052d141a7` — commit `3d8a4b7c`, before any number of the round. Golden events: what 20 well-placed hosts buy in H₀ precision with the population free (expected Fisher), and whether they bring the seed61000 table's h back to 0.73 (the joint fit of D3). It cites the Rank-1 parent and A1–A4, all unchanged. Every number provisional until the derivation addendum D5 is approved (C-10).

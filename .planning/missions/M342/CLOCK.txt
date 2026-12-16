@@ -67,3 +67,6 @@ rc=0
 2026-12-16 11:06:26 rank1 suite start (limit 600 s), mem 3062
 2026-12-16 11:06:39 rank1 suite end rc=0 ============================= 55 passed in 10.46s ============================== 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.61 	Maximum resident set size (kbytes): 173560 
 2026-12-16 11:06:51 item 0 verdict: all checks pass; thresholds answered 'Use these three' = item R's (0.022, 1.30, 3); telescope 'Information half only'; start 'Start, limit 4.3 M'. The first meter read (10:58:54) came back empty; later ones read.
+2026-12-16 11:06:51 before R: M342-darksiren-golden-events cc tokens 215k cap 4.3M wall 0h07m/10.0h cost: known warned - capped - at 2026-12-16T11:06:26+01:00
+2026-12-16 11:07:17 registration written
+2026-12-16 11:07:40 R committed 3d8a4b7c; before D5: M342-darksiren-golden-events cc tokens 259k cap 4.3M wall 0h08m/10.0h cost: known warned - capped - at 2026-12-16T11:07:27+01:00
