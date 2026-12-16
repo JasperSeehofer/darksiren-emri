@@ -8,6 +8,7 @@ from analysis.rank1 import budget as b
 from analysis.rank1 import expected_fisher as ef
 from analysis.rank1 import joint_likelihood as jl
 from analysis.rank1 import misfit as mf
+from analysis.rank1 import misfit_readout as mr
 from darksiren_emri_test.rank1.test_joint_likelihood import _cal, _events
 
 
@@ -100,3 +101,22 @@ def test_fit_par_and_prior_layout() -> None:
     assert F.par(th)["s"] == -0.1 and F.par(th)["kappa"] == 0.0
     assert F.lnpost(th) == pytest.approx(F.lnl(th) - 0.5 * (0.33 / 0.3) ** 2)
     assert F.lnpost(np.array([1.5, -0.1])) == -np.inf
+
+
+def test_registered_word_rules() -> None:
+    """The per-variant reading and the first-match order of the registration."""
+    assert mr.reading(0.72, 0.366, -0.3, True)[0] == "REMOVES"
+    assert mr.reading(0.72, 0.366, -5.0, True)[0] == "PART"
+    assert mr.reading(0.50, 0.366, -2.0, True)[0] == "PART"
+    assert mr.reading(0.40, 0.366, -2.0, True)[0] == "NONE"
+    assert mr.reading(0.72, 0.366, -0.3, False)[0] == "NOT READ"
+    r = {"B1": "REMOVES", "B2": "REMOVES", "B3": "NONE"}
+    assert mr.word(True, r, None, True) == "UNDEFINED"
+    assert mr.word(False, r, None, True) == "MASS LAW"
+    assert mr.word(False, {**r, "B3": "REMOVES"}, None, True) == "POPULATION LAW, EITHER MARGINAL"
+    assert mr.word(False, {**r, "B3": "NOT READ"}, None, True) == "POPULATION LAW, NOT SEPARABLE"
+    assert mr.word(False, {**r, "B1": "NOT READ"}, True, True) == "NOT SEPARATED"
+    assert mr.word(False, {**r, "B1": "NONE"}, False, True) == "DETECTION MODEL"
+    part = {**r, "B1": "PART"}
+    assert mr.word(False, part, True, True) == "POPULATION LAW IN PART; the rest: THE DRAW"
+    assert mr.word(False, part, None, False).endswith("NOT SEPARATED, the draw not tested")

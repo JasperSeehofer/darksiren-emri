@@ -176,3 +176,13 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 2026-12-16 19:15:11 CET end [predictive seed62000] rc=0 wall 9s peak 168492 kB MemAvailable 3145 MB
 2026-12-16 19:16:50 CET end [beside rows seed62000: B1refit, T] rc=0 wall 100s peak 249652 kB MemAvailable 2908 MB
 2026-12-16 19:17:27 CET seed61000 read: B1 PART (h at the upper bound 1.23, P +14.2); H4 logM KS 0.03357 > largest of 32 references 0.03235, z not; registered word path: POPULATION LAW IN PART; the rest: THE DRAW
+2026-12-16 19:17:29 CET start [Tdark seed61000 (not registered)] limit 600s MemAvailable 3180 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed61000 --steps Tdark --out results/misfit_r1_20261216/beside_Tdark_seed61000
+2026-12-16 19:17:58 CET end [Tdark seed61000 (not registered)] rc=0 wall 29s peak 262472 kB MemAvailable 3450 MB
+2026-12-16 19:17:58 CET start [Tdark seed62000 (not registered)] limit 600s MemAvailable 3450 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed62000 --steps Tdark --out results/misfit_r1_20261216/beside_Tdark_seed62000
+2026-12-16 19:18:27 CET end [Tdark seed62000 (not registered)] rc=0 wall 29s peak 262060 kB MemAvailable 3425 MB
+2026-12-16 19:18:37 CET meter: M344-darksiren-misfit-diagnosis cc tokens 920k cap 2.6M wall 0h40m/8.0h cost: known warned - capped - at 2026-12-16T19:18:14+01:00 
+
+## item 4 read-out
+2026-12-16 19:19:32 CET start [read-out] limit 120s MemAvailable 3226 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
+2026-12-16 19:19:33 CET end [read-out] rc=0 wall 1s peak 74644 kB MemAvailable 3289 MB
+2026-12-16 19:20:05 CET start [read-out] limit 120s MemAvailable 3126 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
