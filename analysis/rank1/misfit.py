@@ -17,6 +17,7 @@ usage:
 """
 
 import argparse
+import csv
 import json
 import time
 from collections.abc import Callable
@@ -504,6 +505,39 @@ def dark_map(out: Path) -> Arr:
     return np.array(json.loads((out / "repro.json").read_text())["map"]["theta"])
 
 
+def dark_mask(repo: Path, table: str) -> npt.NDArray[np.bool_]:
+    """Hosts data_simulation drew outside the catalogue (the table's in_catalog column)."""
+    rows = csv.DictReader((repo / b.TABLES[table][0]).open())
+    return np.array([r["in_catalog"] == "False" for r in rows])
+
+
+def dark_only(args: argparse.Namespace, D: jl.Data, law: Law) -> Fit:
+    k = dark_mask(args.repo, args.table)
+    e = D.ev
+    ev = b.Events(e.name, e.Mz[k], e.dL[k], e.sig_dL[k], e.snr[k], e.aeff[k], e.z[k])
+    return Fit(law, D.cal.sel, ev, D.dhat[k])
+
+
+def dark_ks(args: argparse.Namespace, D: jl.Data) -> dict[str, Any]:
+    """The dark hosts against the law they were drawn from times the landed P_det, h = 0.73."""
+    cd = predicted_cdfs(D.cal, landed_law(0.0, Z_CUT, ["h"], "T"))
+    ev = dark_only(args, D, landed_law(0.0, Z_CUT, ["h"], "T")).ev
+    m = np.log10(ev.Mz / (1 + ev.z))
+    q = [0.1, 0.5, 0.9]
+    out: dict[str, Any] = {"n": ev.n, "ks": {"z": ks(ev.z, *cd["A1_z"]), "logM": 0.0}}
+    out["ks"]["logM"] = ks(m, *cd["A2_logM"])
+    out["quantiles_table"] = {
+        "z": np.quantile(ev.z, q).tolist(),
+        "logM": np.quantile(m, q).tolist(),
+    }
+    out["quantiles_model"] = {
+        "z": np.interp(q, cd["A1_z"][1], cd["A1_z"][0]).tolist(),
+        "logM": np.interp(q, cd["A2_logM"][1], cd["A2_logM"][0]).tolist(),
+    }
+    out["lnL_landed_fiducial_full_table"] = jl.lnlike(jl.fid_vec(), D)
+    return out
+
+
 def cmd_table(args: argparse.Namespace) -> int:
     steps = args.steps.split(",")
     R = Runner(args, {"table": args.table, "noise_seed": jl.SEED_NOISE})
@@ -533,6 +567,9 @@ def cmd_table(args: argparse.Namespace) -> int:
             sel = refit_selection(D.ev, zt, b.ppop(zt, 0.0, b._COSMO_FID, H0))
             R.extra["selection_Trefit"] = sel.__dict__
             full_fit(R, "Trefit", Fit(law, sel, D.ev, D.dhat))
+        elif st == "Tdark":  # not registered: row T without the catalogue hosts
+            full_fit(R, "Tdark", dark_only(args, D, landed_law(0.0, Z_CUT, ["h"], "T")))
+            R.chunk("Tdark_ks", lambda: dark_ks(args, D))
         else:
             raise SystemExit(f"unknown step {st}")
     R.done()
@@ -558,11 +595,11 @@ def cmd_selfcheck(args: argparse.Namespace) -> int:
     return 0
 
 
-def predicted_cdfs(cal: ef.Calib) -> dict[str, tuple[Arr, Arr]]:
-    """The landed model's detected distributions of z and log10 M_source at the fiducial."""
+def predicted_cdfs(cal: ef.Calib, law: Law | None = None) -> dict[str, tuple[Arr, Arr]]:
+    """Detected distributions of z and log10 M_source at the fiducial (default: landed model)."""
     par = dict(b.FID)
-    law = landed_law(cal.kappa0, cal.zmax, ["h"])
-    zg, lm = ef.zgrid_pop(cal.zmax), np.linspace(4.0, 7.0, 601)
+    law = law or landed_law(cal.kappa0, cal.zmax, ["h"])
+    zg, lm = ef.zgrid_pop(law.zmax), np.linspace(4.0, 7.0, 601)
     lnmz = np.log(10 ** lm[None, :] * (1 + zg[:, None]))
     pd = cal.sel.pdet(b._COSMO_FID.dL(zg, H0)[:, None] * np.ones_like(lnmz), lnmz)
     r = law.rho(zg[:, None], lm[None, :], par) * pd
