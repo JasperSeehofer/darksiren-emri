@@ -70,3 +70,9 @@ rc=0
 2026-12-16 11:06:51 before R: M342-darksiren-golden-events cc tokens 215k cap 4.3M wall 0h07m/10.0h cost: known warned - capped - at 2026-12-16T11:06:26+01:00
 2026-12-16 11:07:17 registration written
 2026-12-16 11:07:40 R committed 3d8a4b7c; before D5: M342-darksiren-golden-events cc tokens 259k cap 4.3M wall 0h08m/10.0h cost: known warned - capped - at 2026-12-16T11:07:27+01:00
+2026-12-16 11:09:38 D5 committed e38d8bfb; code starts
+2026-12-16 11:10:41 WAIT start (mem 2134 MB, land '')
+2026-12-16 11:11:21 WAIT end (mem 3078 MB)
+2026-12-16 11:11:27 WAIT start (mem 2942 MB, land '')
+2026-12-16 11:11:57 WAIT end (mem 3267 MB)
+2026-12-16 11:12:20 before item 1: M342-darksiren-golden-events cc tokens 396k cap 4.3M wall 0h12m/10.0h cost: known warned - capped - at 2026-12-16T11:11:33+01:00
