@@ -1,0 +1,69 @@
+2026-12-16 10:58:54 CET | 
+
+## item 0 start checks
+2026-12-16 11:00:35 CET meter status output is empty (rc 0): 'M342-darksiren-golden-events	cc	tokens 137k	cap 4.3M	wall 0h01m/10.0h	cost: known	warned -	capped -	at 2026-12-16T11:00:24+01:00'
+2026-12-16 11:00:35 CET $ git merge-base --is-ancestor a2cdfd8a main && git merge-base --is-ancestor a2cdfd8a HEAD && echo ancestor-ok; git rev-parse main HEAD
+ancestor-ok
+a2cdfd8a7fcd185c48e000e1ef630a93857e00e3
+a2cdfd8a7fcd185c48e000e1ef630a93857e00e3
+rc=0
+2026-12-16 11:00:35 CET $ ls $(git rev-parse --git-dir)/MERGE_HEAD $(git rev-parse --git-dir)/rebase-merge $(git rev-parse --git-dir)/rebase-apply
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/MERGE_HEAD': No such file or directory
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/rebase-merge': No such file or directory
+ls: cannot access '/home/ops/Repositories/darksiren-emri/.git/worktrees/M342-darksiren-golden-events/rebase-apply': No such file or directory
+rc=2
+2026-12-16 11:00:35 CET $ git rev-parse HEAD:darksiren_emri; git status --porcelain -- darksiren_emri | wc -l
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+0
+rc=0
+2026-12-16 11:00:35 CET $ md5sum .planning/missions/M192/PREREG*.md docs/derivations/rank1*A3* docs/derivations/rank1*A4* analysis/rank1/{budget,expected_fisher,joint_likelihood}.py results/campaign51_20260728/realistic_20260729/seed6[12]000/prepared_cramer_rao_bounds.csv
+d39098095ebd01544264b78eda6b8680  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md
+e5dc9728fe5c4808d2cc743b95354d79  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A2_20261210.md
+7062868143080e5aa99fc1b998f02bdd  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A3_20261210.md
+1d84224a5a52ad8393bfedacce247e5d  .planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A4_20261211.md
+90dc4200f95f82c8a64b26f302f739c6  .planning/missions/M192/PREREGISTRATION_RANK1.md
+f31971a74cc66db77e3968fea2072c33  docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md
+d697ec7ca767ba588686e5b15afabc5e  docs/derivations/rank1_information_budget_ADDENDUM_A4_20261213.md
+481e38aed81fff4bccfdbd6c0ea557a7  analysis/rank1/budget.py
+4ede6376c0fccfaf884556b072ca2a4d  analysis/rank1/expected_fisher.py
+9bdc63450d1b41d8da3967ad74ad334b  analysis/rank1/joint_likelihood.py
+9a1f2a14384a9281c97ca3be312ddaab  results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv
+0dc925a59a5983afa797e1024fdec42e  results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv
+rc=0
+2026-12-16 11:00:35 CET $ grep -n 'prepared_cramer\|"[0-9a-f]\{32\}"' analysis/rank1/budget.py
+47:        "results/campaign51_20260728/realistic_20260729/seed61000/prepared_cramer_rao_bounds.csv",
+48:        "9a1f2a14384a9281c97ca3be312ddaab",
+51:        "results/campaign51_20260728/realistic_20260729/seed62000/prepared_cramer_rao_bounds.csv",
+52:        "0dc925a59a5983afa797e1024fdec42e",
+rc=0
+2026-12-16 11:00:35 CET $ grep -c '' docs/gates/PHYSICS-GATE-LEDGER.md; grep -n 'APPROVED (author, card m320-r3\|APPROVED (author, card m329-r1' docs/gates/PHYSICS-GATE-LEDGER.md | cut -c1-140
+136
+135:| 2026-12-13 | 945ec985 | presented | APPROVED (author, card m320-r3 Q1, 21:21: "Approve the method") | analysis/rank1/joint_likelihood.
+136:| 2026-12-15 | 8b870cba | presented | APPROVED (author, card m329-r1 Q1, 19:40: "Approve the definition") | analysis/rank1/a4_best_fit_w
+rc=0
+2026-12-16 11:00:35 CET $ ls -a .planning/missions/M342; grep -rn M342 docs .planning/research CHANGELOG.md | head
+.
+..
+CLOCK.txt
+rc=0
+2026-12-16 11:00:35 CET $ /home/ops/Repositories/darksiren-emri/.venv/bin/python -c 'import numpy, scipy, emcee; print(numpy.__version__, scipy.__version__)'
+2.4.3 1.17.1
+rc=0
+2026-12-16 11:00:37 CET $ git -C /home/ops/Repositories/garden show main:wiki/meta/missions/M342-darksiren-golden-events.md | grep -A4 '2026-12-16 10:51'
+- 2026-12-16 10:51 — **ruling** on card `golden-events-start-2026-12-16` (Jasper's answers; filed by 71-feedback-consumer from feedback-20261216T095144Z-266r4i):
+  - **Q:** Three rules, fixed before any number: 1. 20 hosts pin the Hubble constant to 3 % or better. 2. A floating population model widens that by under 30 %. 3. The fit lands within 3 error bars of the true value. Earlier estimates (LSST catalogue) met rules 1 and 2; rule 3 is open. Use these? — **A:** Use these three
+  - **Q:** Should this round also price the telescope time those 20 host galaxies would need, or only measure what they buy in precision? Pricing the time makes the round bigger. — **A:** Information half only
+  - **Q:** Start the golden-events round? The blind-test work keeps first call on the server and on your time; this round fills the gaps. Expected about 3.4 M tokens; it stops at 4.3 M. Skipping starts nothing. — **A:** Start, limit 4.3 M
+- 2026-12-16 10:58 CET (host clock) — overseer. Released for a start by hand on the owner's three answers of 10:51 on the start card, his words: "Use these three", "Information half only", "Start, limit 4.3 M". On start 2: the three thresholds stand as written in scope item R (3 %, R 1.30, within 3 error bars); the 1 % variant was not chosen; the telescope-time costing stays a non-goal. His limit of 4.3 M equals the page cap; going past it needs his word on a card. On start 3 (host gap): no blind-test round is in flight; the pilot check waits on the laptop's test task (the owner answered "Give it the line" at 10:49 and pastes it himself), so it may have to start mid-round; the executor then gets "pause" and, after it, "resume", as this page says. Pre-flight on record: the route check is fine (class research to Opus, verifier Opus, effort medium); the class calibration reads 0.93 of declared; the weekly meter reads 59 %; dark-siren main is `a2cdfd8a`. Running beside it: Friction fixes 2, the finish of M293 and the fresh read of the answer form (three; this is the fourth, the host maximum). First meter look within ten minutes of the start.
+rc=0
+2026-12-16 11:00:37 CET $ free -m; uptime; systemctl --user list-units --no-legend --plain 'mission-land-*'
+               total        used        free      shared  buff/cache   available
+Mem:            7745        5318         291          39        2593        2427
+Swap:           8191        3135        5056
+ 11:00:37 up 68 days,  1:03,  0 user,  load average: 7.98, 8.79, 7.67
+rc=0
+2026-12-16 11:00:46 WAIT start (mem 2530 MB, land '')
+2026-12-16 11:06:26 WAIT end (mem 3057 MB)
+2026-12-16 11:06:26 rank1 suite start (limit 600 s), mem 3062
+2026-12-16 11:06:39 rank1 suite end rc=0 ============================= 55 passed in 10.46s ============================== 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.61 	Maximum resident set size (kbytes): 173560 
+2026-12-16 11:06:51 item 0 verdict: all checks pass; thresholds answered 'Use these three' = item R's (0.022, 1.30, 3); telescope 'Information half only'; start 'Start, limit 4.3 M'. The first meter read (10:58:54) came back empty; later ones read.
