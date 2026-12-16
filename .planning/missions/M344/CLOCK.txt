@@ -105,3 +105,18 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 
 ## item D6
 2026-12-16 18:43:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 464k cap 2.6M wall 0h04m/8.0h cost: known warned - capped - at 2026-12-16T18:42:23+01:00 
+2026-12-16 18:45:35 CET wait: MemAvailable 2582 MB, land: 
+2026-12-16 18:48:15 CET wait over: MemAvailable 3224 MB
+2026-12-16 18:48:15 CET start [test_misfit] limit 300s MemAvailable 3224 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov --durations=3
+2026-12-16 18:48:23 CET end [test_misfit] rc=1 wall 8s peak 626212 kB MemAvailable 3158 MB
+2026-12-16 18:48:55 CET wait: MemAvailable 2599 MB, land: 
+2026-12-16 18:50:35 CET wait over: MemAvailable 3075 MB
+2026-12-16 18:50:35 CET start [test_misfit] limit 300s MemAvailable 3074 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov
+2026-12-16 18:50:43 CET end [test_misfit] rc=1 wall 8s peak 441200 kB MemAvailable 2974 MB
+2026-12-16 18:51:04 CET wait: MemAvailable 2671 MB, land: 
+2026-12-16 18:53:54 CET wait over: MemAvailable 3451 MB
+2026-12-16 18:53:54 CET start [test_misfit] limit 300s MemAvailable 3451 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m pytest darksiren_emri_test/rank1/test_misfit.py -q -p no:cacheprovider --no-cov
+2026-12-16 18:54:05 CET end [test_misfit] rc=0 wall 11s peak 439564 kB MemAvailable 3226 MB
+
+## items 2-3 code
+2026-12-16 18:54:11 CET meter: M344-darksiren-misfit-diagnosis cc tokens 700k cap 2.6M wall 0h15m/8.0h cost: known warned - capped - at 2026-12-16T18:53:54+01:00 
