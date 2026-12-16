@@ -403,3 +403,14 @@ Every number is provisional until the owner approves D5 (`docs/derivations/rank1
 **Rank 3, amendment A1 (written by M344, 2026-12-16):** `.planning/missions/M342/PREREGISTRATION_RANK3_AMENDMENT_A1_20261216.md` — md5 `270524de9baa33cc6ec753e86a7fa51c`. The owner's answer of 2026-12-16 15:25:40, "Within ± 10 s.d. of the fit": with golden hosts, the registered grid check is asked around the fit. M342's calibration word stays "undefined"; later rounds with golden hosts get a defined word. Parent unchanged (md5 `e27fe6e19fa898806fbc3ca052d141a7`).
 
 **Misfit diagnosis, round 1 (M344, registered 2026-12-16):** `.planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md` — md5 `8014d37f02bc98e2e2088800a49d9697` — commit `ded4ea44`, before any number of the round. Four candidate causes of the dark-event misfit (mass law, redshift law, detection model, the simulation's draw), one separating computation each. Every number provisional until the derivation addendum D6 is approved (C-10).
+
+## Active experiment: misfit diagnosis, round 1 (mission M344, 2026-12-16)
+
+Every number is provisional until the owner approves D6 (`docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md`, card `m344-r1`) and mock-internal. Registration: `.planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md`. Read-out: `results/misfit_r1_20261216/MISFIT_READOUT.md`.
+
+- **Registered word: POPULATION LAW IN PART; the rest: THE DRAW — on both tables. Do not read it as the cause.** The round tested `Model1CrossCheck.emri_distribution`; the frozen tables were drawn by `dark_siren_injection.draw_mixture_hosts` (commit `03cfe80`). This was found in the start checks and written into the registration before any number.
+- **Reproduction:** the dark fit on seed61000 gives h 0.3658 ± 0.0358 again; the control holds.
+- **Variants:** with the whole tabulated law, its mass law or its redshift law, h runs past the truth to the prior bound 1.23 on both tables.
+- **Predictive checks:** redshift, source mass and the detection model are each outside all 32 model-drawn sets. Source mass is the worst (KS 0.31 against 0.037).
+- **Candidate, not registered:** with the law the tables were drawn from in the likelihood, h still runs to the bound, and the fitted detection predicts sources lighter than the table holds. That points to the detection model.
+- **Open:** a round that uses the production detection probability (C-25 pool) and the `draw_mixture_hosts` law (a [RULE] for the owner).

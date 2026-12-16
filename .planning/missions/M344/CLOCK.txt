@@ -186,3 +186,6 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 2026-12-16 19:19:32 CET start [read-out] limit 120s MemAvailable 3226 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
 2026-12-16 19:19:33 CET end [read-out] rc=0 wall 1s peak 74644 kB MemAvailable 3289 MB
 2026-12-16 19:20:05 CET start [read-out] limit 120s MemAvailable 3126 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit_readout --out results/misfit_r1_20261216
+2026-12-16 19:20:31 CET meter: M344-darksiren-misfit-diagnosis cc tokens 1.12M cap 2.6M wall 0h42m/8.0h cost: known warned - capped - at 2026-12-16T19:20:19+01:00 
+
+## item N close
