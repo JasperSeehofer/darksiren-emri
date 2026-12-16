@@ -1,0 +1,60 @@
+{
+  "git_commit": "7c0b2d05a5a3838a81eceefeea2b91cde861c09a",
+  "timestamp": "2026-12-16T17:55:17.023219+00:00",
+  "argv": [
+    "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/misfit.py",
+    "table",
+    "--table",
+    "seed61000",
+    "--steps",
+    "repro,c0,tab",
+    "--out",
+    "results/misfit_r1_20261216/control_seed61000"
+  ],
+  "inputs": {
+    "seed61000": "9a1f2a14384a9281c97ca3be312ddaab",
+    "seed62000": "0dc925a59a5983afa797e1024fdec42e"
+  },
+  "registration": ".planning/missions/M192/PREREGISTRATION_RANK1_AMENDMENT_A1_20261210.md",
+  "module_files": {
+    "expected_fisher": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/expected_fisher.py",
+    "budget": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/budget.py"
+  },
+  "python": "/home/ops/Repositories/darksiren-emri/.venv/bin/python",
+  "registration_M344": ".planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md",
+  "derivation_D6": "docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md",
+  "module_files_misfit": "/home/ops/Repositories/darksiren-emri-wt/M344-darksiren-misfit-diagnosis/analysis/rank1/misfit.py",
+  "steps": {
+    "h": 0.002,
+    "kappa": 0.02,
+    "s": 0.02,
+    "a": 0.02,
+    "sig_rel": 0.02,
+    "Om": 0.005
+  },
+  "args": {
+    "cmd": "table",
+    "out": "results/misfit_r1_20261216/control_seed61000",
+    "repo": ".",
+    "table": "seed61000",
+    "steps": "repro,c0,tab",
+    "variant": "B1",
+    "sets": "0,1,2,3,4,5,6,7",
+    "seeds": "193000-193015"
+  },
+  "table": "seed61000",
+  "noise_seed": 192000,
+  "kappa0": -1.45,
+  "selection": {
+    "c0": 1.3628659906135125,
+    "c1": -0.10281501794987857,
+    "c2": -1.3073535959675706,
+    "sig": 0.46406625578419924,
+    "mass_dependent": true
+  },
+  "zmax": 3.0,
+  "pdet_edge_at_z3_heaviest_Mz": 1.2876814679771168e-16,
+  "n_table": 1590,
+  "ru_maxrss_kb": 259792,
+  "wall_s": 64.86012005805969
+}

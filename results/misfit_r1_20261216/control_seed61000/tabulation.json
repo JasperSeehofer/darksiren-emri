@@ -1,0 +1,8 @@
+{
+  "n": 50,
+  "n_positive": 50,
+  "max_rel": 3.6509429923725634e-08,
+  "zero_where_rejected": true,
+  "ok": true,
+  "wall_s": 0.0004329681396484375
+}

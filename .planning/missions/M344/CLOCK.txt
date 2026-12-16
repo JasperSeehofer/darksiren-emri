@@ -120,3 +120,7 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 
 ## items 2-3 code
 2026-12-16 18:54:11 CET meter: M344-darksiren-misfit-diagnosis cc tokens 700k cap 2.6M wall 0h15m/8.0h cost: known warned - capped - at 2026-12-16T18:53:54+01:00 
+
+## item 2 control and reproduction
+2026-12-16 18:54:11 CET start [control seed61000 noise 192000] limit 600s MemAvailable 3376 MB: /home/ops/Repositories/darksiren-emri/.venv/bin/python -m analysis.rank1.misfit table --table seed61000 --steps repro,c0,tab --out results/misfit_r1_20261216/control_seed61000
+2026-12-16 18:55:17 CET end [control seed61000 noise 192000] rc=0 wall 66s peak 259792 kB MemAvailable 2878 MB
