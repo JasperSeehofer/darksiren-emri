@@ -85,6 +85,7 @@ seed61000" missed for seed62000, where the starts differ and s hits its bound.
 
 - 77 chunks, longest 437 s, none killed, none re-run, peak 308 MB. First start 11:14, last end 13:21:
   2 h 07 min elapsed, against the 4 h stop.
+  - Correction 2026-12-16 14:34 CET (overseer, finding W4 of the fresh read): the peak was 418 MB (418456 kB, the `local_grid` chunk, `CLOCK.txt:318`), not 308 MB. 308 MB is the highest of the other 76 chunks. The fresh read gives the memory limit as 1536 MB; no rule was touched and no number of the result depends on it.
 - The overseer paused new chunks from 12:57 to 13:05 and from 13:14 to 13:20. No running chunk was killed, as asked.
 - Every command, start time, seed, limit, wait and MemAvailable is in `CLOCK.txt`. No command was refused.
 - One slip of mine: a read-only shell command hung on an empty `cat`; I stopped it. It touched no chunk.
