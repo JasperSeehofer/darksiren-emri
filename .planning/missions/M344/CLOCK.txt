@@ -98,3 +98,10 @@ darksiren_emri_test/rank1/test_joint_likelihood.py ........              [100%]
 ## item 1 amendment
 2026-12-16 18:41:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 344k cap 2.6M wall 0h02m/8.0h cost: known warned - capped - at 2026-12-16T18:40:20+01:00 
 2026-12-16 18:41:21 CET amendment A1 md5 270524de9baa33cc6ec753e86a7fa51c
+
+## item R registration
+2026-12-16 18:42:48 CET meter: M344-darksiren-misfit-diagnosis cc tokens 464k cap 2.6M wall 0h04m/8.0h cost: known warned - capped - at 2026-12-16T18:42:23+01:00 
+2026-12-16 18:42:55 CET registration committed ded4ea44 md5 8014d37f02bc98e2e2088800a49d9697
+
+## item D6
+2026-12-16 18:43:21 CET meter: M344-darksiren-misfit-diagnosis cc tokens 464k cap 2.6M wall 0h04m/8.0h cost: known warned - capped - at 2026-12-16T18:42:23+01:00 

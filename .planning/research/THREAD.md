@@ -401,3 +401,5 @@ Every number is provisional until the owner approves D5 (`docs/derivations/rank1
 - **Open:** whether the grid check should be asked where the posterior has weight (a [RULE] for the owner).
 
 **Rank 3, amendment A1 (written by M344, 2026-12-16):** `.planning/missions/M342/PREREGISTRATION_RANK3_AMENDMENT_A1_20261216.md` — md5 `270524de9baa33cc6ec753e86a7fa51c`. The owner's answer of 2026-12-16 15:25:40, "Within ± 10 s.d. of the fit": with golden hosts, the registered grid check is asked around the fit. M342's calibration word stays "undefined"; later rounds with golden hosts get a defined word. Parent unchanged (md5 `e27fe6e19fa898806fbc3ca052d141a7`).
+
+**Misfit diagnosis, round 1 (M344, registered 2026-12-16):** `.planning/missions/M344/PREREGISTRATION_MISFIT_20261216.md` — md5 `8014d37f02bc98e2e2088800a49d9697` — commit `ded4ea44`, before any number of the round. Four candidate causes of the dark-event misfit (mass law, redshift law, detection model, the simulation's draw), one separating computation each. Every number provisional until the derivation addendum D6 is approved (C-10).
