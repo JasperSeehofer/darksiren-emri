@@ -1,0 +1,21 @@
+{
+ "v": "figures/1",
+ "level": "compose",
+ "blocks": [
+  {
+   "kind": "takeaway",
+   "title": "The check skips one frozen file until the blind test is opened",
+   "lede": "The other 230 files are still checked. The frozen code stays exactly as it is."
+  },
+  {
+   "kind": "step.strip",
+   "title": "From the failing check to the format fix",
+   "steps": [
+    { "n": 1, "text": "The check on GitHub fails on one frozen file", "who": "agent", "state": "now" },
+    { "n": 2, "text": "The check leaves that file out", "who": "you", "gate": "Your Land tap on this card", "state": "next" },
+    { "n": 3, "text": "The blind test is opened", "who": "you", "gate": "Until here the frozen code may not change", "state": "next" },
+    { "n": 4, "text": "The format fix lands and the exclusion goes", "who": "you", "state": "next" }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "m355-r1",
+ "title": "Dark siren: stop the format mails without touching the frozen code",
+ "date": "2026-12-17",
+ "mission": "M355-darksiren-check-exclusion",
+ "status": "open",
+ "summary": "The GitHub check fails on one frozen file that is not in the house format. With this change it leaves that file out until the blind test is opened. No frozen code is touched. Your approval of the misfit method goes to main too. One older test hangs now and then and can still cause a mail.",
+ "questions": [
+  {
+   "text": "Land the change to the GitHub check?",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing changes. The failure mails continue."
+    },
+    {
+     "label": "Land",
+     "consequence": "The check on GitHub leaves the one file out from the next push on. Your approval of the misfit method is on main."
+    }
+   ]
+  }
+ ],
+ "suggested": [["Not yet", "Land"]],
+ "kind": ["merge"],
+ "yes": ["Land"],
+ "figures": "figures.json"
+}

@@ -7,3 +7,7 @@ ruff 0.15.5
 commit
       - name: Ruff format check
         run: uv run ruff format --check darksiren_emri/ darksiren_emri_test/
+BEFORE REPORT
+Thu Dec 17 10:11:25 PM CET 2026 | M355-darksiren-check-exclusion cc tokens 117k cap 0.8M wall 0h01m/2.0h cost: known warned - capped - at 2026-12-17T22:10:58+01:00
+git rev-parse HEAD:darksiren_emri: 71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+Thu Dec 17 10:13:49 PM CET 2026 | last commit blocked by a leftover index.lock of 22:10:59, not removed; see REPORT-R1.md
