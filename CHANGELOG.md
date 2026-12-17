@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (GitHub format check, mission M355, 2026-12-17)
+- **`.github/workflows/ci.yml`**, step "Ruff format check": leaves out
+  `darksiren_emri/bayesian_inference/bayesian_statistics.py` until the format fix has landed after
+  the unseal. The frozen code does not change (C-26).
+
 ### Added (Rank-1 round 2: the expected Fisher, mission M316, 2026-12-10)
 - **`analysis/rank1/expected_fisher.py`** and **`expected_fisher_readout.py`** (new; import
   `budget.py` unchanged; nothing under `darksiren_emri/` changes): expected Fisher on model-drawn
