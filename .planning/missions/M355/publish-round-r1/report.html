@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dark siren: stop the format mails without touching the frozen code</title><style>
+  :root{
+    --paper:#f7f4ec;
+    --ink:#1e2a1f;
+    --ink-muted:#5b6b5c;
+    --accent:#3d6e4f;
+    --accent-soft:rgba(61,110,79,.10);
+    --rule:rgba(30,42,31,.20);
+    --warn:#8a5a1e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.5;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:760px;margin:0 auto;padding:28px 20px 80px;}
+  header.masthead{padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:22px;}
+  header.masthead .eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);}
+  header.masthead h1{font-size:24px;margin:6px 0 4px;font-weight:normal;}
+  header.masthead .sub{color:var(--ink-muted);font-size:15px;}
+  h2{
+    font-size:20px;font-weight:normal;margin:0 0 12px;
+    padding-top:26px;border-top:1px solid var(--rule);
+  }
+  section:first-of-type h2{border-top:none;padding-top:0;}
+  h3{font-size:16.5px;font-weight:bold;margin:18px 0 6px;}
+  p{margin:8px 0;}
+  .muted{color:var(--ink-muted);}
+  .small{font-size:14px;}
+  a{color:var(--accent);}
+  ul,ol{padding-left:22px;margin:8px 0;}
+  li{margin:4px 0;}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;}
+  th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top;}
+  th{color:var(--ink-muted);font-weight:normal;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+  code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:.86em;background:var(--accent-soft);padding:1px 4px;border-radius:2px;word-break:break-word;}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-muted);}
+  @media (max-width:420px){
+    body{font-size:16px;}
+    header.masthead h1{font-size:21px;}
+    main{padding:20px 14px 60px;}
+    table{font-size:12.5px;}
+  }
+</style><style>table{border-collapse:collapse;width:100%;font-size:.9em} td,th{border:1px solid rgba(0,0,0,.2);padding:.3em .5em;text-align:left;vertical-align:top} pre{overflow:auto;padding:.6em;background:rgba(0,0,0,.05)} main{padding:1rem}</style></head><body><main><section id="report-r1"><h1>Mission report</h1><h1>M355 R1 report: dark siren check exclusion</h1>
+<h2>Budget</h2>
+<table><thead><tr><th>reading</th><th>meter</th></tr></thead><tbody><tr><td>start, Thu Dec 17 10:09:47 PM CET 2026</td><td>empty output (no state yet)</td></tr><tr><td>before this report, Thu Dec 17 10:11:25 PM CET 2026</td><td>M355-darksiren-check-exclusion cc tokens 117k cap 0.8M wall 0h01m/2.0h cost: known warned - capped - at 2026-12-17T22:10:58+01:00</td></tr></tbody></table>
+<p>Asked 0.5 M, cap 0.8 M, wall 2 h.</p>
+<p><strong>Finished. The format step passes with the exclusion, the approval row is on the branch, and the frozen code is untouched.</strong> For the overseer: the later landing of the format round <strong>will conflict in two files, the ledger included</strong>. The page expected the ledger to merge cleanly. Keeping both sides resolves each (§ Scope 4).</p>
+<p><strong>The last commit is blocked.</strong> The changes of scopes 1 to 3 are committed (<code>17f8ee61</code>). This report, the staged card and the last lines of CLOCK.txt are complete on disk but not committed: git finds a leftover lock, <code>/home/ops/Repositories/darksiren-emri/.git/worktrees/M355-darksiren-check-exclusion/index.lock</code> (0 bytes, 22:10:59). At 22:13:37 it was unchanged, and no git process was running. It appeared while this round&#x27;s card pre-flight ran; what left it is not known. It was not removed, because this session&#x27;s rules forbid editing files under that checkout. To finish, from the worktree root:</p>
+<pre><code>rm /home/ops/Repositories/darksiren-emri/.git/worktrees/M355-darksiren-check-exclusion/index.lock
+git add -f .planning/missions/M355 &amp;&amp; git commit -m &quot;M355 R1: 4 and 5, card staged, REPORT-R1&quot;</code></pre>
+<h2>Scope 1: the approval row</h2>
+<p><code>git diff main --numstat -- docs/gates/PHYSICS-GATE-LEDGER.md</code> → <code>1 0</code>. <code>cmp</code> of the two added lines: identical. Nothing else was taken from <code>036e45e5</code>.</p>
+<p>On this branch:</p>
+<pre><code>+| 2026-12-16 | 1cf0dabf | presented | APPROVED (author, card m344-r1 Q1, 20:58: &quot;Approve the method&quot;) | analysis/rank1/misfit.py; analysis/rank1/misfit_readout.py (no physics-trigger file; nothing under darksiren_emri/ changes — R24/C-26) | Supersedes the PENDING-AUTHOR row of 2026-12-16 for M344 (D6, docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md); booked 2026-12-17 by mission M351 on its mission branch. Covers D6 and the M344 files computed under it as filed (results/misfit_r1_20261216/); those files are not edited and their own text still says provisional. Not covered: the cause of the misfit (stays open), the detection-model lead, any change of population law, anything the card did not ask, any vault row. Rows above not edited. |</code></pre>
+<p>In <code>036e45e5</code>:</p>
+<pre><code>+| 2026-12-16 | 1cf0dabf | presented | APPROVED (author, card m344-r1 Q1, 20:58: &quot;Approve the method&quot;) | analysis/rank1/misfit.py; analysis/rank1/misfit_readout.py (no physics-trigger file; nothing under darksiren_emri/ changes — R24/C-26) | Supersedes the PENDING-AUTHOR row of 2026-12-16 for M344 (D6, docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md); booked 2026-12-17 by mission M351 on its mission branch. Covers D6 and the M344 files computed under it as filed (results/misfit_r1_20261216/); those files are not edited and their own text still says provisional. Not covered: the cause of the misfit (stays open), the detection-model lead, any change of population law, anything the card did not ask, any vault row. Rows above not edited. |</code></pre>
+<h2>Scope 2: the one step of the check</h2>
+<pre><code>diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 310666bd..2749af83 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -25,8 +25,11 @@ jobs:
+       - name: Ruff lint
+         run: uv run ruff check darksiren_emri/ darksiren_emri_test/
+ 
++      # Leaves out darksiren_emri/bayesian_inference/bayesian_statistics.py: it is not in the house
++      # format, and the code under darksiren_emri/ is frozen until the blind test is opened (C-26).
++      # Remove the --exclude when the format fix has landed after the unseal.
+       - name: Ruff format check
+-        run: uv run ruff format --check darksiren_emri/ darksiren_emri_test/
++        run: uv run ruff format --check --exclude darksiren_emri/bayesian_inference/bayesian_statistics.py darksiren_emri/ darksiren_emri_test/
+ 
+       - name: mypy
+         run: uv run mypy darksiren_emri/ darksiren_emri_test/</code></pre>
+<p>Run with the main checkout&#x27;s <code>.venv/bin/ruff</code>, from the worktree root:</p>
+<pre><code>ruff 0.15.5
+OLD  ruff format --check darksiren_emri/ darksiren_emri_test/
+Would reformat: darksiren_emri/bayesian_inference/bayesian_statistics.py
+1 file would be reformatted, 230 files already formatted
+exit 1
+NEW  ruff format --check --exclude darksiren_emri/bayesian_inference/bayesian_statistics.py darksiren_emri/ darksiren_emri_test/
+230 files already formatted
+exit 0
+yaml.safe_load(.github/workflows/ci.yml)   exit 0</code></pre>
+<h2>Scope 3: what the repository&#x27;s rules ask for</h2>
+<ul><li><strong>The freeze rule asks for nothing.</strong> C-26: &quot;<code>darksiren_emri/</code> tree <code>71acb98b…</code>, dirty count 0; strict HEAD == H_code; no code change before T-1&quot;. The erratum it points to, E-4: &quot;No code change under <code>darksiren_emri/</code> before the unseal row (R24)&quot;; for code outside the folder it pins only the draw script, the sealed submit and the reader. So there is no CONVENTIONS, THREAD or further ledger row.</li><li><strong>The commit gate asks for a CHANGELOG entry.</strong> <code>CLAUDE.md</code> makes <code>/pre-commit-docs</code> mandatory, and it says: &quot;Every commit should have a changelog entry unless it is trivially small (typo fix, comment-only change)&quot;. This change alters what the check does, so one entry was added (<code>5 0</code>).</li><li>The same table asks for <code>/check</code> (with the test suite) before a commit. Not run: the page forbids the suite and the type check here.</li></ul>
+<h2>Scope 4: the trial merge with the format round</h2>
+<p><code>git merge-tree --write-tree HEAD mission/M351-darksiren-format-one-file</code> (at <code>6ae4ddcd</code>) → <strong>exit 1, two conflicts</strong>. No checkout was touched.</p>
+<table><thead><tr><th>file</th><th>result</th><th>what to do at that landing</th></tr></thead><tbody><tr><td><code>docs/gates/PHYSICS-GATE-LEDGER.md</code></td><td><strong>CONFLICT</strong></td><td>keep both sides</td></tr><tr><td><code>CHANGELOG.md</code></td><td><strong>CONFLICT</strong></td><td>keep both sides: both rounds add an entry at the same place</td></tr><tr><td><code>darksiren_emri/bayesian_inference/bayesian_statistics.py</code></td><td>clean</td><td>folder becomes <code>b72d7483…</code>, the format round&#x27;s recorded hash</td></tr><tr><td><code>.planning/research/CONVENTIONS.md</code>, <code>.planning/research/THREAD.md</code></td><td>clean</td><td>nothing</td></tr><tr><td><code>docs/FREEZE_REFORMAT_20261217.md</code>, <code>.planning/missions/M351/</code> (11 files)</td><td>clean, new files</td><td>nothing</td></tr><tr><td><code>.github/workflows/ci.yml</code></td><td>not touched by that round</td><td>the exclusion stays until it is taken out</td></tr></tbody></table>
+<p><strong>Why the ledger conflicts.</strong> Both branches add the same approval row, and the format round then adds its own row directly below. Git sees two different additions at one place. The conflict block holds only that second row, with an empty side on ours. It comes from scope 1 itself: the same trial from <code>9b463673</code>, before the CHANGELOG entry, conflicts in the ledger too. Avoiding it would mean merging <code>036e45e5</code> itself, which brings that mission&#x27;s clock file; the page rules this out. Tested: <code>git merge-file --union</code> on the ledger gives exactly the format branch&#x27;s version, so no row is doubled. On the CHANGELOG it gives both entries. This holds for today&#x27;s main. Rows that land in between will widen the conflict.</p>
+<h2>Scope 5: the fingerprint</h2>
+<pre><code>start  71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+end    71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d</code></pre>
+<p><code>git diff main --stat</code>, with the mission folder left out:</p>
+<pre><code> .github/workflows/ci.yml          | 5 ++++-
+ CHANGELOG.md                      | 5 +++++
+ docs/gates/PHYSICS-GATE-LEDGER.md | 1 +
+ 3 files changed, 10 insertions(+), 1 deletion(-)</code></pre>
+<p>No path under <code>darksiren_emri/</code>. Removed lines: ledger 0, CHANGELOG 0; THREAD and CONVENTIONS not changed.</p>
+<h2>Card pre-flight</h2>
+<p>Card <code>m355-r1</code>, staged in <code>publish-round-r1/</code>, not published. Run on a temp copy of the live index, since removed.</p>
+<pre><code>publish-preview.sh … --live-repo &lt;temp&gt; --no-check
+  SKIPPED (--no-check): reachability not verified      exit 0
+previews-lint.mjs &lt;temp&gt;/app/public/previews/index.json
+  no line names m355-r1; notes on older cards only     exit 0
+71-card-size.sh check entry.json
+  m355-r1	228                                          exit 0</code></pre>
+<p>The summary has 57 words (limit 60).</p>
+<h2>Least certain</h2>
+<ol><li>The CHANGELOG entry. The freeze rule does not ask for it; the commit gate does. Without it, that landing has one conflict instead of two.</li><li>The new command was run here, not on GitHub. The first run after the landing is the real proof.</li></ol>
+<h2>Left out</h2>
+<ul><li>The hanging test (<code>test_run_cell_venue_grain_dispatch_and_equality</code>) is untouched and can still cause a failure mail.</li><li>No test suite, no mypy, no push, no landing, no cluster command, nothing sealed opened.</li><li>The start message asked for subagents; the mission page forbids helpers, so none was used.</li><li>Refused commands: none.</li></ul></section><hr><section id="verify-r1"><h1>Independent verification</h1><p>Verdict: PASS</p>
+<p>Checked at <code>17f8ee61</code> against main <code>9a7fde5b</code>. All five scope items are done. Two things need the overseer: the last commit is still owed (finding 6), and the format round will conflict in the ledger when it lands (finding 4).</p>
+<h2>Findings</h2>
+<ol><li>Scope 1, approval row: DONE. docs/gates/PHYSICS-GATE-LEDGER.md:140. Numstat against main is <code>1 0</code>, and the added line is identical to the one in <code>036e45e5</code> (diff empty). That commit&#x27;s clock file was not taken.</li><li>Scope 2, the check: DONE. .github/workflows/ci.yml:28-32. Only the step &quot;Ruff format check&quot; changes: its run line and a 3-line comment naming the file, the reason and the removal. The YAML parses. With ruff 0.15.5 the old command exits 1 and names only <code>bayesian_statistics.py</code>; the new one exits 0 (12 of 12 repeats, each without cache). <code>ruff check --show-files</code> with and without the exclusion differs by exactly that file. The other 230 files also pass when checked one by one.</li></ol>
+<p>Note: ruff&#x27;s summary count sometimes read 228 instead of 230 here, for the old command too. Exit codes never varied, and a single-threaded run says 230. The cause was not traced; it looks like the tool&#x27;s own count, not this change.</p>
+<ol><li>Scope 3, the repository&#x27;s rules: DONE. .planning/research/CONVENTIONS.md:63 (C-26) restricts only <code>darksiren_emri/</code> and asks for no record row. CHANGELOG.md:10-13 is asked for by .claude/skills/pre-commit-docs/SKILL.md:28. It is append-only (<code>5 0</code>). THREAD.md and CONVENTIONS.md are unchanged.</li><li>Scope 4, trial merge: DONE as a report; the page&#x27;s expectation of a clean ledger merge is NOT met. Re-run against <code>6ae4ddcd</code>: exit 1, conflicts in docs/gates/PHYSICS-GATE-LEDGER.md and CHANGELOG.md, as REPORT-R1.md says. The ledger also conflicts from <code>9b463673</code>, before the CHANGELOG entry, so it follows from the page&#x27;s own scope 1. The fix is to keep both sides: a union merge of the ledger equals the format branch&#x27;s version exactly, and the CHANGELOG union keeps both entries. The merged frozen folder would be <code>b72d7483</code>.</li><li>Scope 5, fingerprint: DONE. <code>main:darksiren_emri</code> and <code>HEAD:darksiren_emri</code> are both <code>71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d</code>. No path under <code>darksiren_emri/</code>, <code>deploy/</code> or <code>cluster/</code> differs, and no registration-type file.</li><li>OPEN, does not change the verdict: .planning/missions/M355/REPORT-R1.md:1, publish-round-r1/entry.json:1, publish-round-r1/figures.json:1 and the last 4 lines of CLOCK.txt are on disk but not committed. REPORT-R1.md discloses this. The cause is a 0-byte <code>index.lock</code> of 22:10:59 in this worktree&#x27;s git folder. It was still there at 22:24 and no process had it open (<code>fuser</code>). I did not remove it. Before landing, the overseer removes it and commits the mission folder with <code>git add -f .planning/missions/M355</code>; otherwise the report and card are not on main. That commit touches only <code>.planning/</code>.</li><li>Card: DONE. publish-round-r1/entry.json:2. Id, mission, status, chip order, <code>kind</code> and <code>yes</code> match the page; there is no <code>recommend</code>; the strip has 4 steps. The visible text has no internal ids or file names. Pre-flight re-run on a temporary copy: publish 0, lint 0 with no line about this card, size check 0 (228). The card is not in the live index.</li></ol>
+<p>Not run: the test suite and mypy (the page forbids both), and the check on GitHub itself, whose first run after the landing is the real proof.</p>
+<h2>Known traps</h2>
+<ul><li>A-076: no. The trap was not hit: nothing under <code>darksiren_emri/</code> changed (same fingerprint), nothing was landed or pushed, and the card leaves landing to the owner&#x27;s tap.</li></ul></section><hr></main></body></html>
