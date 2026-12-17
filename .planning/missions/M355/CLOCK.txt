@@ -1,0 +1,9 @@
+Thu Dec 17 10:09:47 PM CET 2026 | 
+START CHECK
+git status --short: []
+9a7fde5b merge(M344-darksiren-misfit-diagnosis): land mission/M344-darksiren-misfit-diagnosis — fresh-context PASS (VERIFY-R1.md)
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+ruff 0.15.5
+commit
+      - name: Ruff format check
+        run: uv run ruff format --check darksiren_emri/ darksiren_emri_test/
