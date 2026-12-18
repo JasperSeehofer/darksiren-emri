@@ -1,0 +1,21 @@
+{
+ "v": "figures/1",
+ "level": "compose",
+ "blocks": [
+  {
+   "kind": "takeaway",
+   "title": "The last digit no longer decides whether the test passes",
+   "lede": "The test passes with this computer's processor and when a smaller one is imitated. Its stored results are unchanged."
+  },
+  {
+   "kind": "step.strip",
+   "title": "From the failing check to the landing",
+   "steps": [
+    { "n": 1, "text": "One test insisted on the very last digit, which depends on the processor", "who": "agent", "state": "done" },
+    { "n": 2, "text": "The test allows a tiny difference, as you ruled", "who": "agent", "state": "done" },
+    { "n": 3, "text": "The change goes to main", "who": "you", "gate": "Your Land tap on this card", "state": "now" },
+    { "n": 4, "text": "The check on GitHub runs again and shows whether it is green", "who": "agent", "state": "next" }
+   ]
+  }
+ ]
+}
