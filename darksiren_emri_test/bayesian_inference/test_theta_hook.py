@@ -86,11 +86,15 @@ def _batch_call(kw: dict[str, Any], hosts: list[dict[str, float]], **extra: Any)
 
 @pytest.mark.parametrize("case_id", sorted(_PRECHANGE_PINS.keys()))
 def test_default_path_pins_prechange_values(case_id: str) -> None:
-    """The default (no-θ) scalar kernel reproduces pre-hook values bit-for-bit."""
+    """The default (no-θ) scalar kernel reproduces pre-hook values.
+
+    Relative tolerance 1e-9, not ``==``: the last digit depends on which
+    instruction set numpy dispatches to (AVX-512 or smaller).
+    """
     _install_worker_globals()
     kw = _case_grid()[case_id]
     got = bs.single_host_likelihood(**kw)
-    assert got == _PRECHANGE_PINS[case_id]
+    np.testing.assert_allclose(got, _PRECHANGE_PINS[case_id], rtol=1e-9, atol=0.0)
 
 
 @pytest.mark.parametrize("case_id", sorted(_PRECHANGE_PINS.keys()))
