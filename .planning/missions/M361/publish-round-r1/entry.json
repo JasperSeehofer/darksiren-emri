@@ -1,0 +1,32 @@
+{
+ "id": "m361-r1",
+ "title": "Dark siren: the failing test is too exact for GitHub's computers",
+ "date": "2026-12-18",
+ "mission": "M361-darksiren-failing-test",
+ "status": "open",
+ "summary": "One test compares a stored result to the very last digit. That digit depends on the processor. The test passes here, but fails when this computer imitates a smaller processor. That is very likely GitHub's failure; its log needs your login. The code is not at fault. Every repair loosens the test or changes its stored result, so you decide.",
+ "questions": [
+  {
+   "text": "How should the test treat a difference in the last digit?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Leave it for now",
+     "consequence": "Nothing changes. The failure mails continue."
+    },
+    {
+     "label": "Allow a tiny difference",
+     "consequence": "A small round lets the test accept a difference of one part in a billion, as its sister test already does. You get a Land card."
+    },
+    {
+     "label": "Accept both known results",
+     "consequence": "A small round stores the second result too. The test stays exact, but a new kind of processor can make it fail again. You get a Land card."
+    }
+   ]
+  }
+ ],
+ "suggested": [["Leave it for now", "Allow a tiny difference", "Accept both known results"]],
+ "kind": ["ruling"],
+ "yes": [""],
+ "figures": "figures.json"
+}

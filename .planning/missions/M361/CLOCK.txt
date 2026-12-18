@@ -20,3 +20,12 @@ markers = [
 63:| C-26 | Physics freeze for T-1 | `darksiren_emri/` tree `71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d`, dirty count 0; strict HEAD == H_code; no code change before T-1 | R24 ruled 2026-10-19 (`ask-20261018-w231446a3b9`); erratum E-4 (ratified, card `m162-r1-t1-governance`) | critical |
 T=/tmp/m361-kCCyk6 run1 Fri Dec 18 10:17:45 AM CET 2026
 run1 interrupted by the executor, stuck in the hanging test Fri Dec 18 10:34:41 AM CET 2026
+tail run Fri Dec 18 11:02:15 AM CET 2026
+avx2 run Fri Dec 18 11:11:37 AM CET 2026
+cause runs Fri Dec 18 11:17:59 AM CET 2026
+fresh env Fri Dec 18 11:38:07 AM CET 2026
+fresh run interrupted, stuck in a sister of the hanging test Fri Dec 18 11:56:12 AM CET 2026
+--- END
+Fri Dec 18 11:56:52 AM CET 2026
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+M361-darksiren-failing-test	cc	tokens 510k	cap 1.5M	wall 1h43m/5.0h	cost: known	warned -	capped -	at 2026-12-18T11:56:06+01:00

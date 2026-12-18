@@ -1,0 +1,20 @@
+{
+ "v": "figures/1",
+ "level": "compose",
+ "blocks": [
+  {
+   "kind": "takeaway",
+   "title": "The last digit depends on the processor, and one test insists on it",
+   "lede": "The test checks that an added option leaves the standard calculation unchanged. Its stored result came from one kind of processor."
+  },
+  {
+   "kind": "step.strip",
+   "title": "From the failing check to your choice",
+   "steps": [
+    { "n": 1, "text": "The check on GitHub fails in its test step", "who": "agent", "state": "done" },
+    { "n": 2, "text": "Here the same test passes, and fails when a smaller processor is imitated", "who": "agent", "state": "done" },
+    { "n": 3, "text": "You choose how exact the test must be", "who": "you", "gate": "Your answer on this card", "state": "now" }
+   ]
+  }
+ ]
+}
