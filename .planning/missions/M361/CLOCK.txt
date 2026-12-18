@@ -1,0 +1,22 @@
+Fri Dec 18 10:13:16 AM CET 2026
+--- START CHECK
+Fri Dec 18 10:13:17 AM CET 2026
+46f0f82a merge(M355-darksiren-check-exclusion): land mission/M355-darksiren-check-exclusion — fresh-context PASS (VERIFY-R1.md)
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+88e2043f67892d8e203f9f921fc282ebadf8c870
+Python 3.13.15
+pytest 9.0.2
+37:      - name: pytest (CPU only)
+38:        run: uv run pytest -m "not gpu and not slow"
+64:        run: uv run pytest -m slow --save-test-plots -v
+[tool.pytest.ini_options]
+testpaths = ["darksiren_emri_test"]
+addopts = "-v --tb=short --cov=darksiren_emri --cov-report=term-missing --cov-report=xml"
+markers = [
+    "gpu: requires CUDA GPU and cupy — skip with '-m not gpu'",
+    "slow: long-running test (>10s)",
+]
+
+63:| C-26 | Physics freeze for T-1 | `darksiren_emri/` tree `71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d`, dirty count 0; strict HEAD == H_code; no code change before T-1 | R24 ruled 2026-10-19 (`ask-20261018-w231446a3b9`); erratum E-4 (ratified, card `m162-r1-t1-governance`) | critical |
+T=/tmp/m361-kCCyk6 run1 Fri Dec 18 10:17:45 AM CET 2026
+run1 interrupted by the executor, stuck in the hanging test Fri Dec 18 10:34:41 AM CET 2026
