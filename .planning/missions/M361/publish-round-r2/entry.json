@@ -1,0 +1,28 @@
+{
+ "id": "m361-r2",
+ "title": "Dark siren: the too exact test now allows a tiny difference",
+ "date": "2026-12-18",
+ "mission": "M361-darksiren-failing-test",
+ "status": "open",
+ "summary": "The test now accepts a difference of one part in a billion, as you ruled. No frozen code is touched. Your earlier tap was refused for another reason: a different test got stuck until the time limit. That now-and-then hang is not repaired. It can refuse this landing too, or cause a mail.",
+ "questions": [
+  {
+   "text": "Land the tolerance in the one test?",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing changes. The failure mails continue."
+    },
+    {
+     "label": "Land",
+     "consequence": "The tolerance goes to main. Whether GitHub's check turns green shows only after that."
+    }
+   ]
+  }
+ ],
+ "suggested": [["Not yet", "Land"]],
+ "kind": ["merge"],
+ "yes": ["Land"],
+ "figures": "figures.json"
+}
