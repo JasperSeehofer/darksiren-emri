@@ -1,18 +1,20 @@
 # What can extreme mass-ratio inspirals teach us, and how much of it is really about the Hubble constant?
 
-*A short note for a colleague to check. The author approved the methods behind it. No outside reader has checked it yet. The work is AI-assisted. In the words of the [README](../../README.md): “This code is AI-assisted and human-verified. The author owns all scientific decisions; every change to physics is gated by a documented verification protocol (dimensional analysis, limiting-case checks, literature references, regression tests).”*
+*A short note for a colleague to check. The author approved the methods; no outside reader has checked it yet. From the [README](../../README.md): “This code is AI-assisted and human-verified. The author owns all scientific decisions”.*
 
 ## What we asked
 
-LISA will see extreme mass-ratio inspirals: a small compact object spiralling into a massive black hole. Such a signal gives a distance and a redshifted mass, but no redshift. The redshift must come from a galaxy catalogue that may hold the host, or from what we assume about the population of sources. So what do these events teach us? The Hubble constant, H₀ = 100 h km/s/Mpc, is one output, and it is tied to the others. The reference forecasts assume catalogues that may not hold the typical host; we quantify what remains.
+LISA will see extreme mass-ratio inspirals: a small compact object spiralling into a massive black hole. Such a signal gives a distance and a redshifted mass, but no redshift. That must come from a galaxy catalogue that may hold the host, or from what we assume about the population of sources. So what do these events teach us? The Hubble constant, H₀ = 100 h km/s/Mpc, is one output, and it is tied to the others. The reference forecasts assume catalogues that may not hold the typical host (for example Laghi et al. 2021); we quantify what remains.
 
-Our question: **how much of the information on h is an assumption about the population?** We compare the error on h with the population held fixed and with it free, inside one simple model.
+Our question: **how much of the information on h is an assumption about the population?** Inside one simple model, we compare the error on h with the population held fixed and with it free. A large ratio means that the small error was bought by assuming the population.
 
 ## The answer
 
-*Read this with the first doubt below: the model does not describe our own simulation well.*
+*The model does not describe our own simulation well: see the first doubt.*
 
-Inside this model, freeing the population widens the error on h by a factor **3.18, with a Monte Carlo error of about 0.28**, for the GLADE+ galaxy catalogue as it is today. This is the model's expected Fisher estimate, the mean over 16 model-drawn sets of 1590 events. A second simulated table gives 3.23. With 128 sets the first table gives 3.08 ± 0.10.
+Inside this model, freeing the population widens the error on h by a factor **3.18, with a Monte Carlo error of about 0.28**, for the GLADE+ galaxy catalogue as it is today. This is the model's expected Fisher estimate, the mean over 16 model-drawn sets of 1590 events, as many as our first simulated table holds. (Its error is scaled back from a larger run; the result file prints one that is too small.) A second table gives 3.23. With 128 sets the two tables give 3.08 ± 0.10 and 3.05 ± 0.15.
+
+The reason is a near-degeneracy: h and the evolution of the event rate with redshift have a correlation of −0.992. The events fix one combination of the two; the prior on the rate does the rest.
 
 | catalogue | error on h, population fixed | error on h, population free | factor | share of the fixed-population information that needs no host |
 |---|---|---|---|---|
@@ -20,36 +22,36 @@ Inside this model, freeing the population widens the error on h by a factor **3.
 | LSST+Euclid photometry | 0.0388 | 0.1192 | 3.08 | 0.989 |
 | pointed spectroscopy of twenty hosts | 0.0022 | 0.0022 | 1.001 | 0.003 |
 
-Three things move it:
+Three things move the factor:
 
-- **The prior on the rate evolution.** For prior widths of 0.125, 0.25, 0.5, 1 and 2 it is 1.31, 1.90, 3.18, 5.08 and 6.68. We chose 0.5 beforehand. The factor crosses 1.30 at a width of 0.122 (0.121 on the second table). That line is one reviewer's judgement of what would matter, not a law.
-- **The number of events.** Scaled to 139 events, the factor is 1.40.
-- **How distance errors grow with distance.** In our draws a more distant source has a larger error. When we cut that tie, the factor falls from 3.08 to 1.000. We do not know why. The answer rests on that scaling.
+- **The prior on the rate evolution.** For prior widths of 0.125, 0.25, 0.5, 1 and 2 it is 1.31, 1.90, 3.18, 5.08 and 6.68. We fixed 0.5 beforehand. It is a choice, so read the result as a curve. It crosses 1.30 at a width of 0.122 (0.121 on the second table). That line is one reviewer's judgement, not a law.
+- **The number of events.** Scaled to 139 events, a published four-year count (Pozzoli et al. 2023), the factor is 1.40.
+- **How distance errors grow with distance.** In our draws a more distant source has a larger error. With the error of a randomly chosen event instead, the factor falls from 3.08 to 1.000. We do not know why, and no file holds the two errors behind that ratio. The answer rests on this scaling.
 
 ![Left: the widening factor against the prior width. Right: where the fits land against the simulated truth.](figure.svg)
 
 ## Why to doubt it
 
-**The model does not describe our own simulation.** Fitted to the simulated events themselves, with the population free, this model gives h = 0.376 ± 0.042. The simulation was made with 0.73. So the model does not describe these events well, we do not know why, and this is a caution on every number here, including the factor above.
+**The model does not describe our own simulation.** Fitted to the simulated events themselves, with the population free, this model gives h = 0.376 ± 0.042 (posterior). The simulation was made with 0.73. So the model does not describe these events well, we do not know why, and this is a caution on every number here, including the factor above.
 
-- On 32 tables drawn from the model itself, the same kind of fit returns 0.730 ± 0.061.
+- On 32 tables drawn from the model itself, the best fits scatter as 0.730 ± 0.061. This scatter is not a posterior width: it is narrower than the forecast error because the truth sits at the centre of the priors in each table.
 - With the population held at its assumed values, the simulated table gives 0.719 ± 0.038. This is partly circular: those values were fitted to the same table with h set to the truth.
-- The table differs from the model far more than model-drawn sets do. The largest gap between the cumulative distributions is 0.309 in source mass, 0.083 in redshift and 0.134 in the detection check. The most extreme model-drawn sets reach 0.037, 0.040 and 0.037.
-- The best fit moves the slope of the black-hole mass function to +0.82, from an assumed −0.43. Its h stays between 0.365 and 0.367 over eight draws of the noise: it is not one unlucky draw.
-- The second table's free fit gave 0.290 in one round and 0.317 in a later one, because its starting points do not agree.
-- We tried the obvious repair: the law from which the simulated hosts were drawn (this test was not registered beforehand, and it neglects one factor). Then h runs to 1.23, the edge of its allowed range.
+- The largest gap between cumulative distributions of table and model is 0.309 in source mass, 0.083 in redshift and 0.134 in loudness at a given mass. The most extreme model-drawn sets reach 0.037, 0.040 and 0.037.
+- The best-fit slope of the black-hole mass function is +0.82; we assumed −0.43. The best-fit h stays between 0.365 and 0.367 over eight draws of the noise.
+- The second table's free fit gave 0.290 with the full likelihood and 0.317 without the catalogue. Its starting points do not agree, and in the later fit the mass slope sits at a bound.
+- Putting in the law from which the simulated hosts were drawn does not help: h runs to 1.23, the edge of its range. (This test was not registered beforehand and neglects one factor.)
 
-The cause is open. The simulation holds fewer very loud events than our fitted detection model allows. That is a lead, not a finding.
+The cause is open. The simulation holds fewer very loud events than our detection model allows: a lead, not a finding.
 
-**Two estimates of the same matrix disagree.** The factor uses the outer product of the scores. The curvature of the likelihood should give the same matrix, with the factors within 0.10 of each other as a fraction. With 16 sets the curvature gave 2.79, a gap of 12.4 %: the check failed. With 128 sets the gap was 7.8 ± 3.2 % (10.8 ± 3.5 % on the second table), and the outcome was “unsettled”. The mean score, which should be zero, passed with 16 sets and failed with 128 (rate evolution at −3.19 standard errors). It passes when the tie between distance and its error is cut.
+**Two estimates of the same matrix disagree.** The factor uses the outer product of the scores; the curvature should agree within a fraction of 0.10. With 16 sets it gave 2.79, a gap of 12.4 %: the check failed. With 128 sets the gap was 7.8 ± 3.2 % (10.8 ± 3.5 % on the second table), and the outcome was “unsettled”. The mean score, which should be zero, passed with 16 sets and failed with 128: the rate evolution stands at −3.19 standard errors, and on the second table h itself at +4.45, the rate at −4.79. One suspect: our draws tie the distance error to the distance, and the likelihood leaves that out. With the tie cut both checks look clean, but the registered test ended “unresolved”.
 
-**On the tables themselves the factor is not the same number.** Measured on the first table, the information matrix is not positive definite and defines no factor; on the second it gives 5.40. The full fit of the first table gives 2.48 ± 0.06, just below the range 2.54 to 4.46 that a related but different estimator gives on model-drawn tables. That fit sits at the wrong h. Its definition was fixed only after we had seen the ratio as first registered: 1.09 ± 0.03, then 1.10 ± 0.03 once the sampler had settled. The curvature at the best fit gives 2.16.
+**On the tables themselves the factor is another number.** The information measured on the first table is not positive definite and defines no factor; on the second it gives 5.40. In the full fit of the first table, the ratio as first registered (population held at its assumed values) is 1.09 ± 0.03, or 1.10 ± 0.03 once the sampler had settled: below the line. Only after seeing this did we divide by the width at the best-fit population, 0.017: this gives 2.48 ± 0.06, at the wrong h, just below the range 2.54 to 4.46 of a related but different estimator on model-drawn tables. The curvature gives 2.16.
 
-**What this is not.** It is a Fisher forecast on two simulated tables with approximate waveforms. There is no real data and no control run with an empty catalogue. Every small body has the same mass. Detection is a fitted horizon, not the full detector. Whether a host is in a catalogue is modelled, not looked up.
+**Limits.** A Fisher forecast, two simulated tables, approximate waveforms, no real data, no control run with an empty catalogue. Every small body has the same mass. Detection is a fitted horizon. Catalogue membership is modelled, not looked up.
 
 ## The model in one page
 
-An event is a measured distance d̂ with error σ, a sky area and a detector-frame mass M̂, taken as exact. Sources follow
+An event is a measured distance d̂ with error σ, a sky area and a detector-frame mass M̂, taken as exact.
 
 ```
 rate         p(z) φ(M),   p(z) = (dV/dz) (1+z)^(κ₀+κ−1),   φ ∝ 10^(s (log₁₀M − 5)) per dex
@@ -58,55 +60,52 @@ normaliser   α = ∫ dz p(z) ∫ dlog₁₀M φ(M) P(d_L(z,h), M(1+z))
 detection    P(d_L, M_z) = Φ([μ(ln M_z) − ln d_L] / σ_hor)
 ```
 
-Here f is the probability that the host is catalogued, given its black-hole mass and a relation between black hole and galaxy. C is the catalogue's density along the line of sight, divided by its expectation, so a field of wrong galaxies carries no information. Below 10⁵ solar masses the slope of φ is s + 0.5. Detection stands in the numerator and in α because in the simulation the true source decides it, not the noisy distance (Mandel, Farr & Gair 2019; the mixture follows Gray et al. 2020).
+Φ is the normal distribution function, μ the fitted log-distance out to which a mass is detected, σ_hor its scatter. f, a function of z and M, is the probability that the host is catalogued, given a relation between black hole and galaxy. C is the catalogue's density along the line of sight over its expectation. Below 10⁵ solar masses the slope of φ is s + 0.5. The true source decides detection, not the noisy distance, so P stands in the numerator and in α (Mandel, Farr & Gair 2019). The mixture follows Gray et al. (2020).
 
-The Fisher matrix is F = ⟨Σ s sᵀ⟩, where s is the gradient of ln L_i, averaged over sets drawn from the model. The two errors on h are
+The Fisher matrix is F = ⟨Σ g gᵀ⟩, with g the gradient of ln L_i, averaged over model-drawn sets. The factor is the ratio of
 
 ```
 population fixed   (F_hh)^(−1/2)
-population free    ([(F + P)⁻¹]_hh)^(1/2),   P = 1/(prior width)² on each free parameter, none on h
+population free    ([(F + Q)⁻¹]_hh)^(1/2),   Q = 1/(prior width)² on each free parameter, none on h
 ```
-
-and the factor is their ratio.
 
 | free parameter | centre | prior width | why |
 |---|---|---|---|
-| rate evolution κ | 0, about a fitted κ₀ | 0.5 | uncertain at order one |
+| rate evolution κ | 0, about a fitted κ₀ | 0.5 | our choice; no published source |
 | mass-function slope s | −0.43 | 0.3 | spread of published slopes (Babak et al. 2017) |
 | relation, normalisation | 7.45 | 0.5 dex | published relations disagree (Reines & Volonteri 2015) |
 | relation, scatter | 0.55 dex | 0.2 dex | the same |
 
-**What must hold for this to be right.** The distance error carries no information of its own, although our draws tie it to the distance. Wrong galaxies are scattered at random, without clustering, and weigh the same. The likelihood is close to Gaussian near the assumed values. The centre κ₀ (-1.45; -1.40 on the second table) and the detection horizon are fitted to the simulated table at the true h. A source counts as detected above a signal-to-noise ratio of 20. Integrals run to redshift 3.0.
+**What must hold for this to be right.** The distance error carries no information of its own (see the suspect above). Wrong galaxies do not cluster and weigh the same. The likelihood is close to Gaussian near the assumed values. The centre κ₀ (−1.45; −1.40 on the second table) and the detection horizon are fitted to the simulated table at the true h. The simulated hosts were drawn from a rate that does not fall like this. The matter density is fixed; freeing it moves the GLADE+ factor only to 3.19, but the spectroscopy factor to 1.17 and its error to 0.0026. Detection needs a signal-to-noise ratio of 20. Integrals run to redshift 3.0.
 
 ## The three catalogues
 
-**GLADE+ today.** We turn the published completeness (Dálya et al. 2022) into a stellar-mass limit at each distance. In that reading 0.02 % of the hosts are catalogued. That the catalogue adds almost nothing rests on this reading.
+**GLADE+ today.** We turn the published completeness (Dálya et al. 2022) into a stellar-mass limit at each distance. In that reading 0.02 % of the hosts are catalogued; the simulation drew 5 % from the catalogue. That the catalogue adds almost nothing rests on our reading.
 
-**LSST+Euclid photometry.** Deeper, with photometric redshifts: 72 % of the hosts are catalogued. The factor barely moves.
+**LSST+Euclid photometry.** Deeper: 72 % of the hosts are catalogued.
 
-**Pointed spectroscopy.** The same deep catalogue, plus twenty events with the fewest candidate hosts, whose host is assumed identified with certainty and has a spectroscopic redshift. Those twenty then carry nearly all the information on h, and the population hardly matters.
+**Pointed spectroscopy.** The deep catalogue again, but the twenty events with the fewest candidate hosts get a spectroscopic redshift, their host assumed identified with certainty.
 
-Twenty such hosts on today's GLADE+ give an expected error of 0.0023 and a factor of 1.002. The registered calibration word for that test is “undefined”: the numerical check of the likelihood failed, on a finer grid as well. The hosts are close, at redshift 0.016 to 0.067 on the first table. Measured on the tables, the error is 0.0037 and 0.0031, larger than expected. The fit with them gives h = 0.726 ± 0.004 (word: undefined).
+Twenty such hosts on today's GLADE+ give an expected error of 0.0023 and a factor of 1.002. The registered calibration word is “undefined”: the numerical check of the likelihood failed, on a finer grid as well. The hosts are close (redshift 0.016 to 0.067, first table). Measured on the tables, the error is larger: 0.0037 and 0.0031.
 
-Weighting hosts by such a relation is not our idea. Laghi et al. (2021, section 6.4) propose it as future work, and Zhu et al. (2024) use a mass comparison in their framework.
+Weighting hosts by mass is not our idea: Laghi et al. (2021, section 6.4) propose it, and Zhu et al. (2024) compare masses in their framework.
 
 ## What would change our mind
 
-- A fit that puts the simulation's own detection probability into the likelihood. If h then lands at the truth on both tables, the misfit has a cause and the factor can be computed again. If not, the model is wrong somewhere else.
+- A fit with the simulation's own detection probability. If h then lands at the truth on both tables, we compute the factor again. If not, the model is wrong elsewhere.
 - A derivation of how the factor depends on the scaling of distance errors.
-- Outside knowledge of the rate evolution better than a width of 0.122. Then the factor drops below the line.
-- A control run with an empty catalogue that disagrees with the shares in the first table.
+- A control run with an empty catalogue that contradicts the shares above.
 
 ## How to check us
 
-Everything is in the public repository [darksiren-emri](https://github.com/JasperSeehofer/darksiren-emri). The results are as of commit `c8d70d9f`. The appendix gives the file, the place in it and the approval for every result.
+Repository: [darksiren-emri](https://github.com/JasperSeehofer/darksiren-emri), results as of commit `c8d70d9f`. The appendix gives file, place and approval for every number.
 
 ```
 python paper/rank1_note/build.py --check
 python -m pytest darksiren_emri_test/rank1_note darksiren_emri_test/rank1
 ```
 
-The first command compares this text with the result files and fails if a number, a file or an approval line has changed. It does not repeat the physics, and it does not notice an approval withdrawn by a later line. The second also runs the tests of the model code in `analysis/rank1`. The derivation is in [rank1_information_budget.md](../../docs/derivations/rank1_information_budget.md); read it with its [erratum](../../docs/RANK1_ERRATUM_20261210.md) and the addenda beside it.
+The first command fails if a number, a result file or an approval line has changed. It does not repeat the physics, nor notice an approval withdrawn by a later line. The second also tests the model code in `analysis/rank1`. Read the [derivation](../../docs/derivations/rank1_information_budget.md) with its [erratum](../../docs/RANK1_ERRATUM_20261210.md) and addenda.
 
 ## References
 
@@ -115,6 +114,7 @@ The first command compares this text with the result files and fails if a number
 - Gray et al. 2020, arXiv:1908.06050.
 - Laghi et al. 2021, arXiv:2102.01708.
 - Mandel, Farr & Gair 2019, arXiv:1809.02063.
+- Pozzoli et al. 2023, arXiv:2302.07043.
 - Reines & Volonteri 2015, arXiv:1508.06274.
 - Zhu et al. 2024, arXiv:2403.04950.
 
@@ -163,8 +163,8 @@ The author's approvals, each a line of [the ledger](../../docs/gates/PHYSICS-GAT
 | 0.003 | share of the information on h, population fixed, that is there without any host, pointed spectroscopy (N=20) | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/tables/seed61000/pointed spectroscopy (N=20)/pop_share_cond_info` | a |  |
 | 1.40 | widening factor when the matrix is scaled to a smaller number of events | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/robustness_seed61000/GLADE+ today/N139_scaled/R` | a | scaled, not simulated |
 | 5.40 | factor from the information measured on the second table itself | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/diagnostic/seed62000/GLADE+ today/R` | a | not defined on the first table |
-| -1.45 | fitted centre of the rate exponent, first table | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/calibration/seed61000/kappa0` | a |  |
-| -1.40 | the same, second table | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/calibration/seed62000/kappa0` | a |  |
+| −1.45 | fitted centre of the rate exponent, first table | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/calibration/seed61000/kappa0` | a |  |
+| −1.40 | the same, second table | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/calibration/seed62000/kappa0` | a |  |
 | 3.0 | upper end of the redshift integrals | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/calibration/seed61000/zmax` | a |  |
 | 128 | model-drawn sets in the re-test | [A2_SETTLE.json](../../results/rank1_r2_20261210/a2_settle/A2_SETTLE.json) `/tables/seed61000/K128/K` | a |  |
 | 3.08 | widening factor from the re-test | [A2_SETTLE.json](../../results/rank1_r2_20261210/a2_settle/A2_SETTLE.json) `/tables/seed61000/K128/R_OPG` | a | model forecast, not data |
@@ -215,14 +215,22 @@ The author's approvals, each a line of [the ledger](../../docs/gates/PHYSICS-GAT
 | undefined | calibration word of that test | [GOLDEN_READOUT.json](../../results/rank3_r1_20261216/GOLDEN_READOUT.json) `/verdict/calibration_word` | d |  |
 | 0.0037 | the same error measured on the first table | [GOLDEN_READOUT.json](../../results/rank3_r1_20261216/GOLDEN_READOUT.json) `/frozen/seed61000_glade/20/sigmas/marg` | d |  |
 | 0.0031 | the same, second table | [GOLDEN_READOUT.json](../../results/rank3_r1_20261216/GOLDEN_READOUT.json) `/frozen/seed62000_glade/20/sigmas/marg` | d |  |
-| 0.726 | h fitted with the twenty hosts, first table | [GOLDEN_READOUT.json](../../results/rank3_r1_20261216/GOLDEN_READOUT.json) `/laplace_seed61000/map/theta/0` | d | calibration word undefined |
-| 0.004 | its spread | [GOLDEN_READOUT.json](../../results/rank3_r1_20261216/GOLDEN_READOUT.json) `/laplace_seed61000/laplace/sd_marg` | d |  |
 | 0.016 | nearest of the twenty hosts | [GOLDEN_READOUT.md](../../results/rank3_r1_20261216/GOLDEN_READOUT.md) `The 20 golden events of seed61000 lie at z 0.016 to 0.067. Ranked from observed  …` | d |  |
 | 0.067 | farthest of the twenty hosts | [GOLDEN_READOUT.md](../../results/rank3_r1_20261216/GOLDEN_READOUT.md) `The 20 golden events of seed61000 lie at z 0.016 to 0.067. Ranked from observed  …` | d |  |
 | 0.5 | prior width, rate evolution | [rank1_information_budget_ADDENDUM_A3_20261210.md](../../docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md) `Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3 …` | b | an assumption |
 | 0.3 | prior width, mass slope | [rank1_information_budget_ADDENDUM_A3_20261210.md](../../docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md) `Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3 …` | b | an assumption |
 | 0.5 dex | prior width, normalisation of the galaxy relation | [rank1_information_budget_ADDENDUM_A3_20261210.md](../../docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md) `Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3 …` | b | an assumption |
 | 0.2 dex | prior width, scatter of that relation | [rank1_information_budget_ADDENDUM_A3_20261210.md](../../docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md) `Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3 …` | b | an assumption |
+| −0.992 | correlation of h and the rate evolution | [A2_SETTLE.json](../../results/rank1_r2_20261210/a2_settle/A2_SETTLE.json) `/tables/seed61000/K16/corr_hk_OPG` | a | model forecast, not data |
+| 3.05 | the re-test, second table | [A2_SETTLE.json](../../results/rank1_r2_20261210/a2_settle/A2_SETTLE.json) `/tables/seed62000/K128/R_OPG` | a | model forecast, not data |
+| 0.15 | its Monte Carlo error | [A2_SETTLE.json](../../results/rank1_r2_20261210/a2_settle/A2_SETTLE.json) `/tables/seed62000/K128/R_OPG_se` | a |  |
+| +4.45 | mean score of h in the re-test, second table | [GAP_CAUSE.md](../../results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md) `\| (i) A2 stored, seed62000 (reported) \| **+4.45** \| **−4.79** \| +2.05 \| +1.14 \|  …` | b | check failed |
+| −4.79 | mean score of the rate evolution, second table | [GAP_CAUSE.md](../../results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md) `\| (i) A2 stored, seed62000 (reported) \| **+4.45** \| **−4.79** \| +2.05 \| +1.14 \|  …` | b | check failed |
+| 0.017 | width of h with the population at the best fit | [A4_READOUT.json](../../results/rank1_a4_20261213/A4_READOUT.json) `/F_A4/sigma_A4` | c | at the wrong h |
+| 3.19 | widening factor, matter density free as well, GLADE+ today | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/robustness_seed61000/GLADE+ today/Om_free/R` | a | model forecast, not data |
+| 1.17 | the same, pointed spectroscopy | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/robustness_seed61000/pointed spectroscopy (N=20)/Om_free/R` | a | model forecast, not data |
+| 0.0026 | its error on h, everything free | [expected_fisher.json](../../results/rank1_r2_20261210/expected_fisher.json) `/robustness_seed61000/pointed spectroscopy (N=20)/Om_free/marg` | a | model forecast, not data |
+| 5 | hosts the simulation drew from the catalogue | [MISFIT_READOUT.md](../../results/misfit_r1_20261216/MISFIT_READOUT.md) `- The size of the neglected (1 − f_k) factor, or of the 5 % catalogue hosts beyo …` | e |  |
 
 The files, with the start of their sha256:
 

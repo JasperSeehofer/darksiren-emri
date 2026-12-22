@@ -83,7 +83,7 @@
   },
   {
    "text": "Scaled to 139 events",
-   "reason": "event count of the scaled row, results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md, row N139_scaled"
+   "reason": "event count of the scaled row, results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md, row N139_scaled; the count: .planning/missions/M192/PREREGISTRATION_RANK1.md:131"
   },
   {
    "text": "rate         p(z) φ(M),   p(z) = (dV/dz) (1+z)^(κ₀+κ−1),   φ ∝ 10^(s (log₁₀M − 5)) per dex",
@@ -102,7 +102,7 @@
    "reason": "equation, docs/derivations/rank1_information_budget.md:77"
   },
   {
-   "text": "population free    ([(F + P)⁻¹]_hh)^(1/2),   P = 1/(prior width)² on each free parameter, none on h",
+   "text": "population free    ([(F + Q)⁻¹]_hh)^(1/2),   Q = 1/(prior width)² on each free parameter, none on h",
    "reason": "equation, docs/derivations/rank1_information_budget.md:77-78"
   },
   {
@@ -115,7 +115,15 @@
    "count": 2
   },
   {
+   "text": "Gray et al. (2020)",
+   "reason": "reference year"
+  },
+  {
    "text": "Gray et al. 2020",
+   "reason": "reference year"
+  },
+  {
+   "text": "Pozzoli et al. 2023",
    "reason": "reference year",
    "count": 2
   },
@@ -140,7 +148,8 @@
   },
   {
    "text": "Laghi et al. 2021",
-   "reason": "reference year"
+   "reason": "reference year",
+   "count": 2
   },
   {
    "text": "Zhu et al. (2024)",
@@ -179,6 +188,10 @@
    "reason": "arXiv id"
   },
   {
+   "text": "arXiv:2302.07043",
+   "reason": "arXiv id"
+  },
+  {
    "text": "| 0, about a fitted κ₀ |",
    "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:102"
   },
@@ -211,7 +224,7 @@
    "reason": "a path"
   },
   {
-   "text": "rank1_information_budget.md](../../docs/derivations/rank1_information_budget.md)",
+   "text": "docs/derivations/rank1_information_budget.md",
    "reason": "a path"
   },
   {
@@ -250,17 +263,17 @@
   "truth": "truth-h",
   "fits": [
    {
-    "label": "tables drawn from the model, best fits",
+    "label": "model-drawn tables, scatter of best fits",
     "mean": "fit-model-h",
     "sd": "fit-model-sd"
    },
    {
-    "label": "the simulation, population held",
+    "label": "the simulation, population held, posterior",
     "mean": "fit-held-h",
     "sd": "fit-held-sd"
    },
    {
-    "label": "the simulation, population free",
+    "label": "the simulation, population free, posterior",
     "mean": "fit-free-h",
     "sd": "fit-free-sd"
    }
@@ -701,7 +714,7 @@
   {
    "id": "kappa0",
    "sentence": "fitted centre of the rate exponent, first table",
-   "printed": "-1.45",
+   "printed": "−1.45",
    "unit": "none",
    "file": "results/rank1_r2_20261210/expected_fisher.json",
    "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
@@ -714,7 +727,7 @@
   {
    "id": "kappa0-second",
    "sentence": "the same, second table",
-   "printed": "-1.40",
+   "printed": "−1.40",
    "unit": "none",
    "file": "results/rank1_r2_20261210/expected_fisher.json",
    "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
@@ -1383,32 +1396,6 @@
    "caveat": ""
   },
   {
-   "id": "golden-fit",
-   "sentence": "h fitted with the twenty hosts, first table",
-   "printed": "0.726",
-   "unit": "h",
-   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
-   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
-   "at": "/laplace_seed61000/map/theta/0",
-   "round": 3,
-   "approved": "yes",
-   "approval": "A-RK3",
-   "caveat": "calibration word undefined"
-  },
-  {
-   "id": "golden-fit-sd",
-   "sentence": "its spread",
-   "printed": "0.004",
-   "unit": "h",
-   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
-   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
-   "at": "/laplace_seed61000/laplace/sd_marg",
-   "round": 3,
-   "approved": "yes",
-   "approval": "A-RK3",
-   "caveat": ""
-  },
-  {
    "id": "golden-near",
    "sentence": "nearest of the twenty hosts",
    "printed": "0.016",
@@ -1485,6 +1472,136 @@
    "approved": "yes",
    "approval": "A-R3",
    "caveat": "an assumption"
+  },
+  {
+   "id": "corr",
+   "sentence": "correlation of h and the rate evolution",
+   "printed": "−0.992",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K16/corr_hk_OPG",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "factor-many-second",
+   "sentence": "the re-test, second table",
+   "printed": "3.05",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed62000/K128/R_OPG",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "factor-many-second-error",
+   "sentence": "its Monte Carlo error",
+   "printed": "0.15",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed62000/K128/R_OPG_se",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "score-second-h",
+   "sentence": "mean score of h in the re-test, second table",
+   "printed": "+4.45",
+   "unit": "standard errors",
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
+   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
+   "at": "| (i) A2 stored, seed62000 (reported) | **+4.45** | **−4.79** | +2.05 | +1.14 | −1.20 | fail |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "check failed"
+  },
+  {
+   "id": "score-second-rate",
+   "sentence": "mean score of the rate evolution, second table",
+   "printed": "−4.79",
+   "unit": "standard errors",
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
+   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
+   "at": "| (i) A2 stored, seed62000 (reported) | **+4.45** | **−4.79** | +2.05 | +1.14 | −1.20 | fail |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "check failed"
+  },
+  {
+   "id": "fixed-at-best",
+   "sentence": "width of h with the population at the best fit",
+   "printed": "0.017",
+   "unit": "h",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/F_A4/sigma_A4",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": "at the wrong h"
+  },
+  {
+   "id": "matter",
+   "sentence": "widening factor, matter density free as well, GLADE+ today",
+   "printed": "3.19",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/robustness_seed61000/GLADE+ today/Om_free/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "spec-matter",
+   "sentence": "the same, pointed spectroscopy",
+   "printed": "1.17",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/robustness_seed61000/pointed spectroscopy (N=20)/Om_free/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "spec-matter-free",
+   "sentence": "its error on h, everything free",
+   "printed": "0.0026",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/robustness_seed61000/pointed spectroscopy (N=20)/Om_free/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "sim-hosts",
+   "sentence": "hosts the simulation drew from the catalogue",
+   "printed": "5",
+   "unit": "per cent",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "- The size of the neglected (1 − f_k) factor, or of the 5 % catalogue hosts beyond the dark-only row.",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
   }
  ]
 }

@@ -27,15 +27,15 @@
 <text x="814.6" y="58.0" text-anchor="middle" fill="#b3361e" stroke="#fff" stroke-width="4" paint-order="stroke">simulated truth 0.73</text>
 <line x1="769.2" y1="132.0" x2="860.0" y2="132.0" stroke="#1f5fa8" stroke-width="2"/>
 <circle cx="814.6" cy="132.0" r="5" fill="#1f5fa8"/>
-<text x="860.0" y="118.0" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">tables drawn from the model, best fits</text>
+<text x="860.0" y="118.0" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">model-drawn tables, scatter of best fits</text>
 <text x="814.6" y="152.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.730 ± 0.061</text>
 <line x1="778.2" y1="205.3" x2="834.7" y2="205.3" stroke="#1f5fa8" stroke-width="2"/>
 <circle cx="806.4" cy="205.3" r="5" fill="#1f5fa8"/>
-<text x="860.0" y="191.3" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population held</text>
+<text x="860.0" y="191.3" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population held, posterior</text>
 <text x="806.4" y="225.3" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.719 ± 0.038</text>
 <line x1="520.0" y1="278.7" x2="582.5" y2="278.7" stroke="#1f5fa8" stroke-width="2"/>
 <circle cx="551.2" cy="278.7" r="5" fill="#1f5fa8"/>
-<text x="520.0" y="264.7" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population free</text>
+<text x="520.0" y="264.7" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population free, posterior</text>
 <text x="551.2" y="298.7" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.376 ± 0.042</text>
 <line x1="520.0" y1="330.0" x2="860.0" y2="330.0" stroke="#555"/>
 <text x="690.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">h (Hubble constant in units of a hundred km/s/Mpc)</text>
