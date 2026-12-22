@@ -1,0 +1,1490 @@
+{
+ "approvals": [
+  {
+   "id": "A-R2",
+   "label": "a",
+   "words": "Approve the amended derivation",
+   "card": "m316-r2",
+   "time": "2026-12-10 09:51",
+   "about": "The model, its corrections and the forecast numbers.",
+   "ledger_sha256": "5ea6f7e01e7f1de9bc5a605f20ca01640b3ae877c0640ee9f02e4b35937b83ee",
+   "covers": [
+    "results/rank1_r2_20261210/",
+    "docs/RANK1_APPROVAL_20261210.md",
+    "docs/derivations/rank1_information_budget.md",
+    "docs/derivations/rank1_information_budget_ADDENDUM_A1_20261210.md",
+    "docs/RANK1_ERRATUM_20261210.md"
+   ],
+   "excludes": [
+    "results/rank1_r2_20261210/POSTHOC_REGULARITY.md"
+   ]
+  },
+  {
+   "id": "A-R3",
+   "label": "b",
+   "words": "Approve the method",
+   "card": "m320-r3",
+   "time": "2026-12-13 21:21",
+   "about": "The joint fit of h and the population.",
+   "ledger_sha256": "ae2b31e293d255686210b947238484fb6555e01799abf656284a8382be77a782",
+   "covers": [
+    "results/rank1_r3_20261210/",
+    "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md"
+   ],
+   "excludes": []
+  },
+  {
+   "id": "A-A4",
+   "label": "c",
+   "words": "Approve the definition",
+   "card": "m329-r1",
+   "time": "2026-12-15 19:40",
+   "about": "The widening factor of the full fit, and its settled chain.",
+   "ledger_sha256": "3e254ef7108db75a4cfbb49000faadfd120310fccca041e10f56a6fe833ace91",
+   "covers": [
+    "results/rank1_a4_20261213/",
+    "docs/derivations/rank1_information_budget_ADDENDUM_A4_20261213.md"
+   ],
+   "excludes": []
+  },
+  {
+   "id": "A-RK3",
+   "label": "d",
+   "words": "Approve the method",
+   "card": "m342-r1",
+   "time": "2026-12-16 14:48",
+   "about": "Hosts with a spectroscopic redshift. The calibration word stays undefined.",
+   "ledger_sha256": "4cf325310670c7733ea245e81b40bf962c0f4d032a0e19bcc5f3e94d8928a77c",
+   "covers": [
+    "results/rank3_r1_20261216/",
+    "docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md"
+   ],
+   "excludes": []
+  },
+  {
+   "id": "A-MIS",
+   "label": "e",
+   "words": "Approve the method",
+   "card": "m344-r1",
+   "time": "2026-12-16 20:58",
+   "about": "The diagnosis of the misfit. Its cause stays open.",
+   "ledger_sha256": "44fe3d2e586246f77bcde6242bbc5309d08253508496ca961f4890bfdc6c1840",
+   "covers": [
+    "results/misfit_r1_20261216/",
+    "docs/derivations/rank1_information_budget_ADDENDUM_A6_20261216.md"
+   ],
+   "excludes": []
+  }
+ ],
+ "literals": [
+  {
+   "text": "H₀ = 100 h",
+   "reason": "definition of h"
+  },
+  {
+   "text": "Scaled to 139 events",
+   "reason": "event count of the scaled row, results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md, row N139_scaled"
+  },
+  {
+   "text": "rate         p(z) φ(M),   p(z) = (dV/dz) (1+z)^(κ₀+κ−1),   φ ∝ 10^(s (log₁₀M − 5)) per dex",
+   "reason": "equation, docs/derivations/rank1_information_budget.md:20-26"
+  },
+  {
+   "text": "event        L_i = (1/α) ∫ dz p(z) φ(M̂_i/(1+z)) [f C_i(z) + 1 − f] N(d̂_i; d_L(z,h), σ_i) P(d_L, M̂_i)",
+   "reason": "equation, docs/derivations/rank1_information_budget.md:55-57"
+  },
+  {
+   "text": "normaliser   α = ∫ dz p(z) ∫ dlog₁₀M φ(M) P(d_L(z,h), M(1+z))",
+   "reason": "equation, docs/derivations/rank1_information_budget.md:59"
+  },
+  {
+   "text": "population fixed   (F_hh)^(−1/2)",
+   "reason": "equation, docs/derivations/rank1_information_budget.md:77"
+  },
+  {
+   "text": "population free    ([(F + P)⁻¹]_hh)^(1/2),   P = 1/(prior width)² on each free parameter, none on h",
+   "reason": "equation, docs/derivations/rank1_information_budget.md:77-78"
+  },
+  {
+   "text": "Below 10⁵ solar masses the slope of φ is s + 0.5",
+   "reason": "definition of the mass function, docs/derivations/rank1_information_budget.md:24-26"
+  },
+  {
+   "text": "Farr & Gair 2019",
+   "reason": "reference year",
+   "count": 2
+  },
+  {
+   "text": "Gray et al. 2020",
+   "reason": "reference year",
+   "count": 2
+  },
+  {
+   "text": "Babak et al. 2017",
+   "reason": "reference year",
+   "count": 2
+  },
+  {
+   "text": "Reines & Volonteri 2015",
+   "reason": "reference year",
+   "count": 2
+  },
+  {
+   "text": "Dálya et al. 2022",
+   "reason": "reference year",
+   "count": 2
+  },
+  {
+   "text": "Laghi et al. (2021, section 6.4)",
+   "reason": "reference year and section"
+  },
+  {
+   "text": "Laghi et al. 2021",
+   "reason": "reference year"
+  },
+  {
+   "text": "Zhu et al. (2024)",
+   "reason": "reference year"
+  },
+  {
+   "text": "Zhu et al. 2024",
+   "reason": "reference year"
+  },
+  {
+   "text": "arXiv:1703.09722",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:2110.06184",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:1908.06050",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:2102.01708",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:1809.02063",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:1508.06274",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "arXiv:2403.04950",
+   "reason": "arXiv id"
+  },
+  {
+   "text": "| 0, about a fitted κ₀ |",
+   "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:102"
+  },
+  {
+   "text": "| 7.45 |",
+   "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:104"
+  },
+  {
+   "text": "| 0.55 dex |",
+   "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:105"
+  },
+  {
+   "text": "signal-to-noise ratio of 20",
+   "reason": "detection threshold, an input, docs/derivations/rank1_information_budget_ADDENDUM_A1_20261210.md:67"
+  },
+  {
+   "text": "`c8d70d9f`",
+   "reason": "a commit"
+  },
+  {
+   "text": "paper/rank1_note/build.py",
+   "reason": "a path"
+  },
+  {
+   "text": "darksiren_emri_test/rank1_note darksiren_emri_test/rank1",
+   "reason": "a path"
+  },
+  {
+   "text": "`analysis/rank1`",
+   "reason": "a path"
+  },
+  {
+   "text": "rank1_information_budget.md](../../docs/derivations/rank1_information_budget.md)",
+   "reason": "a path"
+  },
+  {
+   "text": "RANK1_ERRATUM_20261210.md",
+   "reason": "a path"
+  }
+ ],
+ "figure": {
+  "curve": [
+   [
+    "width-a",
+    "curve-a"
+   ],
+   [
+    "width-b",
+    "curve-b"
+   ],
+   [
+    "width-c",
+    "curve-c"
+   ],
+   [
+    "width-d",
+    "curve-d"
+   ],
+   [
+    "width-e",
+    "curve-e"
+   ]
+  ],
+  "curve_error": [
+   "curve-c",
+   "factor-error"
+  ],
+  "line": "line",
+  "truth": "truth-h",
+  "fits": [
+   {
+    "label": "tables drawn from the model, best fits",
+    "mean": "fit-model-h",
+    "sd": "fit-model-sd"
+   },
+   {
+    "label": "the simulation, population held",
+    "mean": "fit-held-h",
+    "sd": "fit-held-sd"
+   },
+   {
+    "label": "the simulation, population free",
+    "mean": "fit-free-h",
+    "sd": "fit-free-sd"
+   }
+  ]
+ },
+ "claims": [
+  {
+   "id": "factor",
+   "sentence": "widening factor, GLADE+ today, first table",
+   "printed": "3.18",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/verdict/R_seed61000",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "factor-error",
+   "sentence": "Monte Carlo error of that factor",
+   "printed": "0.28",
+   "unit": "none",
+   "file": "docs/RANK1_APPROVAL_20261210.md",
+   "sha256": "87c6d6322fac9ae40bb25c8c0f51dc5f37213965f70e82b3490f900dfbbde34a",
+   "at": "headline **R_GLADE = 3.18 (seed61000) carries a Monte Carlo error of about 0.28 at K = 16** (the",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "factor-second",
+   "sentence": "the same factor, second table",
+   "printed": "3.23",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/verdict/R_seed62000",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "sets-few",
+   "sentence": "model-drawn sets behind the factor",
+   "printed": "16",
+   "unit": "sets",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/calibration/seed61000/K",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "events",
+   "sentence": "events in each set (first table)",
+   "printed": "1590",
+   "unit": "events",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/calibration/seed61000/n_table",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "width-a",
+   "sentence": "prior width on the rate evolution",
+   "printed": "0.125",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/0/sigma_kappa",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an assumption, scanned"
+  },
+  {
+   "id": "curve-a",
+   "sentence": "widening factor at that prior width",
+   "printed": "1.31",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/0/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "width-b",
+   "sentence": "prior width on the rate evolution",
+   "printed": "0.25",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/1/sigma_kappa",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an assumption, scanned"
+  },
+  {
+   "id": "curve-b",
+   "sentence": "widening factor at that prior width",
+   "printed": "1.90",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/1/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "width-c",
+   "sentence": "prior width on the rate evolution",
+   "printed": "0.5",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/2/sigma_kappa",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an assumption, scanned"
+  },
+  {
+   "id": "curve-c",
+   "sentence": "widening factor at that prior width",
+   "printed": "3.18",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/2/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "width-d",
+   "sentence": "prior width on the rate evolution",
+   "printed": "1",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/3/sigma_kappa",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an assumption, scanned"
+  },
+  {
+   "id": "curve-d",
+   "sentence": "widening factor at that prior width",
+   "printed": "5.08",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/3/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "width-e",
+   "sentence": "prior width on the rate evolution",
+   "printed": "2",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/4/sigma_kappa",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an assumption, scanned"
+  },
+  {
+   "id": "curve-e",
+   "sentence": "widening factor at that prior width",
+   "printed": "6.68",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/points/4/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "cross",
+   "sentence": "prior width where the factor crosses the line, first table",
+   "printed": "0.122",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed61000/sigma_kappa_star",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "cross-second",
+   "sentence": "the same, second table",
+   "printed": "0.121",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/kappa_curve/seed62000/sigma_kappa_star",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "line",
+   "sentence": "the line the factor is held against",
+   "printed": "1.30",
+   "unit": "none",
+   "file": "docs/RANK1_APPROVAL_20261210.md",
+   "sha256": "87c6d6322fac9ae40bb25c8c0f51dc5f37213965f70e82b3490f900dfbbde34a",
+   "at": "(3.18 − 2 × 0.28 ≈ 2.6 > 1.30).",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "one reviewer's judgement, not a law"
+  },
+  {
+   "id": "glade-fixed",
+   "sentence": "error on h, population fixed, GLADE+ today",
+   "printed": "0.0389",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/GLADE+ today/FULL/cond",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "glade-free",
+   "sentence": "error on h, population free, GLADE+ today",
+   "printed": "0.1239",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/GLADE+ today/FULL/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "glade-share",
+   "sentence": "share of the information on h, population fixed, that is there without any host, GLADE+ today",
+   "printed": "0.999",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/GLADE+ today/pop_share_cond_info",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "glade-hosts",
+   "sentence": "hosts that are in the catalogue, GLADE+ today",
+   "printed": "0.02",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/census_mean/GLADE+ today/host_catalogued_share",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "the model reading of the catalogue",
+   "scale": 100
+  },
+  {
+   "id": "lsst-fixed",
+   "sentence": "error on h, population fixed, LSST+Euclid photometry",
+   "printed": "0.0388",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/LSST+Euclid photometry/FULL/cond",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "lsst-free",
+   "sentence": "error on h, population free, LSST+Euclid photometry",
+   "printed": "0.1192",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/LSST+Euclid photometry/FULL/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "lsst-factor",
+   "sentence": "widening factor, LSST+Euclid photometry",
+   "printed": "3.08",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/LSST+Euclid photometry/FULL/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "lsst-share",
+   "sentence": "share of the information on h, population fixed, that is there without any host, LSST+Euclid photometry",
+   "printed": "0.989",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/LSST+Euclid photometry/pop_share_cond_info",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "lsst-hosts",
+   "sentence": "hosts that are in the catalogue, LSST+Euclid photometry",
+   "printed": "72",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/census_mean/LSST+Euclid photometry/host_catalogued_share",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "the model reading of the catalogue",
+   "scale": 100
+  },
+  {
+   "id": "spec-fixed",
+   "sentence": "error on h, population fixed, pointed spectroscopy (N=20)",
+   "printed": "0.0022",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/pointed spectroscopy (N=20)/FULL/cond",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "spec-free",
+   "sentence": "error on h, population free, pointed spectroscopy (N=20)",
+   "printed": "0.0022",
+   "unit": "h",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/pointed spectroscopy (N=20)/FULL/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "spec-factor",
+   "sentence": "widening factor, pointed spectroscopy (N=20)",
+   "printed": "1.001",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/pointed spectroscopy (N=20)/FULL/R",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "spec-share",
+   "sentence": "share of the information on h, population fixed, that is there without any host, pointed spectroscopy (N=20)",
+   "printed": "0.003",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/tables/seed61000/pointed spectroscopy (N=20)/pop_share_cond_info",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "sparse",
+   "sentence": "widening factor when the matrix is scaled to a smaller number of events",
+   "printed": "1.40",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/robustness_seed61000/GLADE+ today/N139_scaled/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "scaled, not simulated"
+  },
+  {
+   "id": "observed-second",
+   "sentence": "factor from the information measured on the second table itself",
+   "printed": "5.40",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/diagnostic/seed62000/GLADE+ today/R",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "not defined on the first table"
+  },
+  {
+   "id": "kappa0",
+   "sentence": "fitted centre of the rate exponent, first table",
+   "printed": "-1.45",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/calibration/seed61000/kappa0",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "kappa0-second",
+   "sentence": "the same, second table",
+   "printed": "-1.40",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/calibration/seed62000/kappa0",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "zmax",
+   "sentence": "upper end of the redshift integrals",
+   "printed": "3.0",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/expected_fisher.json",
+   "sha256": "2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c",
+   "at": "/calibration/seed61000/zmax",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "sets-many",
+   "sentence": "model-drawn sets in the re-test",
+   "printed": "128",
+   "unit": "sets",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K128/K",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "factor-many",
+   "sentence": "widening factor from the re-test",
+   "printed": "3.08",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K128/R_OPG",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "factor-many-error",
+   "sentence": "its Monte Carlo error",
+   "printed": "0.10",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K128/R_OPG_se",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "other-way",
+   "sentence": "widening factor from the curvature",
+   "printed": "2.79",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K16/R_H",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "gap-few",
+   "sentence": "gap between the two estimates, first check",
+   "printed": "12.4",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K16/g",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "check failed",
+   "scale": 100,
+   "abs": true
+  },
+  {
+   "id": "gap-limit",
+   "sentence": "largest gap the check allows, as a fraction",
+   "printed": "0.10",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md",
+   "sha256": "a9d5fc9223ffb62e289a8a9aa92eaacf4e85b26074554eb6c2b600913e760434",
+   "at": "**Outcome (decided on seed61000 at K = 128): unsettled at K = 128.** |g| + 2 s.e. = 0.143 > 0.10 and",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "gap-many",
+   "sentence": "gap in the re-test",
+   "printed": "7.8",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K128/g",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "",
+   "scale": 100,
+   "abs": true
+  },
+  {
+   "id": "gap-many-error",
+   "sentence": "its error",
+   "printed": "3.2",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed61000/K128/g_se",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "",
+   "scale": 100
+  },
+  {
+   "id": "gap-many-second",
+   "sentence": "gap in the re-test, second table",
+   "printed": "10.8",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed62000/K128/g",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "",
+   "scale": 100,
+   "abs": true
+  },
+  {
+   "id": "gap-many-second-error",
+   "sentence": "its error",
+   "printed": "3.5",
+   "unit": "per cent",
+   "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
+   "sha256": "a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190",
+   "at": "/tables/seed62000/K128/g_se",
+   "round": 1,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "",
+   "scale": 100
+  },
+  {
+   "id": "gap-word",
+   "sentence": "outcome of the re-test",
+   "printed": "unsettled",
+   "unit": "none",
+   "file": "results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md",
+   "sha256": "a9d5fc9223ffb62e289a8a9aa92eaacf4e85b26074554eb6c2b600913e760434",
+   "at": "**Outcome (decided on seed61000 at K = 128): unsettled at K = 128.** |g| + 2 s.e. = 0.143 > 0.10 and",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": ""
+  },
+  {
+   "id": "fit-free-h",
+   "sentence": "h fitted to the first simulated table, population free",
+   "printed": "0.376",
+   "unit": "h",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/posterior/mean_h",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": "the simulation was made with another value"
+  },
+  {
+   "id": "fit-free-sd",
+   "sentence": "its spread",
+   "printed": "0.042",
+   "unit": "h",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/posterior/sd_h",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "truth-h",
+   "sentence": "h the simulation was made with",
+   "printed": "0.73",
+   "unit": "h",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "seed 192000. P and P_LR are measured from the truth 0.73, P in Laplace marginal s.d. of the same fit (C-21).",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "fit-held-h",
+   "sentence": "the same fit with the population held at its assumed values",
+   "printed": "0.719",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json",
+   "sha256": "ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121",
+   "at": "/headline/cond/mean",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "those values were fitted to the same table at the true h"
+  },
+  {
+   "id": "fit-held-sd",
+   "sentence": "its spread",
+   "printed": "0.038",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json",
+   "sha256": "ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121",
+   "at": "/headline/cond/sd",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "fit-model-h",
+   "sentence": "best-fit h on tables drawn from the model, mean",
+   "printed": "0.730",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "| 32 model-drawn sets, MAP mean ± s.d. | 0.730 ± 0.061 | | −0.42 ± 0.05 | | |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "fit-model-sd",
+   "sentence": "their spread",
+   "printed": "0.061",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "| 32 model-drawn sets, MAP mean ± s.d. | 0.730 ± 0.061 | | −0.42 ± 0.05 | | |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "band-sets",
+   "sentence": "number of those tables",
+   "printed": "32",
+   "unit": "tables",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/band/n_sets",
+   "round": 0,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "off-mass",
+   "sentence": "distance (KS) between table and model: mass",
+   "printed": "0.309",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.json",
+   "sha256": "858d0c666c28ef7ad898d387c4bb5973c606c8b6b9348184ecbf2871f1df92f2",
+   "at": "/tables/seed61000/predictive/table/A2_logM",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "ref-mass",
+   "sentence": "largest such distance among the model-drawn sets: mass",
+   "printed": "0.037",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "| A2 source mass | 0.309 | 0.463 | 0.037 / 0.036 | both tables |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "off-redshift",
+   "sentence": "distance (KS) between table and model: redshift",
+   "printed": "0.083",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.json",
+   "sha256": "858d0c666c28ef7ad898d387c4bb5973c606c8b6b9348184ecbf2871f1df92f2",
+   "at": "/tables/seed61000/predictive/table/A1_z",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "ref-redshift",
+   "sentence": "largest such distance among the model-drawn sets: redshift",
+   "printed": "0.040",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "| A1 redshift | 0.083 | 0.100 | 0.040 / 0.041 | both tables |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "off-loud",
+   "sentence": "distance (KS) between table and model: loud",
+   "printed": "0.134",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.json",
+   "sha256": "858d0c666c28ef7ad898d387c4bb5973c606c8b6b9348184ecbf2871f1df92f2",
+   "at": "/tables/seed61000/predictive/table/A3_pit",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "ref-loud",
+   "sentence": "largest such distance among the model-drawn sets: loud",
+   "printed": "0.037",
+   "unit": "none",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "| A3 detection, loudness at given mass | 0.134 | 0.100 | 0.037 / 0.034 | both tables |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": ""
+  },
+  {
+   "id": "uncut",
+   "sentence": "widening factor, distance errors tied to distance",
+   "printed": "3.08",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json",
+   "sha256": "c5ffd67f2a418409b682f914b9af510987318f8c8937f176f3f00e3465e6cbc6",
+   "at": "/A2/R_OPG",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "cut",
+   "sentence": "widening factor, distance errors not tied to distance",
+   "printed": "1.000",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json",
+   "sha256": "c5ffd67f2a418409b682f914b9af510987318f8c8937f176f3f00e3465e6cbc6",
+   "at": "/T1/R_OPG",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "not understood"
+  },
+  {
+   "id": "score-many",
+   "sentence": "mean score of the rate evolution in the re-test",
+   "printed": "−3.19",
+   "unit": "standard errors",
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
+   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
+   "at": "| (i) A2 stored, seed61000 (decides the flag) | +2.61 | **−3.19** | +2.75 | −0.51 | −0.26 | fail |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "check failed"
+  },
+  {
+   "id": "full-factor",
+   "sentence": "widening factor of the full fit on the table",
+   "printed": "2.48",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/F_A4/value",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": "definition fixed after the first ratio was seen"
+  },
+  {
+   "id": "full-factor-error",
+   "sentence": "its Monte Carlo error",
+   "printed": "0.06",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/F_A4/mc_err",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "band-low",
+   "sentence": "low end of the range on model-drawn tables",
+   "printed": "2.54",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/band/p2_5",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": "a different estimator"
+  },
+  {
+   "id": "band-high",
+   "sentence": "high end of that range",
+   "printed": "4.46",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/band/p97_5",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": "a different estimator"
+  },
+  {
+   "id": "early-ratio",
+   "sentence": "the ratio as first registered, unsettled sampler",
+   "printed": "1.09",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json",
+   "sha256": "ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121",
+   "at": "/headline/posterior/R_post",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "the sampler had not settled"
+  },
+  {
+   "id": "early-ratio-error",
+   "sentence": "its Monte Carlo error",
+   "printed": "0.03",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json",
+   "sha256": "ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121",
+   "at": "/headline/posterior/R_post_mc_err",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "first-ratio",
+   "sentence": "the ratio as first registered, settled sampler",
+   "printed": "1.10",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/beside_registered_R_post/value",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "first-ratio-error",
+   "sentence": "its Monte Carlo error",
+   "printed": "0.03",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/beside_registered_R_post/mc_err",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "curvature-ratio",
+   "sentence": "the ratio from the curvature at the best fit",
+   "printed": "2.16",
+   "unit": "none",
+   "file": "results/rank1_a4_20261213/A4_READOUT.json",
+   "sha256": "91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22",
+   "at": "/laplace/R_Lap",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-A4",
+   "caveat": ""
+  },
+  {
+   "id": "best-slope",
+   "sentence": "best-fit mass slope on the first table",
+   "printed": "0.82",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json",
+   "sha256": "ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121",
+   "at": "/headline/map/theta/2",
+   "round": 2,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "slope-centre",
+   "sentence": "assumed mass slope",
+   "printed": "−0.43",
+   "unit": "none",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "| fiducial (prior centre) | 0.73 | 0 | −0.43 | 7.45 | 0.55 |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "best-h-low",
+   "sentence": "lowest best-fit h over the noise draws",
+   "printed": "0.365",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "  seeds 192000–192007, h_MAP is 0.365–0.367: the pull comes from the table, not from one noise draw.",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "best-h-high",
+   "sentence": "highest best-fit h over the noise draws",
+   "printed": "0.367",
+   "unit": "h",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "  seeds 192000–192007, h_MAP is 0.365–0.367: the pull comes from the table, not from one noise draw.",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": ""
+  },
+  {
+   "id": "second-early",
+   "sentence": "free fit of the second table, earlier round",
+   "printed": "0.290",
+   "unit": "h",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "  round 3's FULL fit gave 0.290 there.",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": "its starts do not agree"
+  },
+  {
+   "id": "second-late",
+   "sentence": "free fit of the second table, later round",
+   "printed": "0.317",
+   "unit": "h",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "- The three starts agree in every variant fit. On seed62000's dark model they do not (h 0.311, 0.317, 0.317), and",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": "its starts do not agree"
+  },
+  {
+   "id": "repair-h",
+   "sentence": "h when the law the hosts were drawn from is put in",
+   "printed": "1.23",
+   "unit": "h",
+   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
+   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
+   "at": "| T, landed detection | 1.23 (bound), +15.1 | 1.23 (bound), +16.2 |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-MIS",
+   "caveat": "at the edge of the allowed range; not registered; one factor neglected"
+  },
+  {
+   "id": "golden-free",
+   "sentence": "expected error on h, twenty identified hosts on the GLADE+ base",
+   "printed": "0.0023",
+   "unit": "h",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/fisher/glade/20/K64/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "golden-factor",
+   "sentence": "its widening factor",
+   "printed": "1.002",
+   "unit": "none",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/fisher/glade/20/K64/R",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": "model forecast, not data"
+  },
+  {
+   "id": "golden-word",
+   "sentence": "calibration word of that test",
+   "printed": "undefined",
+   "unit": "none",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/verdict/calibration_word",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "golden-on-table",
+   "sentence": "the same error measured on the first table",
+   "printed": "0.0037",
+   "unit": "h",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/frozen/seed61000_glade/20/sigmas/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "golden-on-table-second",
+   "sentence": "the same, second table",
+   "printed": "0.0031",
+   "unit": "h",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/frozen/seed62000_glade/20/sigmas/marg",
+   "round": 4,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "golden-fit",
+   "sentence": "h fitted with the twenty hosts, first table",
+   "printed": "0.726",
+   "unit": "h",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/laplace_seed61000/map/theta/0",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": "calibration word undefined"
+  },
+  {
+   "id": "golden-fit-sd",
+   "sentence": "its spread",
+   "printed": "0.004",
+   "unit": "h",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.json",
+   "sha256": "1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8",
+   "at": "/laplace_seed61000/laplace/sd_marg",
+   "round": 3,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "golden-near",
+   "sentence": "nearest of the twenty hosts",
+   "printed": "0.016",
+   "unit": "redshift",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.md",
+   "sha256": "54701d2860c1e4798320f2204efabfaa73fc456b35f64353e12dc0092f8073b7",
+   "at": "The 20 golden events of seed61000 lie at z 0.016 to 0.067. Ranked from observed quantities only, 20 of 20 are the same (seed62000: 20 of 20).",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "golden-far",
+   "sentence": "farthest of the twenty hosts",
+   "printed": "0.067",
+   "unit": "redshift",
+   "file": "results/rank3_r1_20261216/GOLDEN_READOUT.md",
+   "sha256": "54701d2860c1e4798320f2204efabfaa73fc456b35f64353e12dc0092f8073b7",
+   "at": "The 20 golden events of seed61000 lie at z 0.016 to 0.067. Ranked from observed quantities only, 20 of 20 are the same (seed62000: 20 of 20).",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": ""
+  },
+  {
+   "id": "prior-rate",
+   "sentence": "prior width, rate evolution",
+   "printed": "0.5",
+   "unit": "none",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md",
+   "sha256": "389b1294a11b7de9fb21dfcf691c54c5ec971b9b9c4b85f8f1b434e79ae419ab",
+   "at": "  Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3), truncated at",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an assumption"
+  },
+  {
+   "id": "prior-slope",
+   "sentence": "prior width, mass slope",
+   "printed": "0.3",
+   "unit": "none",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md",
+   "sha256": "389b1294a11b7de9fb21dfcf691c54c5ec971b9b9c4b85f8f1b434e79ae419ab",
+   "at": "  Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3), truncated at",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an assumption"
+  },
+  {
+   "id": "prior-norm",
+   "sentence": "prior width, normalisation of the galaxy relation",
+   "printed": "0.5 dex",
+   "unit": "dex",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md",
+   "sha256": "389b1294a11b7de9fb21dfcf691c54c5ec971b9b9c4b85f8f1b434e79ae419ab",
+   "at": "  Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3), truncated at",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an assumption"
+  },
+  {
+   "id": "prior-scatter",
+   "sentence": "prior width, scatter of that relation",
+   "printed": "0.2 dex",
+   "unit": "dex",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md",
+   "sha256": "389b1294a11b7de9fb21dfcf691c54c5ec971b9b9c4b85f8f1b434e79ae419ab",
+   "at": "  Gaussian about the fiducials with widths 0.5, 0.3, 0.5 dex, 0.2 dex (round 1 § 3), truncated at",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an assumption"
+  }
+ ]
+}
