@@ -414,3 +414,11 @@ Every number is provisional until the owner approves D6 (`docs/derivations/rank1
 - **Predictive checks:** redshift, source mass and the detection model are each outside all 32 model-drawn sets. Source mass is the worst (KS 0.31 against 0.037).
 - **Candidate, not registered:** with the law the tables were drawn from in the likelihood, h still runs to the bound, and the fitted detection predicts sources lighter than the table holds. That points to the detection model.
 - **Open:** a round that uses the production detection probability (C-25 pool) and the `draw_mixture_hosts` law (a [RULE] for the owner).
+
+## The note for an outside reader (mission M409, 2026-12-22)
+
+`paper/rank1_note/NOTE.md`, built from `claims.json` by `build.py`; the test `darksiren_emri_test/rank1_note/` turns red when a number, a result file or an approval line moves. No new number was computed. Registration of what may be said: `.planning/missions/M409/REGISTRATION_RANK1_NOTE_20261222.md`; both attacks and their answers beside it.
+
+- **What it says:** inside the Rank-1 model, freeing the population widens the error on h by 3.18 (Monte Carlo error about 0.28), a curve in the rate-evolution prior; on the first page, that the model fitted to the simulated events gives h = 0.376 ± 0.042 where the truth is 0.73.
+- **What the derivation read added:** the statement in addendum A1 that the tie between distance error and distance is "second-order" is asserted, not derived; cutting the tie takes the factor from 3.08 to 1.000 (`results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md`). Reported to the owner, not repaired.
+- **Open:** who reads it first; the cause of the misfit; how the factor depends on the scaling of distance errors.
