@@ -25,3 +25,4 @@ ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121  results/rank1_
 858d0c666c28ef7ad898d387c4bb5973c606c8b6b9348184ecbf2871f1df92f2  results/misfit_r1_20261216/MISFIT_READOUT.json
 all files of the page's Seed claims are tracked (git ls-files --error-unmatch: exit 0)
 Tue Dec 22 08:50:46 PM CET 2026 | item 0 done | meter 0.063 M, wall 0 min (read by the meter at 2026-12-22T20:50:24+01:00)
+Tue Dec 22 08:58:00 PM CET 2026 | registration written by the judge | meter 0.511 M, wall 7 min (read by the meter at 2026-12-22T20:57:25+01:00)
