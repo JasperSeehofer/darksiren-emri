@@ -1,0 +1,110 @@
+Tue Dec 22 10:05:37 PM CET 2026
+== publish-preview.sh (throw-away tree)
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs <tree>/app/public/previews/index.json
+
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+note: m344-r1 figures: figures.json is not beside the index, in m344-r1/
+note: m345-r1 figures: figures.json is not beside the index, in m345-r1/
+note: m347-r1 figures: figures.json is not beside the index, in m347-r1/
+note: m351-r1 figures: figures.json is not beside the index, in m351-r1/
+note: m353-r1 figures: figures.json is not beside the index, in m353-r1/
+note: m355-r1 figures: figures.json is not beside the index, in m355-r1/
+note: m348-r1 figures: figures.json is not beside the index, in m348-r1/
+note: m360-r1 figures: figures.json is not beside the index, in m360-r1/
+note: m361-r2 figures: figures.json is not beside the index, in m361-r2/
+note: m364-r1 figures: figures.json is not beside the index, in m364-r1/
+note: m372-r1 figures: figures.json is not beside the index, in m372-r1/
+note: m369-r1 figures: figures.json is not beside the index, in m369-r1/
+note: m370-r1 figures: figures.json is not beside the index, in m370-r1/
+note: m373-r1 figures: figures.json is not beside the index, in m373-r1/
+note: m374-r1 figures: figures.json is not beside the index, in m374-r1/
+note: admin-rule-switched-2026-12-19 figures: figures.json is not beside the index, in admin-rule-switched-2026-12-19/
+note: m371-r1 figures: figures.json is not beside the index, in m371-r1/
+note: m376-r1 figures: figures.json is not beside the index, in m376-r1/
+note: m377-r1 figures: figures.json is not beside the index, in m377-r1/
+note: m397-r1 figures: figures.json is not beside the index, in m397-r1/
+SKIPPED (--no-check): reachability not verified
+exit 0
+== previews-lint.mjs
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+note: m238-r1 q1: chip 'Not clear — say what' asks for words but is not marked free: true
+note: m234-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m236-r1 q1: chip 'No — say what' asks for words but is not marked free: true
+note: m249-r1 q2: chip 'Change one — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'One needed fixing — say which' asks for words but is not marked free: true
+note: m253-r1 q1: chip 'I'd hide a form — say which' asks for words but is not marked free: true
+note: m272-r1 q2: chip 'I'll write it below' asks for words but is not marked free: true
+note: m258-r1 q1: chip 'Not yet — one looks wrong (say which)' asks for words but is not marked free: true
+note: m289-r1 q2: chip 'Not yet — I will say what' asks for words but is not marked free: true
+note: m38-r1c q1: chip 'This week, I will say when I sit down' asks for words but is not marked free: true
+note: m344-r1 figures: figures.json is not beside the index, in m344-r1/
+note: m345-r1 figures: figures.json is not beside the index, in m345-r1/
+note: m347-r1 figures: figures.json is not beside the index, in m347-r1/
+note: m351-r1 figures: figures.json is not beside the index, in m351-r1/
+note: m353-r1 figures: figures.json is not beside the index, in m353-r1/
+note: m355-r1 figures: figures.json is not beside the index, in m355-r1/
+note: m348-r1 figures: figures.json is not beside the index, in m348-r1/
+note: m360-r1 figures: figures.json is not beside the index, in m360-r1/
+note: m361-r2 figures: figures.json is not beside the index, in m361-r2/
+note: m364-r1 figures: figures.json is not beside the index, in m364-r1/
+note: m372-r1 figures: figures.json is not beside the index, in m372-r1/
+note: m369-r1 figures: figures.json is not beside the index, in m369-r1/
+note: m370-r1 figures: figures.json is not beside the index, in m370-r1/
+note: m373-r1 figures: figures.json is not beside the index, in m373-r1/
+note: m374-r1 figures: figures.json is not beside the index, in m374-r1/
+note: admin-rule-switched-2026-12-19 figures: figures.json is not beside the index, in admin-rule-switched-2026-12-19/
+note: m371-r1 figures: figures.json is not beside the index, in m371-r1/
+note: m376-r1 figures: figures.json is not beside the index, in m376-r1/
+note: m377-r1 figures: figures.json is not beside the index, in m377-r1/
+note: m397-r1 figures: figures.json is not beside the index, in m397-r1/
+exit 0
+== 71-card-size.sh check
+m409-r1.0	232
+m409-r1.1	232
+exit 0

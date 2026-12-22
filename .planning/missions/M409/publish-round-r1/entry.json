@@ -1,0 +1,95 @@
+{
+ "id": "m409-r1",
+ "title": "Dark siren: the note is ready",
+ "date": "2026-12-22",
+ "mission": "M409",
+ "status": "open",
+ "summary": "The note is two pages. It says how much of the Hubble information is assumed population, and it says on page one that the model misses the simulated truth. Every number leads to its file. Our repository is public: landing makes the note and this round's papers readable by anyone. Nothing is sent; that stays yours.",
+ "questions": [
+  {
+   "text": "Who should get the note first?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing happens. You can read it first."
+    },
+    {
+     "label": "The EMRI forecast authors",
+     "consequence": "I prepare a short mail for you. You send it."
+    },
+    {
+     "label": "The LISA cosmology group",
+     "consequence": "I prepare a short mail for you. You send it."
+    },
+    {
+     "label": "Someone else, I'll write it",
+     "consequence": "Name them; I prepare the mail.",
+     "free": true
+    }
+   ]
+  },
+  {
+   "text": "Land the note on the public repository?",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing lands; the note stays on its branch."
+    },
+    {
+     "label": "Land",
+     "consequence": "Anyone can read the note and the round's papers, this card too. A test turns red if a number and its file part ways."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet",
+   "The EMRI forecast authors",
+   "The LISA cosmology group",
+   "Someone else, I'll write it"
+  ],
+  [
+   "Not yet",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "ruling",
+  "merge"
+ ],
+ "yes": [
+  "",
+  "Land"
+ ],
+ "figures": "figures.json",
+ "links": [
+  {
+   "label": "The note (react)",
+   "href": "/app/previews/m409-r1/NOTE.html",
+   "role": "react"
+  },
+  {
+   "label": "The outsider's attack (context)",
+   "href": "/app/previews/m409-r1/READ-OUTSIDER.md",
+   "role": "context"
+  },
+  {
+   "label": "The judge's attack (context)",
+   "href": "/app/previews/m409-r1/READ-ADVERSARIAL.md",
+   "role": "context"
+  },
+  {
+   "label": "The answers to both (context)",
+   "href": "/app/previews/m409-r1/ANSWERS.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m409-r1/REPORT-R1.md",
+   "role": "context"
+  }
+ ]
+}
