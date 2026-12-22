@@ -82,8 +82,8 @@
    "reason": "definition of h"
   },
   {
-   "text": "Scaled to 139 events",
-   "reason": "event count of the scaled row, results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md, row N139_scaled; the count: .planning/missions/M192/PREREGISTRATION_RANK1.md:131"
+   "text": "(1+z), to allow",
+   "reason": "one plus redshift, a formula"
   },
   {
    "text": "rate         p(z) φ(M),   p(z) = (dV/dz) (1+z)^(κ₀+κ−1),   φ ∝ 10^(s (log₁₀M − 5)) per dex",
@@ -196,18 +196,6 @@
    "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:102"
   },
   {
-   "text": "| 7.45 |",
-   "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:104"
-  },
-  {
-   "text": "| 0.55 dex |",
-   "reason": "centre of a prior, an input, .planning/missions/M192/PREREGISTRATION_RANK1.md:105"
-  },
-  {
-   "text": "signal-to-noise ratio of 20",
-   "reason": "detection threshold, an input, docs/derivations/rank1_information_budget_ADDENDUM_A1_20261210.md:67"
-  },
-  {
    "text": "`c8d70d9f`",
    "reason": "a commit"
   },
@@ -217,10 +205,6 @@
   },
   {
    "text": "darksiren_emri_test/rank1_note darksiren_emri_test/rank1",
-   "reason": "a path"
-  },
-  {
-   "text": "`analysis/rank1`",
    "reason": "a path"
   },
   {
@@ -268,7 +252,7 @@
     "sd": "fit-model-sd"
    },
    {
-    "label": "the simulation, population held, posterior",
+    "label": "the simulation, population held at values fitted to it",
     "mean": "fit-held-h",
     "sd": "fit-held-sd"
    },
@@ -1112,12 +1096,12 @@
   {
    "id": "score-many",
    "sentence": "mean score of the rate evolution in the re-test",
-   "printed": "−3.19",
+   "printed": "−3.2",
    "unit": "standard errors",
-   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
-   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
-   "at": "| (i) A2 stored, seed61000 (decides the flag) | +2.61 | **−3.19** | +2.75 | −0.51 | −0.26 | fail |",
-   "round": null,
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json",
+   "sha256": "c5ffd67f2a418409b682f914b9af510987318f8c8937f176f3f00e3465e6cbc6",
+   "at": "/T0_A2/seed61000/1",
+   "round": 1,
    "approved": "yes",
    "approval": "A-R3",
    "caveat": "check failed"
@@ -1260,32 +1244,6 @@
    "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
    "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
    "at": "| fiducial (prior centre) | 0.73 | 0 | −0.43 | 7.45 | 0.55 |",
-   "round": null,
-   "approved": "yes",
-   "approval": "A-R3",
-   "caveat": ""
-  },
-  {
-   "id": "best-h-low",
-   "sentence": "lowest best-fit h over the noise draws",
-   "printed": "0.365",
-   "unit": "h",
-   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
-   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
-   "at": "  seeds 192000–192007, h_MAP is 0.365–0.367: the pull comes from the table, not from one noise draw.",
-   "round": null,
-   "approved": "yes",
-   "approval": "A-R3",
-   "caveat": ""
-  },
-  {
-   "id": "best-h-high",
-   "sentence": "highest best-fit h over the noise draws",
-   "printed": "0.367",
-   "unit": "h",
-   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
-   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
-   "at": "  seeds 192000–192007, h_MAP is 0.365–0.367: the pull comes from the table, not from one noise draw.",
    "round": null,
    "approved": "yes",
    "approval": "A-R3",
@@ -1475,7 +1433,7 @@
   },
   {
    "id": "corr",
-   "sentence": "correlation of h and the rate evolution",
+   "sentence": "normalised off-diagonal element of the Fisher matrix for h and the rate evolution (not the correlation of the two errors)",
    "printed": "−0.992",
    "unit": "none",
    "file": "results/rank1_r2_20261210/a2_settle/A2_SETTLE.json",
@@ -1515,12 +1473,12 @@
   {
    "id": "score-second-h",
    "sentence": "mean score of h in the re-test, second table",
-   "printed": "+4.45",
+   "printed": "4.5",
    "unit": "standard errors",
-   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
-   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
-   "at": "| (i) A2 stored, seed62000 (reported) | **+4.45** | **−4.79** | +2.05 | +1.14 | −1.20 | fail |",
-   "round": null,
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json",
+   "sha256": "c5ffd67f2a418409b682f914b9af510987318f8c8937f176f3f00e3465e6cbc6",
+   "at": "/T0_A2/seed62000/0",
+   "round": 1,
    "approved": "yes",
    "approval": "A-R3",
    "caveat": "check failed"
@@ -1528,12 +1486,12 @@
   {
    "id": "score-second-rate",
    "sentence": "mean score of the rate evolution, second table",
-   "printed": "−4.79",
+   "printed": "−4.8",
    "unit": "standard errors",
-   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.md",
-   "sha256": "0a7934eac6e3dfdfd0503db99bb50565374236d1fdab80f8cf1610a16c973582",
-   "at": "| (i) A2 stored, seed62000 (reported) | **+4.45** | **−4.79** | +2.05 | +1.14 | −1.20 | fail |",
-   "round": null,
+   "file": "results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json",
+   "sha256": "c5ffd67f2a418409b682f914b9af510987318f8c8937f176f3f00e3465e6cbc6",
+   "at": "/T0_A2/seed62000/1",
+   "round": 1,
    "approved": "yes",
    "approval": "A-R3",
    "caveat": "check failed"
@@ -1591,17 +1549,69 @@
    "caveat": "model forecast, not data"
   },
   {
-   "id": "sim-hosts",
-   "sentence": "hosts the simulation drew from the catalogue",
-   "printed": "5",
-   "unit": "per cent",
-   "file": "results/misfit_r1_20261216/MISFIT_READOUT.md",
-   "sha256": "46affe90e10df68f36fa9703624bdbacac9351d93d908d74d7bbfc3c7f9c7083",
-   "at": "- The size of the neglected (1 − f_k) factor, or of the 5 % catalogue hosts beyond the dark-only row.",
+   "id": "sparse-events",
+   "sentence": "the smaller number of events",
+   "printed": "139",
+   "unit": "events",
+   "file": "results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md",
+   "sha256": "a9d5fc9223ffb62e289a8a9aa92eaacf4e85b26074554eb6c2b600913e760434",
+   "at": "N139_scaled = F_exp × 139/N_T + P (never subset medians; erratum E-3).",
    "round": null,
    "approved": "yes",
-   "approval": "A-MIS",
-   "caveat": ""
+   "approval": "A-R2",
+   "caveat": "a published count, an input"
+  },
+  {
+   "id": "threshold",
+   "sentence": "signal-to-noise ratio needed for detection",
+   "printed": "20",
+   "unit": "none",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A1_20261210.md",
+   "sha256": "db1cec3dc69a99f20e946394f694d46a80036e9e70930be180cc9dade2d4047a",
+   "at": "d_L(z, 0.73) < d_hor; SNR = 20 d_hor/d_L; σ_dL = d_L · c/SNR with c drawn from the table's",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R2",
+   "caveat": "an input"
+  },
+  {
+   "id": "spec-error",
+   "sentence": "error of a spectroscopic redshift, before the factor of one plus z",
+   "printed": "0.001",
+   "unit": "redshift",
+   "file": "docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md",
+   "sha256": "50af3f5a1f0afa334b69f00f5b34479269da6c477a99bee798b8830a8d43a43d",
+   "at": "C_i(z) = N(z; z_h, σ_s) / n̄_i(z), σ_s = 0.001(1 + z_i), z_h = z_i + σ_s ε, f_cat = 1,",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-RK3",
+   "caveat": "an input"
+  },
+  {
+   "id": "norm-centre",
+   "sentence": "assumed normalisation of the galaxy relation",
+   "printed": "7.45",
+   "unit": "dex",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "| fiducial (prior centre) | 0.73 | 0 | −0.43 | 7.45 | 0.55 |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an input"
+  },
+  {
+   "id": "scatter-centre",
+   "sentence": "assumed scatter of that relation",
+   "printed": "0.55",
+   "unit": "dex",
+   "file": "results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md",
+   "sha256": "3f35435b33cdf46fc19d27f4ffc33d78f6f6acc4bf9abc3b35ca274a20ce66f7",
+   "at": "| fiducial (prior centre) | 0.73 | 0 | −0.43 | 7.45 | 0.55 |",
+   "round": null,
+   "approved": "yes",
+   "approval": "A-R3",
+   "caveat": "an input"
   }
  ]
 }

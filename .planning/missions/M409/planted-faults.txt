@@ -1,0 +1,12 @@
+== the untouched copy
+the note agrees with its result files
+exit 0
+== fault 1: one digit of one printed value (factor 3.18 -> 3.19)
+REFUSED: claim factor: the note prints 3.19, results/rank1_r2_20261210/expected_fisher.json says 3.18
+exit 1
+== fault 2: one byte of a result file (A4_READOUT.json, one space added at the end)
+REFUSED: results/rank1_a4_20261213/A4_READOUT.json changed or is gone; claims: fit-free-h, fit-free-sd, band-sets, full-factor, full-factor-error, band-low, band-high, first-ratio, first-ratio-error, curvature-ratio, fixed-at-best
+exit 1
+== fault 3: one approval set to no (claim fit-free-h)
+REFUSED: claim fit-free-h: not approved
+exit 1
