@@ -157,9 +157,10 @@ def draw(data: Row) -> str:
         data["figure"],
     )
     out: list[str] = []
+    halo = 'stroke="#fff" stroke-width="4" paint-order="stroke"'
 
     def put(x: float, y: float, s: str, anchor: str = "middle", extra: str = "") -> None:
-        out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"{extra}>{s}</text>')
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"{extra} {halo}>{s}</text>')
 
     def line(x1: float, y1: float, x2: float, y2: float, style: str) -> None:
         out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" {style}/>')
@@ -222,11 +223,10 @@ def appendix(data: Row) -> str:
     """The claims table: where every number of the text and the figure comes from."""
     lines = ["", "## Appendix: every number and its file", ""]
     lines += ["The author's approvals, each a line of [the ledger](../../" + str(LEDGER) + "):", ""]
+    label = {a["id"]: a.get("label", a["id"]) for a in data["approvals"]}
     for a in data["approvals"]:
         lines.append(
-            f"- **{a['id']}** ({a['time'][:10]}): “{a['words']}”. {a['about']}"
-            if "about" in a
-            else f"- **{a['id']}** ({a['time'][:10]}): “{a['words']}”."
+            f"- **{label[a['id']]}** ({a['time'][:10]}): “{a['words']}”. {a.get('about', '')}"
         )
     lines += [
         "",
@@ -236,9 +236,10 @@ def appendix(data: Row) -> str:
     for c in data["claims"]:
         how = f", times {c['scale']}" if "scale" in c else ""
         how += ", without its sign" if c.get("abs") else ""
-        place = c["at"].replace("|", "\\|").replace("`", "")
+        place = c["at"].strip() if len(c["at"]) < 90 else c["at"].strip()[:80] + " …"
+        place = place.replace("|", "\\|").replace("`", "")
         link = f"[{Path(c['file']).name}](../../{c['file']}) `{place}`{how}"
-        cells = [f"{c['printed']}", c["sentence"], link, c["approval"], c["caveat"]]
+        cells = [f"{c['printed']}", c["sentence"], link, label[c["approval"]], c["caveat"]]
         lines.append("| " + " | ".join(cells) + " |")
     lines += ["", "The files, with the start of their sha256:", ""]
     files = {c["file"]: c["sha256"] for c in data["claims"]}
@@ -286,7 +287,7 @@ def to_html(note: str, figure: str) -> str:
         "body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 Georgia,serif;"
         "color:#222;background:#fff}table{border-collapse:collapse;font-size:13px;display:block;"
         "overflow-x:auto}td,th{border:1px solid #ccc;padding:3px 6px;text-align:left;"
-        "vertical-align:top}pre{background:#f5f5f5;padding:.7rem;overflow-x:auto}"
+        "vertical-align:top}pre{font-size:12px;background:#f5f5f5;padding:.7rem;overflow-x:auto}"
         "code{font-size:85%;overflow-wrap:anywhere}svg{width:100%;height:auto}"
     )
     title = html.escape(note.split("\n", 1)[0].lstrip("# "))
