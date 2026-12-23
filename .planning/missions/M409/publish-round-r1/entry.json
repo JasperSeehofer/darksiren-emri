@@ -30,12 +30,12 @@
    ]
   },
   {
-   "text": "Land the note on the public repository?",
+   "text": "Land the note on the public repository? The branch's history also names 20 other cards of your private app, by number or title, without their content.",
    "kind": "merge",
    "chips": [
     {
      "label": "Not yet",
-     "consequence": "Nothing lands; the note stays on its branch."
+     "consequence": "Nothing lands; the note stays on its branch. Add the words “clean the history first” if those card names should stay private."
     },
     {
      "label": "Land",
