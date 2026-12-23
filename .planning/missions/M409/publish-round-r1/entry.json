@@ -4,7 +4,7 @@
  "date": "2026-12-22",
  "mission": "M409",
  "status": "open",
- "summary": "The note is two pages. It says how much of the Hubble information is assumed population, and it says on page one that the model misses the simulated truth. Every number leads to its file. Our repository is public: landing makes the note and this round's papers readable by anyone. Nothing is sent; that stays yours.",
+ "summary": "The note prints on seven pages: under three of text, then a table of every number. It says how much of the Hubble information is assumed population. Page one, first under “The answer”: the model misses the simulated truth, 0.38 against 0.73. Our repository is public: landing makes the note and this round's papers readable by anyone. Nothing is sent.",
  "questions": [
   {
    "text": "Who should get the note first?",
@@ -88,7 +88,7 @@
   },
   {
    "label": "Round report (context)",
-   "href": "/app/previews/m409-r1/REPORT-R1.md",
+   "href": "/app/previews/m409-r1/REPORT-R2.md",
    "role": "context"
   }
  ]
