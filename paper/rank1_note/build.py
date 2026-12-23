@@ -289,6 +289,10 @@ def to_html(note: str, figure: str) -> str:
         "overflow-x:auto}td,th{border:1px solid #ccc;padding:3px 6px;text-align:left;"
         "vertical-align:top}pre{font-size:12px;background:#f5f5f5;padding:.7rem;overflow-x:auto}"
         "code{font-size:85%;overflow-wrap:anywhere}svg{width:100%;height:auto}"
+        "@page{margin:11mm 14mm}@media print{body{max-width:none;margin:0;padding:0;"
+        "font:9.5pt/1.27 'Times New Roman','Liberation Serif',serif}h1{font-size:14pt;margin:0 0 4pt}"
+        "h2{font-size:11pt;margin:6pt 0 2pt}p,ul,table,figure{margin:3pt 0}table{display:table;"
+        "font-size:8pt}td,th{padding:1px 4px}h1,h2{break-after:avoid}figure,tr,pre{break-inside:avoid}pre{font-size:7.5pt;white-space:pre-wrap;margin:3pt 0}}"
     )
     title = html.escape(note.split("\n", 1)[0].lstrip("# "))
     return (

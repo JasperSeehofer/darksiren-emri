@@ -10,7 +10,7 @@ Our question: **how much of the information on h is an assumption about the popu
 
 ## The answer
 
-*The model does not describe our own simulation well: see below.*
+**First, a warning.** Fitted to the simulated events themselves, with the population free, this model gives h = 0.376 ± 0.042 (posterior). The simulation was made with 0.73. **So the model does not describe these events well**, we do not know why, and this is a caution on every number here, including the factor below.
 
 Inside this model, freeing the population widens the error on h by a factor **3.18, with a Monte Carlo error of about 0.28**, for our reading of today's GLADE+ galaxy catalogue. This is the model's expected Fisher estimate, the mean over 16 model-drawn sets of 1590 events, as many as our first simulated table holds. (Its error is scaled back from a larger run; the result file prints one that is too small.) A second table gives 3.23. With 128 sets the two tables give 3.08 ± 0.10 and 3.05 ± 0.15.
 
@@ -20,28 +20,35 @@ In the Fisher matrix this shows as a near-degeneracy: h and the evolution of the
 |---|---|---|---|---|
 | GLADE+ today | 0.0389 | 0.1239 | 3.18 | 0.999 |
 | LSST+Euclid photometry | 0.0388 | 0.1192 | 3.08 | 0.989 |
-| pointed spectroscopy of twenty hosts, assumed identified (calibration “undefined”, see below) | 0.0022 | 0.0022 | 1.001 | 0.003 |
+| pointed spectroscopy of twenty hosts, assumed identified (“undefined”) | 0.0022 | 0.0022 | 1.001 | 0.003 |
+
+On GLADE+ twenty such hosts give an expected error of 0.0023 and a factor of 1.002. The calibration word, also for the last row, is “undefined”: the numerical check of the likelihood failed, on a finer grid as well.
 
 - **The factor depends on the prior on the rate evolution.** For prior widths of 0.125, 0.25, 0.5, 1 and 2 it is 1.31, 1.90, 3.18, 5.08 and 6.68. We fixed 0.5 beforehand. It is a choice, so read the result as a curve. It crosses 1.30 at a width of 0.122 (0.121 on the second table). That line is one reviewer's judgement, not a law.
 - **It depends on the number of events.** Scaled to 139 events, a published four-year count (Pozzoli et al. 2023), the factor is 1.40.
 - **It depends on how distance errors grow with distance.** In our draws a more distant source has a larger error. With the error of a randomly chosen event instead, the factor falls from 3.08 to 1.000. We do not know why, and no file holds the two errors behind that ratio. The answer rests on this scaling.
 
-![Left: the widening factor against the prior width. Right: where the fits land against the simulated truth.](figure.svg)
-
 ## Why to doubt it
 
-**The model does not describe our own simulation.** Fitted to the simulated events themselves, with the population free, this model gives h = 0.376 ± 0.042 (posterior). The simulation was made with 0.73. So the model does not describe these events well, we do not know why, and this is a caution on every number here, including the factor above.
+**The misfit.**
 
 - On 32 tables drawn from the model itself, the best fits scatter as 0.730 ± 0.061. This scatter is not a posterior width: it is narrower than the forecast error, as expected when the truth sits at the centre of the priors.
 - With the population held at its assumed values, the simulated table gives 0.719 ± 0.038. This is partly circular: those values were fitted to the same table with h set to the truth.
 - The largest gap between cumulative distributions of table and model is 0.309 in source mass, 0.083 in redshift and 0.134 in loudness at a given mass. The most extreme model-drawn sets reach 0.037, 0.040 and 0.037.
+
+**Two estimates of the same matrix disagree.** The factor uses the outer product of the scores; the curvature should agree within a fraction of 0.10. With 16 sets it gave 2.79, a gap of 12.4 %: the check failed. With 128 sets the gap was 7.8 ± 3.2 % (10.8 ± 3.5 % on the second table), and the outcome was “unsettled”.
+
+![Left: the widening factor against the prior width. Right: where the fits land against the simulated truth.](figure.svg)
+
+**More on the misfit.** Its cause is open.
+
 - The best-fit slope of the black-hole mass function is +0.82; we assumed −0.43.
 - The second table's free fit gave 0.290 with the full likelihood and 0.317 without the catalogue. Its starting points disagree, and in the later fit the mass slope sits at a bound.
 - Putting in the law from which the simulated hosts were drawn does not help: h runs to 1.23, the edge of its range. (This test was not registered beforehand and neglects one factor.)
 
-The cause is open. The simulation holds fewer very loud events than our detection model allows: a lead, no finding.
+The simulation holds fewer very loud events than our detection model allows: a lead, no finding.
 
-**Two estimates of the same matrix disagree.** The factor uses the outer product of the scores; the curvature should agree within a fraction of 0.10. With 16 sets it gave 2.79, a gap of 12.4 %: the check failed. With 128 sets the gap was 7.8 ± 3.2 % (10.8 ± 3.5 % on the second table), and the outcome was “unsettled”. The mean score, which should be zero, passed with 16 sets and failed with 128: the rate evolution stands at −3.2 standard errors, and on the second table h itself at +4.5, the rate at −4.8. One suspect: our draws tie the distance error to the distance, and the likelihood leaves that out. With the tie cut both checks pass, but the factor is then 1.000, so it is another test; the registered outcome was “unresolved”.
+The mean score, which should be zero, passed with 16 sets and failed with 128: the rate evolution stands at −3.2 standard errors, and on the second table h itself at +4.5, the rate at −4.8. One suspect: our draws tie the distance error to the distance, and the likelihood leaves that out. With the tie cut both checks pass, but the factor is then 1.000, so it is another test; the registered outcome was “unresolved”.
 
 **On the tables themselves the factor is another number.** The information measured on the first table is not positive definite and defines no factor; on the second it gives 5.40. In the full fit of the first table, the ratio as first registered (population held at its assumed values) is 1.09 ± 0.03, or 1.10 ± 0.03 once the sampler had settled: below the line. Only after seeing this did we divide by the width at the best-fit population, 0.017: this gives 2.48 ± 0.06, at the wrong h, at the lower edge of the range 2.54 to 4.46 of a related but different estimator on model-drawn tables. The curvature, the like-for-like number, gives 2.16, outside it.
 
@@ -84,7 +91,7 @@ population free    ([(F + Q)⁻¹]_hh)^(1/2),   Q = 1/(prior width)² on each fr
 
 **Pointed spectroscopy.** The deep catalogue again, but the twenty events with the fewest candidate hosts get a spectroscopic redshift, their host assumed identified with certainty. The redshift error is 0.001 (1+z), to allow for peculiar velocities.
 
-Twenty such hosts on GLADE+ give an expected error of 0.0023 and a factor of 1.002. The registered calibration word is “undefined”: the numerical check of the likelihood failed, on a finer grid as well. The hosts are close (redshift 0.016 to 0.067). Measured on the tables, the error is larger: 0.0037 and 0.0031.
+Those on GLADE+ are close (redshift 0.016 to 0.067). Measured on the tables, the error is larger: 0.0037 and 0.0031.
 
 Weighting hosts by mass is not our idea: Laghi et al. (2021, section 6.4) propose it, and Zhu et al. (2024) compare masses in their framework.
 
@@ -95,14 +102,14 @@ Weighting hosts by mass is not our idea: Laghi et al. (2021, section 6.4) propos
 
 ## How to check us
 
-Repository: [darksiren-emri](https://github.com/JasperSeehofer/darksiren-emri), commit `c8d70d9f`. Every number's file, place and approval: see the appendix.
+Repository: [darksiren-emri](https://github.com/JasperSeehofer/darksiren-emri), branch `main`, which holds the note and its check. The result files are as of commit `c8d70d9f`.
 
 ```
 python paper/rank1_note/build.py --check
 python -m pytest darksiren_emri_test/rank1_note darksiren_emri_test/rank1
 ```
 
-The first command fails if a number, a result file or an approval line changed. It does not repeat the physics, nor notice an approval withdrawn by a later line. The second also tests the model code. Read the [derivation](../../docs/derivations/rank1_information_budget.md) with its [erratum](../../docs/RANK1_ERRATUM_20261210.md) and addenda.
+The first command fails if a number, a result file or an approval line changed. It does not repeat the physics, nor notice an approval withdrawn by a later line. The second also tests the model code and needs the packages installed. Read the [derivation](../../docs/derivations/rank1_information_budget.md) with its [erratum](../../docs/RANK1_ERRATUM_20261210.md) and addenda.
 
 ## References
 
