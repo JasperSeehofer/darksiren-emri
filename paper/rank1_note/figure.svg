@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" font-family="sans-serif" font-size="13" fill="#222"><title>The widening factor against the prior width, and where the fits land</title><rect width="900" height="390" fill="#fff"/>
+<text x="250.0" y="28.0" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke">Widening factor against the prior width</text>
+<line x1="60.0" y1="330.0" x2="440.0" y2="330.0" stroke="#555"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="330.0" stroke="#555"/>
+<line x1="60.0" y1="283.1" x2="440.0" y2="283.1" stroke="#b3361e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="436.0" y="277.1" text-anchor="end" fill="#b3361e" stroke="#fff" stroke-width="4" paint-order="stroke">reviewer's line 1.30</text>
+<polyline fill="none" stroke="#1f5fa8" stroke-width="2" points="90.0,282.7 170.0,261.4 250.0,215.2 330.0,146.7 410.0,88.9"/>
+<circle cx="90.0" cy="282.7" r="4" fill="#1f5fa8"/>
+<text x="90.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.125</text>
+<text x="81.0" y="273.7" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">1.31</text>
+<circle cx="170.0" cy="261.4" r="4" fill="#1f5fa8"/>
+<text x="170.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.25</text>
+<text x="161.0" y="252.4" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">1.90</text>
+<circle cx="250.0" cy="215.2" r="4" fill="#1f5fa8"/>
+<text x="250.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.5</text>
+<line x1="250.0" y1="205.1" x2="250.0" y2="225.3" stroke="#1f5fa8" stroke-width="2"/>
+<text x="241.0" y="206.2" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">3.18 ± 0.28</text>
+<circle cx="330.0" cy="146.7" r="4" fill="#1f5fa8"/>
+<text x="330.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="321.0" y="137.7" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">5.08</text>
+<circle cx="410.0" cy="88.9" r="4" fill="#1f5fa8"/>
+<text x="410.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">2</text>
+<text x="401.0" y="79.9" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">6.68</text>
+<text x="250.0" y="374.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">prior width on the rate evolution, κ (each step doubles)</text>
+<text x="690.0" y="28.0" text-anchor="middle" font-weight="bold" stroke="#fff" stroke-width="4" paint-order="stroke">Where the fits land, h</text>
+<line x1="814.6" y1="66.0" x2="814.6" y2="330.0" stroke="#b3361e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="814.6" y="58.0" text-anchor="middle" fill="#b3361e" stroke="#fff" stroke-width="4" paint-order="stroke">simulated truth 0.73</text>
+<line x1="769.2" y1="132.0" x2="860.0" y2="132.0" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="814.6" cy="132.0" r="5" fill="#1f5fa8"/>
+<text x="860.0" y="118.0" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">model-drawn tables, scatter of best fits</text>
+<text x="814.6" y="152.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.730 ± 0.061</text>
+<line x1="778.2" y1="205.3" x2="834.7" y2="205.3" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="806.4" cy="205.3" r="5" fill="#1f5fa8"/>
+<text x="860.0" y="191.3" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population held at values fitted to it</text>
+<text x="806.4" y="225.3" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.719 ± 0.038</text>
+<line x1="520.0" y1="278.7" x2="582.5" y2="278.7" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="551.2" cy="278.7" r="5" fill="#1f5fa8"/>
+<text x="520.0" y="264.7" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">the simulation, population free, posterior</text>
+<text x="551.2" y="298.7" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">0.376 ± 0.042</text>
+<line x1="520.0" y1="330.0" x2="860.0" y2="330.0" stroke="#555"/>
+<text x="690.0" y="350.0" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">h (Hubble constant in units of a hundred km/s/Mpc)</text>
+</svg>

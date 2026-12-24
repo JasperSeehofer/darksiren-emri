@@ -1,0 +1,79 @@
+{
+ "v": "figures/1",
+ "level": "template",
+ "template": "mission-report",
+ "blocks": [
+  {
+   "kind": "takeaway",
+   "title": "Most of the Hubble information in this model is assumed population, and the model misses its own simulation",
+   "lede": "The note says both on its first page. No outside reader has checked it yet."
+  },
+  {
+   "kind": "interval.band",
+   "title": "How much wider the Hubble error gets when the population is free",
+   "label": "Prior width 0.5 (ours)",
+   "value": 3.18,
+   "error": 0.28,
+   "digits": 2,
+   "band": {
+    "lo": 1,
+    "hi": 1.3,
+    "label": "Below the reviewer's line"
+   },
+   "others": [
+    {
+     "value": 1.31,
+     "label": "Prior width 0.125"
+    },
+    {
+     "value": 1.9,
+     "label": "Prior width 0.25"
+    },
+    {
+     "value": 5.08,
+     "label": "Prior width 1"
+    },
+    {
+     "value": 6.68,
+     "label": "Prior width 2"
+    }
+   ],
+   "scale": {
+    "lo": 0,
+    "hi": 7
+   },
+   "notes": [
+    "1 means no widening. The prior is our assumption on how the event rate changes with redshift.",
+    "With distance errors that do not grow with distance the factor is 1.000. We do not know why."
+   ]
+  },
+  {
+   "kind": "interval.band",
+   "title": "Where the fits land against the true value, 0.73",
+   "label": "Population free",
+   "value": 0.376,
+   "error": 0.042,
+   "digits": 3,
+   "band": {
+    "lo": 0.669,
+    "hi": 0.791,
+    "mid": 0.73,
+    "label": "32 sets drawn from the model"
+   },
+   "others": [
+    {
+     "value": 0.719,
+     "error": 0.038,
+     "label": "Population held"
+    }
+   ],
+   "scale": {
+    "lo": 0.2,
+    "hi": 1.0
+   },
+   "notes": [
+    "The held values were fitted to the same simulated events, so the second point is partly circular."
+   ]
+  }
+ ]
+}

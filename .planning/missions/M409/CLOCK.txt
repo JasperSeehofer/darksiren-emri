@@ -1,0 +1,34 @@
+Tue Dec 22 08:50:12 PM CET 2026  (76-meter.sh status printed nothing, exit 0: no reading yet; later readings come from the meter's own state file)
+== item 0, start checks
+$ git merge-base --is-ancestor c8d70d9f HEAD; echo $?
+0
+$ git status --short -- ":!.planning/missions/M409"
+(empty)
+$ git rev-parse HEAD:darksiren_emri
+71acb98b0fd8a0f9d3aad9595eb9fc084cae0b6d
+$ ledger line 132
+ 2026-12-10 | 830b8a11 | presented | APPROVED (author, card m316-r2 Q1, 09:51: "Approve the amended derivation") 
+$ ledger line 135
+ 2026-12-13 | 945ec985 | presented | APPROVED (author, card m320-r3 Q1, 21:21: "Approve the method") 
+$ ledger line 136
+ 2026-12-15 | 8b870cba | presented | APPROVED (author, card m329-r1 Q1, 19:40: "Approve the definition") 
+$ ledger line 138
+ 2026-12-16 | e38d8bfb | presented | APPROVED (author, card m342-r1 Q1, 14:48: "Approve the method") 
+$ ledger line 140
+ 2026-12-16 | 1cf0dabf | presented | APPROVED (author, card m344-r1 Q1, 20:58: "Approve the method") 
+$ sha256sum <the six JSON files>
+2dfc7bab54d92121ff7a04cf86c0fbff582c4b1488c29ae1caff051fab7a461c  results/rank1_r2_20261210/expected_fisher.json
+a99a2a752cb665fcadd7820f0bdfef499e4b9407de88d6b0d574e67ae91fe190  results/rank1_r2_20261210/a2_settle/A2_SETTLE.json
+91cc2f99419c6aa8f206889a4e358d11c1af29a64b59011060231496c396db22  results/rank1_a4_20261213/A4_READOUT.json
+ea770e424816c589916fb9a9f411185bb3afdeec4febc0461ec7c8fa183ef121  results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json
+1141ae9db2f4024f3c80e0fa3a398945994db13f686d2fb5798cbfb6129c7be8  results/rank3_r1_20261216/GOLDEN_READOUT.json
+858d0c666c28ef7ad898d387c4bb5973c606c8b6b9348184ecbf2871f1df92f2  results/misfit_r1_20261216/MISFIT_READOUT.json
+all files of the page's Seed claims are tracked (git ls-files --error-unmatch: exit 0)
+Tue Dec 22 08:50:46 PM CET 2026 | item 0 done | meter 0.063 M, wall 0 min (read by the meter at 2026-12-22T20:50:24+01:00)
+Tue Dec 22 08:58:00 PM CET 2026 | registration written by the judge | meter 0.511 M, wall 7 min (read by the meter at 2026-12-22T20:57:25+01:00)
+Tue Dec 22 09:01:33 PM CET 2026 | items 2 and 3 done | meter 0.806 M, wall 11 min (read by the meter at 2026-12-22T21:01:26+01:00)
+Tue Dec 22 09:06:10 PM CET 2026 | outsider's read answered | meter 1.14 M, wall 15 min (read by the meter at 2026-12-22T21:05:27+01:00)
+Tue Dec 22 09:13:38 PM CET 2026 | both attacks answered, faults planted | meter 1.589 M, wall 23 min (read by the meter at 2026-12-22T21:13:29+01:00)
+Tue Dec 22 09:44:17 PM CET 2026 | suite green; report | meter 1.833 M, wall 54 min (read by the meter at 2026-12-22T21:43:36+01:00)
+Tue Dec 22 10:05:37 PM CET 2026 | report written | meter 1.93 M, wall 75 min (read by the meter at 2026-12-22T22:04:42+01:00)
+Wed Dec 23 01:24:40 AM CET 2026 | R2 repairs done | meter 2.965 M, wall 274 min (read by the meter at 2026-12-23T01:23:36+01:00)

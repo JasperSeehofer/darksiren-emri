@@ -1,0 +1,50 @@
+Tue Dec 22 10:05:37 PM CET 2026
+== publish-preview.sh (throw-away tree)
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs <tree>/app/public/previews/index.json
+
+SKIPPED (--no-check): reachability not verified
+exit 0
+== previews-lint.mjs
+mise WARN  deprecated [idiomatic_version_file_enable_tools]: 
+Idiomatic version files like ~/Repositories/darksiren-emri-wt/M409-rank1-note-living/.python-version are currently enabled by default. However, this will change in mise 2025.10.0 to instead default to disabled.
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+    mise settings add idiomatic_version_file_enable_tools python
+
+You can disable idiomatic version files with:
+
+    mise settings add idiomatic_version_file_enable_tools "[]"
+
+See https://github.com/jdx/mise/discussions/4345 for more information.
+exit 0
+== 71-card-size.sh check
+m409-r1.0	232
+m409-r1.1	232
+exit 0

@@ -1,0 +1,247 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.0.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /home/ops/Repositories/darksiren-emri-wt/M409-rank1-note-living
+configfile: pyproject.toml
+plugins: benchmark-5.2.3, cov-7.0.0, anyio-4.12.1
+collected 25 items
+
+darksiren_emri_test/rank1_note/test_note_build.py FFFFFFFFFFFFFFFFFFFFFF [ 88%]
+FFF                                                                      [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_t0_the_unchanged_fixture_builds _____________________
+darksiren_emri_test/rank1_note/test_note_build.py:140: in test_t0_the_unchanged_fixture_builds
+    assert "gives 0.376 ± 0.042; the truth is 0.73" in text
+E   AssertionError: assert 'gives 0.376 ± 0.042; the truth is 0.73' in '# A toy note\n\nFitted freely, the model gives {{fit-free-h}} ± {{fit-free-sd}}; the truth is {{truth-h}}.\nThe facto...{{word}}.\n\n![figure](figure.svg)\n\n## The model in one page\n\nFlat below redshift 3.0. The spread is {{spread}}.\n'
+____ test_t1_a_printed_value_that_differs_from_its_file_fails[factor-3.19] _____
+darksiren_emri_test/rank1_note/test_note_build.py:155: in test_t1_a_printed_value_that_differs_from_its_file_fails
+    toy.refused(cid, wrong)
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t1_a_printed_value_that_d0'], returncode=0, stdout='', stderr='').returncode
+_____ test_t1_a_printed_value_that_differs_from_its_file_fails[factor-3.2] _____
+darksiren_emri_test/rank1_note/test_note_build.py:155: in test_t1_a_printed_value_that_differs_from_its_file_fails
+    toy.refused(cid, wrong)
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t1_a_printed_value_that_d1'], returncode=0, stdout='', stderr='').returncode
+__ test_t1_a_printed_value_that_differs_from_its_file_fails[word-calibrated] ___
+darksiren_emri_test/rank1_note/test_note_build.py:155: in test_t1_a_printed_value_that_differs_from_its_file_fails
+    toy.refused(cid, wrong)
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t1_a_printed_value_that_d2'], returncode=0, stdout='', stderr='').returncode
+____ test_t1_a_printed_value_that_differs_from_its_file_fails[spread-0.06] _____
+darksiren_emri_test/rank1_note/test_note_build.py:155: in test_t1_a_printed_value_that_differs_from_its_file_fails
+    toy.refused(cid, wrong)
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t1_a_printed_value_that_d3'], returncode=0, stdout='', stderr='').returncode
+_________________ test_t1_a_prose_line_must_occur_exactly_once _________________
+darksiren_emri_test/rank1_note/test_note_build.py:162: in test_t1_a_prose_line_must_occur_exactly_once
+    toy.refused("spread", "2 times")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t1_a_prose_line_must_occu0'], returncode=0, stdout='', stderr='').returncode
+_______________ test_t2_a_result_file_changed_by_one_byte_fails ________________
+darksiren_emri_test/rank1_note/test_note_build.py:167: in test_t2_a_result_file_changed_by_one_byte_fails
+    toy.refused("results/toy/out.json", "fit-free-h", "factor", "word")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t2_a_result_file_changed_0'], returncode=0, stdout='', stderr='').returncode
+__________________ test_t3_a_claim_without_approval_fails[no] __________________
+darksiren_emri_test/rank1_note/test_note_build.py:179: in test_t3_a_claim_without_approval_fails
+    toy.refused("factor", "approv")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t3_a_claim_without_approv0'], returncode=0, stdout='', stderr='').returncode
+___________ test_t3_a_claim_without_approval_fails[missing-approval] ___________
+darksiren_emri_test/rank1_note/test_note_build.py:179: in test_t3_a_claim_without_approval_fails
+    toy.refused("factor", "approv")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t3_a_claim_without_approv1'], returncode=0, stdout='', stderr='').returncode
+___________ test_t3_a_claim_without_approval_fails[unknown-approval] ___________
+darksiren_emri_test/rank1_note/test_note_build.py:179: in test_t3_a_claim_without_approval_fails
+    toy.refused("factor", "approv")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t3_a_claim_without_approv2'], returncode=0, stdout='', stderr='').returncode
+_____________ test_t4_the_ledger_line_must_stand_as_approved[gone] _____________
+darksiren_emri_test/rank1_note/test_note_build.py:194: in test_t4_the_ledger_line_must_stand_as_approved
+    toy.refused("A-TOY")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t4_the_ledger_line_must_s0'], returncode=0, stdout='', stderr='').returncode
+___________ test_t4_the_ledger_line_must_stand_as_approved[changed] ____________
+darksiren_emri_test/rank1_note/test_note_build.py:194: in test_t4_the_ledger_line_must_stand_as_approved
+    toy.refused("A-TOY")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t4_the_ledger_line_must_s1'], returncode=0, stdout='', stderr='').returncode
+___________ test_t4_the_ledger_line_must_stand_as_approved[pending] ____________
+darksiren_emri_test/rank1_note/test_note_build.py:194: in test_t4_the_ledger_line_must_stand_as_approved
+    toy.refused("A-TOY")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t4_the_ledger_line_must_s2'], returncode=0, stdout='', stderr='').returncode
+___ test_t4_a_file_the_approval_does_not_cover_fails[results/other/out.json] ___
+darksiren_emri_test/rank1_note/test_note_build.py:207: in test_t4_a_file_the_approval_does_not_cover_fails
+    toy.refused("factor", name, "A-TOY")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t4_a_file_the_approval_do0'], returncode=0, stdout='', stderr='').returncode
+___ test_t4_a_file_the_approval_does_not_cover_fails[results/toy/POSTHOC.md] ___
+darksiren_emri_test/rank1_note/test_note_build.py:207: in test_t4_a_file_the_approval_does_not_cover_fails
+    toy.refused("factor", name, "A-TOY")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t4_a_file_the_approval_do1'], returncode=0, stdout='', stderr='').returncode
+_______________ test_t5_an_undeclared_digit_fails_with_its_line ________________
+darksiren_emri_test/rank1_note/test_note_build.py:212: in test_t5_an_undeclared_digit_fails_with_its_line
+    toy.refused("NOTE.template.md:10", "7")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t5_an_undeclared_digit_fa0'], returncode=0, stdout='', stderr='').returncode
+_________ test_t5_a_literal_covers_only_as_many_places_as_it_declares __________
+darksiren_emri_test/rank1_note/test_note_build.py:217: in test_t5_a_literal_covers_only_as_many_places_as_it_declares
+    toy.refused("redshift 3.0")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t5_a_literal_covers_only_0'], returncode=0, stdout='', stderr='').returncode
+_________________________ test_t6_an_unknown_id_fails __________________________
+darksiren_emri_test/rank1_note/test_note_build.py:222: in test_t6_an_unknown_id_fails
+    toy.refused("nobody")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...build.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t6_an_unknown_id_fails0'], returncode=0, stdout='', stderr='').returncode
+________________________ test_t6_an_unused_claim_fails _________________________
+darksiren_emri_test/rank1_note/test_note_build.py:227: in test_t6_an_unused_claim_fails
+    toy.refused("spread")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ild.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t6_an_unused_claim_fails0'], returncode=0, stdout='', stderr='').returncode
+_____________ test_t7_the_misfit_must_stand_before_the_discussion ______________
+darksiren_emri_test/rank1_note/test_note_build.py:233: in test_t7_the_misfit_must_stand_before_the_discussion
+    toy.refused("fit-free-h", "before")
+darksiren_emri_test/rank1_note/test_note_build.py:125: in refused
+    assert done.returncode == 1, done.stdout + done.stderr
+E   AssertionError: 
+E   assert 0 == 1
+E    +  where 0 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...ld.py', '--root', '/tmp/pytest-of-ops/pytest-162/test_t7_the_misfit_must_stand_0'], returncode=0, stdout='', stderr='').returncode
+____________ test_t8_a_hand_edited_output_fails_the_check[NOTE.md] _____________
+darksiren_emri_test/rank1_note/test_note_build.py:242: in test_t8_a_hand_edited_output_fails_the_check
+    assert done.returncode == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...returncode=2, stdout='', stderr='usage: build.py [-h] --root ROOT\nbuild.py: error: unrecognized arguments: --check\n').returncode
+___________ test_t8_a_hand_edited_output_fails_the_check[figure.svg] ___________
+darksiren_emri_test/rank1_note/test_note_build.py:240: in test_t8_a_hand_edited_output_fails_the_check
+    path.write_text(path.read_text().replace("0.376", "0.730"))
+                    ^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-ops/pytest-162/test_t8_a_hand_edited_output_f1/paper/rank1_note/figure.svg'
+___________ test_t8_a_hand_edited_output_fails_the_check[NOTE.html] ____________
+darksiren_emri_test/rank1_note/test_note_build.py:240: in test_t8_a_hand_edited_output_fails_the_check
+    path.write_text(path.read_text().replace("0.376", "0.730"))
+                    ^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-ops/pytest-162/test_t8_a_hand_edited_output_f2/paper/rank1_note/NOTE.html'
+____________ test_t9_two_builds_agree_and_the_check_writes_nothing _____________
+darksiren_emri_test/rank1_note/test_note_build.py:249: in test_t9_two_builds_agree_and_the_check_writes_nothing
+    first = [(toy.note / n).read_bytes() for n in names]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+../../../.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:537: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-ops/pytest-162/test_t9_two_builds_agree_and_t0/paper/rank1_note/figure.svg'
+_________________ test_t10_the_note_in_this_repository_is_true _________________
+darksiren_emri_test/rank1_note/test_note_build.py:268: in test_t10_the_note_in_this_repository_is_true
+    assert done.returncode == 0, done.stderr
+E   AssertionError: usage: build.py [-h] --root ROOT
+E     build.py: error: unrecognized arguments: --check
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/ops/Repositories/darksiren-emri/.venv/bin/python', '/home/ops/Repositories/darksiren-emr...returncode=2, stdout='', stderr='usage: build.py [-h] --root ROOT\nbuild.py: error: unrecognized arguments: --check\n').returncode
+=========================== short test summary info ============================
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t0_the_unchanged_fixture_builds
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t1_a_printed_value_that_differs_from_its_file_fails[factor-3.19]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t1_a_printed_value_that_differs_from_its_file_fails[factor-3.2]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t1_a_printed_value_that_differs_from_its_file_fails[word-calibrated]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t1_a_printed_value_that_differs_from_its_file_fails[spread-0.06]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t1_a_prose_line_must_occur_exactly_once
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t2_a_result_file_changed_by_one_byte_fails
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t3_a_claim_without_approval_fails[no]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t3_a_claim_without_approval_fails[missing-approval]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t3_a_claim_without_approval_fails[unknown-approval]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t4_the_ledger_line_must_stand_as_approved[gone]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t4_the_ledger_line_must_stand_as_approved[changed]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t4_the_ledger_line_must_stand_as_approved[pending]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t4_a_file_the_approval_does_not_cover_fails[results/other/out.json]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t4_a_file_the_approval_does_not_cover_fails[results/toy/POSTHOC.md]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t5_an_undeclared_digit_fails_with_its_line
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t5_a_literal_covers_only_as_many_places_as_it_declares
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t6_an_unknown_id_fails
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t6_an_unused_claim_fails
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t7_the_misfit_must_stand_before_the_discussion
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t8_a_hand_edited_output_fails_the_check[NOTE.md]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t8_a_hand_edited_output_fails_the_check[figure.svg]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t8_a_hand_edited_output_fails_the_check[NOTE.html]
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t9_two_builds_agree_and_the_check_writes_nothing
+FAILED darksiren_emri_test/rank1_note/test_note_build.py::test_t10_the_note_in_this_repository_is_true
+============================== 25 failed in 1.91s ==============================

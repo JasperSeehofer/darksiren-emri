@@ -1,0 +1,35 @@
+Wed Dec 23 01:24:40 AM CET 2026
+== publish-preview.sh (throw-away tree)
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+
+You can disable idiomatic version files with:
+
+
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+
+You can disable idiomatic version files with:
+
+
+
+> parallax@0.1.0 lint:previews
+> node app/test/previews-lint.mjs <tree>/app/public/previews/index.json
+
+SKIPPED (--no-check): reachability not verified
+exit 0
+== previews-lint.mjs (notes on other cards left out)
+
+You can remove this warning by explicitly enabling idiomatic version files for python with:
+
+
+You can disable idiomatic version files with:
+
+
+exit 0
+== 71-card-size.sh check
+m409-r1.0	232
+m409-r1.1	232
+exit 0

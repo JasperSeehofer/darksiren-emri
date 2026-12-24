@@ -1,0 +1,95 @@
+{
+ "id": "m409-r1",
+ "title": "Dark siren: the note is ready",
+ "date": "2026-12-22",
+ "mission": "M409",
+ "status": "open",
+ "summary": "The note prints on seven pages: under three of text, then a table of every number. It says how much of the Hubble information is assumed population. Page one, first under “The answer”: the model misses the simulated truth, 0.38 against 0.73. Our repository is public: landing makes the note and this round's papers readable by anyone. Nothing is sent.",
+ "questions": [
+  {
+   "text": "Who should get the note first?",
+   "kind": "ruling",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing happens. You can read it first."
+    },
+    {
+     "label": "The EMRI forecast authors",
+     "consequence": "I prepare a short mail for you. You send it."
+    },
+    {
+     "label": "The LISA cosmology group",
+     "consequence": "I prepare a short mail for you. You send it."
+    },
+    {
+     "label": "Someone else, I'll write it",
+     "consequence": "Name them; I prepare the mail.",
+     "free": true
+    }
+   ]
+  },
+  {
+   "text": "Land the note on the public repository? The branch's history also names 20 other cards of your private app, by number or title, without their content.",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing lands; the note stays on its branch. Add the words “clean the history first” if those card names should stay private."
+    },
+    {
+     "label": "Land",
+     "consequence": "Anyone can read the note and the round's papers, this card too. A test turns red if a number and its file part ways."
+    }
+   ]
+  }
+ ],
+ "suggested": [
+  [
+   "Not yet",
+   "The EMRI forecast authors",
+   "The LISA cosmology group",
+   "Someone else, I'll write it"
+  ],
+  [
+   "Not yet",
+   "Land"
+  ]
+ ],
+ "kind": [
+  "ruling",
+  "merge"
+ ],
+ "yes": [
+  "",
+  "Land"
+ ],
+ "figures": "figures.json",
+ "links": [
+  {
+   "label": "The note (react)",
+   "href": "/app/previews/m409-r1/NOTE.html",
+   "role": "react"
+  },
+  {
+   "label": "The outsider's attack (context)",
+   "href": "/app/previews/m409-r1/READ-OUTSIDER.md",
+   "role": "context"
+  },
+  {
+   "label": "The judge's attack (context)",
+   "href": "/app/previews/m409-r1/READ-ADVERSARIAL.md",
+   "role": "context"
+  },
+  {
+   "label": "The answers to both (context)",
+   "href": "/app/previews/m409-r1/ANSWERS.md",
+   "role": "context"
+  },
+  {
+   "label": "Round report (context)",
+   "href": "/app/previews/m409-r1/REPORT-R2.md",
+   "role": "context"
+  }
+ ]
+}
