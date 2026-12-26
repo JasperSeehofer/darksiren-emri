@@ -1,0 +1,31 @@
+{
+ "id": "m469-r1",
+ "title": "Dark siren: the new sentence on the web page",
+ "date": "2026-12-26",
+ "mission": "M469-ratio-sentence-on-web-page",
+ "status": "open",
+ "summary": "The public note says in one place “The factor is the ratio of”. This round puts the words you picked there. No number and no other sentence changes. Land puts the new sentence on GitHub. Only the web page changes.",
+ "questions": [
+  {
+   "text": "Land the new sentence on the public web page?",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "The public page keeps the old sentence."
+    },
+    {
+     "label": "Land",
+     "consequence": "The three files of the web page change on GitHub, with this round's papers. A test that hangs now and then can stop it; then nothing changes."
+    }
+   ]
+  }
+ ],
+ "suggested": [["Not yet", "Land"]],
+ "kind": ["merge"],
+ "yes": ["Land"],
+ "links": [
+  {"label": "Old and new, side by side (react)", "href": "/app/previews/m469-r1/report.html", "role": "react"},
+  {"label": "Round report (context)", "href": "/app/previews/m469-r1/REPORT-R1.md", "role": "context"}
+ ]
+}

@@ -67,7 +67,7 @@ detection    P(d_L, M_z) = Φ([μ(ln M_z) − ln d_L] / σ_hor)
 
 Φ is the normal distribution function, μ the fitted log-distance out to which a mass is detected, σ_hor its scatter. f, a function of z and M, is the probability that the host is catalogued, given a relation between black hole and galaxy. C is the catalogue's density along the line of sight over its expectation. Below 10⁵ solar masses the slope of φ is s + 0.5. The true source decides detection, not the noisy distance, so P stands in the numerator and in α (Mandel, Farr & Gair 2019). The mixture follows Gray et al. (2020).
 
-The Fisher matrix is F = ⟨Σ g gᵀ⟩, with g the gradient of ln L_i, averaged over model-drawn sets. The factor is the ratio of
+The Fisher matrix is F = ⟨Σ g gᵀ⟩, with g the gradient of ln L_i, averaged over model-drawn sets. The factor is “free” over “fixed”:
 
 ```
 population fixed   (F_hh)^(−1/2)
