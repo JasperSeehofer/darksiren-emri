@@ -57,5 +57,5 @@ Besides these, the branch only adds files under `.planning/missions/M469/`.
 
 ## Budget
 
-Sat Dec 26 05:44:24 PM CET 2026: ask 0.7 M, cap 1.0 M. The meter printed no line for this mission, at the start or now, so the use is not known here.
-Start in `CLOCK.txt`: 17:43.
+Sat Dec 26 05:44:30 PM CET 2026: ask 0.7 M, cap 1.0 M. Last meter line, which lags behind the work: M469-ratio-sentence-on-web-page · cc · tokens 65k · cap 1.0M · wall 0h00m/4.0h · cost: known · warned - · capped - · at 2026-12-26T17:43:47+01:00.
+At the start the meter had no line yet (`CLOCK.txt`, 17:43).
