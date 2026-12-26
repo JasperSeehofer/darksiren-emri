@@ -76,7 +76,7 @@ event        L_i = (1/α) ∫ dz p(z) φ(M̂_i/(1+z)) [f C_i(z) + 1 − f] N(d̂
 normaliser   α = ∫ dz p(z) ∫ dlog₁₀M φ(M) P(d_L(z,h), M(1+z))
 detection    P(d_L, M_z) = Φ([μ(ln M_z) − ln d_L] / σ_hor)</pre>
 <p>Φ is the normal distribution function, μ the fitted log-distance out to which a mass is detected, σ_hor its scatter. f, a function of z and M, is the probability that the host is catalogued, given a relation between black hole and galaxy. C is the catalogue's density along the line of sight over its expectation. Below 10⁵ solar masses the slope of φ is s + 0.5. The true source decides detection, not the noisy distance, so P stands in the numerator and in α (Mandel, Farr &amp; Gair 2019). The mixture follows Gray et al. (2020).</p>
-<p>The Fisher matrix is F = ⟨Σ g gᵀ⟩, with g the gradient of ln L_i, averaged over model-drawn sets. The factor is the ratio of</p>
+<p>The Fisher matrix is F = ⟨Σ g gᵀ⟩, with g the gradient of ln L_i, averaged over model-drawn sets. The factor is “free” over “fixed”:</p>
 <pre>population fixed   (F_hh)^(−1/2)
 population free    ([(F + Q)⁻¹]_hh)^(1/2),   Q = 1/(prior width)² on each free parameter, none on h</pre>
 <table><tr><th>free parameter</th><th>centre</th><th>prior width</th><th>why</th></tr>
@@ -211,5 +211,5 @@ python -m pytest darksiren_emri_test/rank1_note darksiren_emri_test/rank1</pre>
 </table>
 <p>The files, with the start of their sha256:</p>
 <ul><li><code>docs/RANK1_APPROVAL_20261210.md</code> 87c6d6322fac9ae4</li><li><code>docs/derivations/rank1_information_budget_ADDENDUM_A1_20261210.md</code> db1cec3dc69a99f2</li><li><code>docs/derivations/rank1_information_budget_ADDENDUM_A3_20261210.md</code> 389b1294a11b7de9</li><li><code>docs/derivations/rank1_information_budget_ADDENDUM_A5_20261216.md</code> 50af3f5a1f0afa33</li><li><code>results/misfit_r1_20261216/MISFIT_READOUT.json</code> 858d0c666c28ef7a</li><li><code>results/misfit_r1_20261216/MISFIT_READOUT.md</code> 46affe90e10df68f</li><li><code>results/rank1_a4_20261213/A4_READOUT.json</code> 91cc2f99419c6aa8</li><li><code>results/rank1_r2_20261210/EXPECTED_FISHER_READOUT.md</code> a9d5fc9223ffb62e</li><li><code>results/rank1_r2_20261210/a2_settle/A2_SETTLE.json</code> a99a2a752cb665fc</li><li><code>results/rank1_r2_20261210/expected_fisher.json</code> 2dfc7bab54d92121</li><li><code>results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.json</code> ea770e424816c589</li><li><code>results/rank1_r3_20261210/JOINT_LIKELIHOOD_READOUT.md</code> 3f35435b33cdf46f</li><li><code>results/rank1_r3_20261210/gap_cause/GAP_CAUSE.json</code> c5ffd67f2a418409</li><li><code>results/rank3_r1_20261216/GOLDEN_READOUT.json</code> 1141ae9db2f4024f</li><li><code>results/rank3_r1_20261216/GOLDEN_READOUT.md</code> 54701d2860c1e479</li></ul>
-<p><small>Made from NOTE.md, sha256 5c3c2c11a47de3b212cdbcb642341502e1882b9c7abb425b01bd1439265de53b</small></p>
+<p><small>Made from NOTE.md, sha256 a2643a4bd99e403a93621093d239139c17f0b57918c1ceef0155fe0d98bab5b2</small></p>
 </body></html>
