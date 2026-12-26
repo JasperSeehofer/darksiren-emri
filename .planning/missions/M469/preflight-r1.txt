@@ -1,0 +1,13 @@
+Sat Dec 26 05:44:24 PM CET 2026
+Throw-away tree with copies of the two index files; the live app was not touched.
+== bash /home/ops/Repositories/parallax/scripts/publish-preview.sh <copy of the round folder> --live-repo <tree> --no-check
+exit 0
+== node /home/ops/Repositories/parallax/app/test/previews-lint.mjs <tree>/app/public/previews/index.json
+no line names this card
+exit 0
+== bash /home/ops/Repositories/garden/wiki/meta/runbooks/brain-host/71-card-size.sh check entry.json
+m469-r1	228
+exit 0
+== report.html in a headless browser at 390 px
+page width 390, scroll width 390, smallest text 16 px
+lowest text contrast, computed from the colours: 7.5 to 1 (light), 7.9 to 1 (dark)
