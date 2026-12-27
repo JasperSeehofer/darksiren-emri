@@ -1,0 +1,38 @@
+Sun Dec 27 12:52:33 PM CET 2026
+== M429 then M430 | tip 6fd5355b3c68a71d13c7a61b871a9ac97511e9c7 | git version 2.43.0
+start: thread 424 ledger 140
+Auto-merging .planning/research/THREAD.md
+229ea9dff9ac58120b1a760d250c5e7ecbc8c804: merge-tree exit 0, merge exit 0, clash marks 0, thread 434, ledger 141
+Auto-merging .planning/research/THREAD.md
+Auto-merging docs/gates/PHYSICS-GATE-LEDGER.md
+b9cd9a0c4861610df731d0ae56acfe7dc2aa2d7a: merge-tree exit 0, merge exit 0, clash marks 0, thread 441, ledger 142
+.planning/research/THREAD.md 229ea9df: 8 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+.planning/research/THREAD.md b9cd9a0c: 5 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+.planning/research/THREAD.md: merged non-blank lines == start + first + second: True
+docs/gates/PHYSICS-GATE-LEDGER.md 229ea9df: 1 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+docs/gates/PHYSICS-GATE-LEDGER.md b9cd9a0c: 1 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+docs/gates/PHYSICS-GATE-LEDGER.md: merged non-blank lines == start + first + second: True
+darksiren_emri_test/repo_hygiene/test_append_only_files.py ...........   [100%]
+
+============================== 11 passed in 0.43s ==============================
+tests exit 0
+temp folder removed
+== M430 then M429 | tip 6fd5355b3c68a71d13c7a61b871a9ac97511e9c7 | git version 2.43.0
+start: thread 424 ledger 140
+Auto-merging .planning/research/THREAD.md
+b9cd9a0c4861610df731d0ae56acfe7dc2aa2d7a: merge-tree exit 0, merge exit 0, clash marks 0, thread 431, ledger 141
+Auto-merging .planning/research/THREAD.md
+Auto-merging docs/gates/PHYSICS-GATE-LEDGER.md
+229ea9dff9ac58120b1a760d250c5e7ecbc8c804: merge-tree exit 0, merge exit 0, clash marks 0, thread 441, ledger 142
+.planning/research/THREAD.md b9cd9a0c: 5 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+.planning/research/THREAD.md 229ea9df: 8 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+.planning/research/THREAD.md: merged non-blank lines == start + first + second: True
+docs/gates/PHYSICS-GATE-LEDGER.md b9cd9a0c: 1 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+docs/gates/PHYSICS-GATE-LEDGER.md 229ea9df: 1 non-blank lines added, 0 removed; stand in one piece 1 time(s)
+docs/gates/PHYSICS-GATE-LEDGER.md: merged non-blank lines == start + first + second: True
+darksiren_emri_test/repo_hygiene/test_append_only_files.py ...........   [100%]
+
+============================== 11 passed in 0.37s ==============================
+tests exit 0
+temp folder removed
+Sun Dec 27 12:52:35 PM CET 2026

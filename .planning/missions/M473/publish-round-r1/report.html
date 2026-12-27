@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Two rounds, one log: before and after</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--soft:#555;--line:#c8c8c8;--old:#ececec;--a:#d5e6fb;--b:#fbe3c0;--bad:#a11616}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--soft:#b8b8b8;--line:#4a4a4a;--old:#2c2c2c;--a:#1d3d63;--b:#5a3d10;--bad:#ff9d9d}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:16px;max-width:900px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+h1{font-size:22px;line-height:1.3;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:65ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:0 0 24px}
+section{border:1px solid var(--line);border-radius:8px;padding:12px}
+section p{margin:8px 0 0}
+.log{border:1px solid var(--line)}
+.log div{padding:8px 12px}
+.old{background:var(--old);min-height:72px}
+.a{background:var(--a)}
+.b{background:var(--b)}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:2px dashed var(--bad);padding:0!important}
+.bad{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;margin:0 0 24px;width:100%;max-width:520px}
+caption{text-align:left;color:var(--soft);margin:0 0 4px}
+th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);font-weight:400}
+td,thead th+th{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<h1>Two rounds add to the end of one log</h1>
+<div class="two">
+<section><h2>Today</h2>
+<div class="log"><div class="old">old lines</div><div class="pair"><div class="a">M429 adds</div><div class="b">M430 adds</div></div></div>
+<p><span class="bad">Clash:</span> both want the same place. The landing is refused.</p>
+</section>
+<section><h2>After</h2>
+<div class="log"><div class="old">old lines</div><div class="a">M429 adds</div><div class="b">M430 adds</div></div>
+<p>Both blocks are kept. The other order works too.</p>
+</section>
+</div>
+<table>
+<caption>Lines in each log, tried on a copy with the real rounds</caption>
+<thead><tr><th scope="col"></th><th scope="col">research log</th><th scope="col">gate log</th></tr></thead>
+<tbody>
+<tr><th scope="row">now</th><td>424</td><td>140</td></tr>
+<tr><th scope="row">with M429</th><td>434</td><td>141</td></tr>
+<tr><th scope="row">with M429 and M430</th><td>441</td><td>142</td></tr>
+</tbody>
+</table>
+<p>No result and no formula changes.</p>
+</body></html>
