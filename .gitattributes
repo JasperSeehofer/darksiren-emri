@@ -1,0 +1,5 @@
+# union: a merge keeps the added lines of both sides, so rounds that add at the end do not clash.
+# It also hides two edits of one old line: both versions stay, and git reports nothing.
+# The pins in darksiren_emri_test/repo_hygiene/ guard that. Only logs that grow at the end.
+.planning/research/THREAD.md merge=union
+docs/gates/PHYSICS-GATE-LEDGER.md merge=union

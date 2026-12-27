@@ -1,0 +1,31 @@
+{
+ "id": "m473-r1",
+ "title": "Dark siren: let two waiting rounds land",
+ "date": "2026-12-27",
+ "mission": "M473-union-rule-for-research-logs",
+ "status": "open",
+ "summary": "Many dark siren rounds add lines at the end of the same two logs. So two finished rounds, M429 and M430, cannot land today. With this change git keeps the added lines of both sides. After it, the two can land in any order, each by its own tap. No result and no formula changes.",
+ "questions": [
+  {
+   "text": "Land the rule for the two logs?",
+   "kind": "merge",
+   "chips": [
+    {
+     "label": "Not yet",
+     "consequence": "Nothing changes. M429 and M430 still cannot land."
+    },
+    {
+     "label": "Land",
+     "consequence": "The rule and its tests go to GitHub. M429 and M430 do not land with it. A test that hangs now and then can stop it; then nothing changes."
+    }
+   ]
+  }
+ ],
+ "suggested": [["Not yet", "Land"]],
+ "kind": ["merge"],
+ "yes": ["Land"],
+ "links": [
+  {"label": "Before and after (react)", "href": "/app/previews/m473-r1/report.html", "role": "react"},
+  {"label": "Round report (context)", "href": "/app/previews/m473-r1/REPORT-R1.md", "role": "context"}
+ ]
+}
