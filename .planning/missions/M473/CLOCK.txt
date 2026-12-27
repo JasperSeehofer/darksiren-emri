@@ -1,0 +1,2 @@
+Sun Dec 27 12:48:55 PM CET 2026
+after the first look: M473-union-rule-for-research-logs	cc	tokens 62k	cap 0.8M	wall 0h00m/4.0h	cost: known	warned -	capped -	at 2026-12-27T12:49:35+01:00
